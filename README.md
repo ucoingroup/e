@@ -9,3 +9,7 @@ https://ucoingroup.github.io/eacoagent/eaco2024e.html
 
 https://ucoingroup.github.io/eacoagent/solana-vanity.html
 
+# eaco CA: 
+
+DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH
+
