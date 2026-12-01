@@ -13,3 +13,9 @@ https://ucoingroup.github.io/eacoagent/solana-vanity.html
 
 DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH
 
+eaco 2027 e group sol address:
+
+135iSY7JVH5KV7pfSAyyQuadZ2sVvZyWRA978eq4MJ3s
+
+https://ucoingroup.github.io/e/eaco-community-135-qa.html
+
