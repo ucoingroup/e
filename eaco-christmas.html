@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paris">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EACO 圣诞、元旦、春节感恩祝福：以11种语言，向全球10个华人便利且Web3环境较友好的国家传递感恩、布施、回向与利他。">
+  <meta name="theme-color" content="#f6efe4">
+  <title>EACO · 圣诞 · 元旦 · 春节感恩祝福</title>
+  <style>
+    :root {
+      --font-display: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+      --font-body: Inter, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --max: 1180px;
+      --radius: 22px;
+      --shadow: 0 22px 70px rgba(31, 20, 12, .12);
+      --transition: 280ms ease;
+    }
+    html[data-theme="paris"] {
+      --bg: #f6efe4;
+      --bg-soft: #fffaf2;
+      --surface: rgba(255, 252, 246, .82);
+      --surface-solid: #fffaf2;
+      --ink: #2b201c;
+      --muted: #75685f;
+      --accent: #7a1f2b;
+      --accent-2: #bd955a;
+      --accent-soft: #ead8c5;
+      --line: rgba(90, 61, 43, .18);
+      --nav: rgba(246, 239, 228, .86);
+      --button-text: #fffaf2;
+      --hero-glow: rgba(189, 149, 90, .22);
+      --card-glow: rgba(122, 31, 43, .06);
+    }
+    html[data-theme="nordic"] {
+      --bg: #071b2b;
+      --bg-soft: #0c2639;
+      --surface: rgba(13, 42, 61, .78);
+      --surface-solid: #0c2639;
+      --ink: #eaf7ff;
+      --muted: #a8c0d0;
+      --accent: #bde8f5;
+      --accent-2: #82b9cf;
+      --accent-soft: #173c53;
+      --line: rgba(190, 231, 247, .18);
+      --nav: rgba(7, 27, 43, .84);
+      --button-text: #071b2b;
+      --hero-glow: rgba(121, 204, 235, .18);
+      --card-glow: rgba(159, 220, 245, .06);
+      --shadow: 0 24px 80px rgba(0, 0, 0, .28);
+    }
+    html[data-theme="classic"] {
+      --bg: #f8f5ec;
+      --bg-soft: #efe9dc;
+      --surface: rgba(255, 255, 250, .84);
+      --surface-solid: #fffffa;
+      --ink: #17382f;
+      --muted: #5c7069;
+      --accent: #c43d35;
+      --accent-2: #d6a43b;
+      --accent-soft: #dfe9dc;
+      --line: rgba(23, 56, 47, .17);
+      --nav: rgba(248, 245, 236, .88);
+      --button-text: #fffffa;
+      --hero-glow: rgba(196, 61, 53, .14);
+      --card-glow: rgba(23, 56, 47, .055);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      transition: background var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 15% 10%, var(--hero-glow), transparent 34%),
+        radial-gradient(circle at 85% 25%, var(--hero-glow), transparent 30%),
+        linear-gradient(180deg, transparent 70%, var(--bg-soft));
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      opacity: .035;
+      pointer-events: none;
+      z-index: 20;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--nav);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    .header-inner { min-height: 76px; display: flex; align-items: center; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: grid; place-items: center;
+      color: var(--button-text); background: var(--accent);
+      font-family: var(--font-display); font-size: 22px; font-weight: 700;
+      box-shadow: 0 8px 24px var(--hero-glow);
+    }
+    .brand-name { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: .03em; }
+    .brand-sub { color: var(--muted); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
+    .nav { display: flex; gap: 24px; margin-left: auto; color: var(--muted); font-size: 13px; }
+    .nav a:hover { color: var(--accent); }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    .theme-switch { display: flex; padding: 4px; border: 1px solid var(--line); border-radius: 999px; }
+    .theme-dot {
+      width: 25px; height: 25px; border-radius: 50%; border: 2px solid transparent;
+      padding: 0; background: transparent; display: grid; place-items: center;
+    }
+    .theme-dot span { width: 15px; height: 15px; border-radius: 50%; display: block; }
+    .theme-dot[data-set-theme="paris"] span { background: linear-gradient(135deg, #7a1f2b 50%, #d6b477 50%); }
+    .theme-dot[data-set-theme="nordic"] span { background: linear-gradient(135deg, #071b2b 50%, #bde8f5 50%); }
+    .theme-dot[data-set-theme="classic"] span { background: linear-gradient(135deg, #17382f 50%, #c43d35 50%); }
+    .theme-dot.active { border-color: var(--accent); }
+    .language-select {
+      color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+      border-radius: 999px; padding: 9px 30px 9px 13px; max-width: 145px;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+      background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+    }
+    .hero { position: relative; padding: 92px 0 70px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 56px; }
+    .eyebrow { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
+    .hero h1 {
+      margin: 16px 0 22px; font-family: var(--font-display); font-weight: 500;
+      font-size: clamp(48px, 6.8vw, 88px); line-height: .99; letter-spacing: -.045em;
+    }
+    .hero h1 em { color: var(--accent); font-weight: 500; }
+    .hero-copy { max-width: 590px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border-radius: 999px; padding: 13px 22px; border: 1px solid transparent;
+      font-size: 13px; font-weight: 700; transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: var(--button-text); }
+    .btn-ghost { border-color: var(--line); color: var(--ink); background: var(--surface); }
+    .hero-visual { position: relative; min-height: 490px; display: grid; place-items: center; }
+    .orbit {
+      position: absolute; width: 390px; height: 390px; border: 1px solid var(--line); border-radius: 50%;
+      animation: spin 36s linear infinite;
+    }
+    .orbit::before, .orbit::after {
+      content: "✦"; position: absolute; color: var(--accent-2); font-size: 18px;
+      background: var(--bg); padding: 4px;
+    }
+    .orbit::before { top: 22px; left: 64px; }
+    .orbit::after { bottom: 18px; right: 70px; }
+    .orbit-2 { width: 300px; height: 300px; animation-direction: reverse; animation-duration: 28s; opacity: .65; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .gift-card {
+      position: relative; z-index: 2; width: min(100%, 330px); aspect-ratio: 3 / 4.2;
+      padding: 30px; border-radius: 28px; color: var(--ink);
+      background: linear-gradient(145deg, var(--surface-solid), var(--bg-soft));
+      border: 1px solid var(--line); box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transform: rotate(3deg); overflow: hidden;
+    }
+    .gift-card::before {
+      content: ""; position: absolute; inset: 14px; border: 1px solid var(--line); border-radius: 19px; pointer-events: none;
+    }
+    .gift-card::after {
+      content: "✧"; position: absolute; right: -18px; top: 38px; font-size: 150px; line-height: 1;
+      color: var(--accent); opacity: .08; transform: rotate(15deg);
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+    .card-monogram { font-family: var(--font-display); font-size: 54px; color: var(--accent); line-height: 1; }
+    .card-greeting { font-family: var(--font-display); font-size: 33px; line-height: 1.08; margin: 18px 0; }
+    .card-message { color: var(--muted); font-size: 13px; white-space: pre-line; }
+    .card-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+    .card-code { font-size: 9px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+    .card-star { color: var(--accent-2); font-size: 32px; }
+    .ribbon { border-block: 1px solid var(--line); background: var(--surface); }
+    .ribbon-inner { min-height: 62px; display: flex; align-items: center; justify-content: center; gap: 28px; text-align: center; font-family: var(--font-display); font-size: 15px; color: var(--muted); }
+    .ribbon-inner span { color: var(--accent-2); }
+    section { padding: 86px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 34px; }
+    .section-head h2 { font-family: var(--font-display); font-size: clamp(34px, 4.3vw, 54px); font-weight: 500; line-height: 1.08; letter-spacing: -.03em; margin: 10px 0 0; }
+    .section-head p { color: var(--muted); max-width: 460px; margin: 0; font-size: 14px; }
+    .festival-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
+    .festival-tab {
+      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      border-radius: 999px; padding: 11px 18px; display: inline-flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 700; transition: 220ms ease;
+    }
+    .festival-tab small { font-size: 9px; letter-spacing: .12em; opacity: .7; }
+    .festival-tab:hover { border-color: var(--accent-2); color: var(--ink); }
+    .festival-tab.active { background: var(--accent); border-color: var(--accent); color: var(--button-text); }
+    .gift-panel {
+      display: grid; grid-template-columns: .9fr 1.1fr; gap: 34px; align-items: stretch;
+    }
+    .gift-story {
+      padding: 38px; border-radius: var(--radius); background: var(--accent); color: var(--button-text);
+      position: relative; overflow: hidden; min-height: 390px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .gift-story::after { content: "✦"; position: absolute; font-size: 260px; right: -60px; bottom: -100px; opacity: .1; line-height: 1; }
+    .gift-story h3 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 48px); line-height: 1.06; font-weight: 500; margin: 14px 0 18px; }
+    .gift-story p { opacity: .8; font-size: 14px; max-width: 400px; }
+    .story-signature { font-family: var(--font-display); font-size: 20px; font-style: italic; opacity: .9; }
+    .gift-builder { padding: 34px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 7px; }
+    input {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line);
+      color: var(--ink); background: var(--surface-solid); outline: none;
+    }
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--card-glow); }
+    .preview {
+      margin: 22px 0; padding: 24px; border-radius: 16px; background: var(--surface-solid);
+      border: 1px dashed var(--line); min-height: 150px;
+    }
+    .preview-small { font-size: 10px; color: var(--muted); letter-spacing: .15em; text-transform: uppercase; }
+    .preview-title { font-family: var(--font-display); font-size: 27px; margin: 8px 0; color: var(--accent); }
+    .preview-text { color: var(--muted); font-size: 14px; }
+    .builder-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .fine-note { color: var(--muted); font-size: 11px; margin: 14px 0 0; }
+    .country-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .country-card {
+      padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
+      display: grid; grid-template-columns: 58px 1fr auto; gap: 18px; align-items: center;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .country-card:hover { transform: translateY(-4px); border-color: var(--accent-2); box-shadow: var(--shadow); }
+    .flag { font-size: 38px; line-height: 1; filter: saturate(.9); }
+    .country-name { font-family: var(--font-display); font-size: 24px; line-height: 1.15; }
+    .country-native { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .country-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .pill { border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; font-size: 10px; color: var(--muted); }
+    .country-greeting { text-align: right; max-width: 190px; }
+    .greeting-local { font-family: var(--font-display); color: var(--accent); font-size: 18px; line-height: 1.2; }
+    .copy-small { border: 0; background: transparent; color: var(--muted); font-size: 10px; padding: 8px 0 0; text-decoration: underline; text-underline-offset: 3px; }
+    .ranking-note { margin-top: 18px; color: var(--muted); font-size: 11px; }
+    .claim-panel { display: grid; grid-template-columns: .85fr 1.15fr; gap: 0; border: 1px solid var(--line); border-radius: 26px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+    .claim-aside { padding: 36px; background: var(--accent); color: var(--button-text); display: flex; flex-direction: column; justify-content: space-between; gap: 30px; }
+    .claim-aside h3 { font-family: var(--font-display); font-size: clamp(30px, 4vw, 46px); line-height: 1.05; font-weight: 500; margin: 12px 0 16px; }
+    .claim-aside p { font-size: 13px; opacity: .82; }
+    .claim-status { display: inline-flex; align-items: center; gap: 8px; border: 1px solid currentColor; border-radius: 999px; padding: 7px 11px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+    .claim-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .claim-form { padding: 34px; }
+    .asset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 10px 0 18px; }
+    .asset-option { position: relative; border: 1px solid var(--line); border-radius: 13px; padding: 13px 10px; background: var(--surface-solid); cursor: pointer; text-align: center; }
+    .asset-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .asset-option:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 2px var(--card-glow); }
+    .asset-option:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+    .asset-symbol { display: block; font-family: var(--font-display); font-size: 21px; font-weight: 700; }
+    .asset-name { display: block; color: var(--muted); font-size: 9px; margin-top: 3px; }
+    .claim-result { display: none; margin-top: 20px; padding: 18px; border-radius: 15px; border: 1px dashed var(--accent-2); background: var(--surface-solid); }
+    .claim-result.show { display: block; }
+    .claim-result code { display: block; font-size: 10px; word-break: break-all; color: var(--muted); margin: 6px 0 12px; }
+    .claim-result .btn { padding: 9px 14px; font-size: 11px; }
+    .faq-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 20px; }
+    .faq-lang { display: flex; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+    .faq-lang button { border: 0; background: transparent; color: var(--muted); border-radius: 999px; padding: 7px 13px; font-size: 11px; }
+    .faq-lang button.active { background: var(--accent); color: var(--button-text); }
+    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .faq-item { border: 1px solid var(--line); border-radius: 15px; background: var(--surface); padding: 0 18px; }
+    .faq-item summary { cursor: pointer; list-style: none; padding: 17px 0; font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; gap: 14px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; color: var(--accent); font-size: 18px; line-height: 1; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { margin: 0 0 17px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .faq-index { color: var(--accent-2); font-family: var(--font-display); margin-right: 7px; }
+    .about-panel { border-radius: 28px; border: 1px solid var(--line); background: var(--surface); overflow: hidden; box-shadow: var(--shadow); }
+    .about-top { padding: 40px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; border-bottom: 1px solid var(--line); }
+    .about-title { font-family: var(--font-display); font-size: clamp(34px, 4.5vw, 58px); line-height: 1; letter-spacing: -.04em; margin: 12px 0 18px; }
+    .about-title span { color: var(--accent); }
+    .about-desc { color: var(--muted); font-size: 14px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+    .stat { padding: 18px; border-radius: 15px; background: var(--surface-solid); border: 1px solid var(--line); }
+    .stat-label { color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .stat-value { font-family: var(--font-display); font-size: 25px; margin-top: 5px; }
+    .about-body { padding: 36px 40px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+    .info-block h3 { font-family: var(--font-display); font-size: 25px; font-weight: 500; margin: 0 0 10px; }
+    .info-block p { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+    .four-elements { font-family: var(--font-display); color: var(--accent); font-size: 20px; line-height: 1.45; }
+    .four-cn { color: var(--muted); font-size: 12px; margin-top: 6px; }
+    .goals { margin: 0; padding-left: 20px; color: var(--muted); font-size: 13px; }
+    .goals li { margin: 6px 0; }
+    .ca-box { margin-top: 22px; padding: 16px; border-radius: 14px; background: var(--surface-solid); border: 1px solid var(--line); }
+    .ca-code { display: block; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; word-break: break-all; margin-top: 7px; }
+    .warning { color: var(--accent); font-size: 11px; margin-top: 8px; }
+    .principle { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); font-family: var(--font-display); font-size: 18px; color: var(--accent); }
+    .links-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .link-card {
+      min-height: 142px; padding: 22px; border: 1px solid var(--line); border-radius: 17px;
+      background: var(--surface); display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+    .link-card:hover { transform: translateY(-4px); border-color: var(--accent); background: var(--surface-solid); }
+    .link-name { font-family: var(--font-display); font-size: 22px; }
+    .link-desc { color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .link-arrow { color: var(--accent); font-size: 22px; align-self: flex-end; }
+    .platform-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 18px; }
+    .filter-btn { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 9px 14px; font: inherit; font-size: 12px; cursor: pointer; }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .platform-count { color: var(--muted); font-size: 12px; margin: 0 0 16px; }
+    .platform-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .platform-card { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .platform-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .platform-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .platform-name { font-family: var(--font-display); font-size: 23px; line-height: 1.15; }
+    .platform-type { color: var(--accent); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; margin-top: 5px; }
+    .platform-note { color: var(--muted); font-size: 12px; line-height: 1.7; margin: 0; flex: 1; }
+    .platform-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .platform-pill { border: 1px solid var(--line); border-radius: 999px; padding: 5px 8px; color: var(--muted); font-size: 10px; }
+    .platform-pill.free { color: var(--accent); border-color: var(--accent); }
+    .platform-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .platform-actions .btn { padding: 9px 12px; font-size: 11px; }
+    .selection-panel { margin-top: 22px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface-solid); padding: 22px; }
+    .selection-panel h3 { font-family: var(--font-display); font-size: 23px; margin: 0 0 8px; font-weight: 500; }
+    .selection-list { color: var(--muted); font-size: 12px; line-height: 1.8; margin: 12px 0 16px; white-space: pre-line; }
+    .source-note { color: var(--muted); font-size: 11px; line-height: 1.8; margin-top: 18px; }
+    .site-footer { border-top: 1px solid var(--line); padding: 42px 0 34px; background: var(--bg-soft); }
+    .footer-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; }
+    .footer-brand { font-family: var(--font-display); font-size: 30px; }
+    .footer-tag { color: var(--muted); font-size: 12px; margin-top: 8px; }
+    .disclaimer { color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .footer-bottom { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 10px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px);
+      background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 999px;
+      font-size: 12px; opacity: 0; pointer-events: none; transition: 250ms ease; z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .snow { position: absolute; color: var(--accent-2); opacity: .45; pointer-events: none; animation: float 7s ease-in-out infinite; }
+    .snow.s1 { left: 4%; top: 16%; font-size: 18px; }
+    .snow.s2 { left: 47%; top: 8%; font-size: 12px; animation-delay: -2s; }
+    .snow.s3 { right: 5%; top: 52%; font-size: 22px; animation-delay: -4s; }
+    @keyframes float { 50% { transform: translateY(-14px) rotate(20deg); opacity: .8; } }
+    @media (max-width: 980px) {
+      .nav { display: none; }
+      .header-inner { justify-content: space-between; }
+      .hero-grid, .gift-panel, .claim-panel, .about-top, .about-body, .footer-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 64px; }
+      .hero-visual { min-height: 450px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 16px; }
+      .links-grid { grid-template-columns: repeat(2, 1fr); }
+      .platform-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(calc(100% - 28px), var(--max)); }
+      .header-inner { min-height: 68px; gap: 10px; }
+      .brand-sub { display: none; }
+      .brand-name { font-size: 18px; }
+      .theme-dot { width: 21px; height: 21px; }
+      .theme-dot span { width: 13px; height: 13px; }
+      .language-select { max-width: 105px; font-size: 11px; padding-left: 10px; }
+      #solanaAddress { font-size: 11px; letter-spacing: -.15px; }
+      .hero h1 { font-size: clamp(43px, 14vw, 66px); }
+      .hero-copy { font-size: 15px; }
+      .hero-visual { min-height: 405px; }
+      .orbit { width: 320px; height: 320px; }
+      .orbit-2 { width: 250px; height: 250px; }
+      .gift-card { width: 275px; }
+      section { padding: 64px 0; }
+      .gift-story, .gift-builder, .about-top, .about-body { padding: 25px; }
+      .field-grid, .country-grid, .links-grid, .stats, .faq-list { grid-template-columns: 1fr; }
+      .asset-grid { grid-template-columns: 1fr 1fr; }
+      .country-card { grid-template-columns: 45px 1fr; gap: 13px; }
+      .flag { font-size: 30px; }
+      .country-greeting { grid-column: 2; text-align: left; max-width: none; }
+      .ribbon-inner { padding: 14px 0; gap: 10px; flex-wrap: wrap; font-size: 12px; }
+      .footer-bottom { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+    @media print {
+      .site-header, .hero-actions, .builder-actions, .copy-small, .toast, .snow { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      body::before, body::after { display: none; }
+      section { padding: 28px 0; break-inside: avoid; }
+      .container { width: 100%; }
+      .gift-panel, .about-panel, .country-card, .link-card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="EACO Christmas">
+        <span class="brand-mark">E</span>
+        <span><span class="brand-name">EACO</span><br><span class="brand-sub">Earth's Best Coin</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#gift" data-i18n="navGift">节日祝福</a>
+        <a href="#countries" data-i18n="navCountries">十国语言</a>
+        <a href="#claim" id="navClaim" data-i18n="navClaim">领取专题</a>
+        <a href="#platforms" id="navPlatforms" data-i18n="navPlatforms">赠送备选</a>
+        <a href="#about" data-i18n="navAbout">关于 EACO</a>
+        <a href="#links" data-i18n="navLinks">生态链接</a>
+      </nav>
+      <div class="controls">
+        <div class="theme-switch" role="group" aria-label="Design theme">
+          <button class="theme-dot active" data-set-theme="paris" title="Parisian Noël" aria-label="Parisian Noël"><span></span></button>
+          <button class="theme-dot" data-set-theme="nordic" title="Nordic Frost" aria-label="Nordic Frost"><span></span></button>
+          <button class="theme-dot" data-set-theme="classic" title="Modern Classic" aria-label="Modern Classic"><span></span></button>
+        </div>
+        <select id="languageSelect" class="language-select" aria-label="Language"></select>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <span class="snow s1">✦</span><span class="snow s2">✧</span><span class="snow s3">✦</span>
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="heroKicker">EACO · 2026–2027 节日季</div>
+          <h1><span data-i18n="heroTitleA">把感恩，</span><br><em data-i18n="heroTitleB">送给全世界。</em></h1>
+          <p class="hero-copy" data-i18n="heroText">一份来自 EACO 的节日祝福：从圣诞、元旦到春节，以 11 种语言跨越 10 个国家，愿财富与善意同行，愿每一份真诚都被温柔回应。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#gift"><span data-i18n="heroPrimary">打开圣诞祝福</span> <span>↗</span></a>
+            <a class="btn btn-ghost" href="#countries"><span data-i18n="heroSecondary">查看十国语言</span> <span>↓</span></a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit"></div><div class="orbit orbit-2"></div>
+          <div class="gift-card">
+            <div class="card-top"><span>EACO</span><span id="cardDate">25 · 12</span></div>
+            <div>
+              <div class="card-monogram">E</div>
+              <div class="card-greeting" id="cardGreeting" data-i18n="cardGreeting">Merry Christmas</div>
+              <div class="card-message" id="cardMessage" data-i18n="cardMessage">愿你所付出的善意，都以丰盛回到你身边。</div>
+            </div>
+            <div class="card-bottom"><div><div class="card-code">Gratitude · Giving · Awakening</div><div class="card-code" style="margin-top:5px">Solana · AI + RWA + Web3</div></div><span class="card-star">✦</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon">
+      <div class="container ribbon-inner">
+        <span>✦</span><div data-i18n="ribbon">感恩 · 布施 · 回向 · 利他 · 让财富成为世界的祝福</div><span>✦</span>
+      </div>
+    </div>
+
+    <section id="gift">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow" id="giftKicker" data-i18n="giftKicker">A Gift of Gratitude</div><h2 data-i18n="giftTitle">写一份，送给重要的人。</h2></div>
+          <p data-i18n="giftIntro">输入名字，生成一份 EACO 圣诞祝福。它是一份心意的传递，不会自动转账，也不会要求任何钱包授权。</p>
+        </div>
+        <div class="festival-tabs" id="festivalTabs" role="tablist" aria-label="Festival selector"></div>
+        <div class="gift-panel">
+          <div class="gift-story">
+            <div><div class="eyebrow" id="storyKicker" style="color:inherit;opacity:.7" data-i18n="storyKicker">The True Spirit</div><h3 id="storyTitle" data-i18n="storyTitle">最好的礼物，是让彼此更好。</h3><p id="storyText" data-i18n="storyText">EACO 相信，财富的意义不止于拥有，更在于分享机会、守护善意，并让更多生命因我们的行动而丰盛。</p></div>
+            <div class="story-signature">With love, EACO ✦</div>
+          </div>
+          <div class="gift-builder">
+            <div class="field-grid">
+              <div><label for="fromName" data-i18n="fromLabel">来自</label><input id="fromName" maxlength="40" placeholder="EACO"></div>
+              <div><label for="toName" data-i18n="toLabel">送给</label><input id="toName" maxlength="40" placeholder="你想念的人"></div>
+            </div>
+            <div class="preview" aria-live="polite">
+              <div class="preview-small" id="previewSmall">EACO · Christmas Blessing</div>
+              <div class="preview-title" id="previewTitle">Merry Christmas</div>
+              <div class="preview-text" id="previewText">愿这份祝福带给你平安、丰盛与无尽的好运。</div>
+            </div>
+            <div class="builder-actions">
+              <button class="btn btn-primary" id="copyBlessing"><span data-i18n="copyBlessing">复制祝福</span> <span>⧉</span></button>
+              <button class="btn btn-ghost" id="shareBlessing"><span data-i18n="shareBlessing">分享网页</span> <span>↗</span></button>
+            </div>
+            <p class="fine-note" data-i18n="giftNote">祝福免费生成；页面不连接钱包、不发起交易、不收集姓名。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="countries" style="background:var(--bg-soft)">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow" data-i18n="countriesKicker">10 Countries · Many Languages</div><h2 data-i18n="countriesTitle">同一份祝福，十种回响。</h2></div>
+          <p data-i18n="countriesText">国家名称、语言与货币会随页面语言自动本地化。点击“复制祝福”，即可把当地语言的圣诞问候送给朋友。</p>
+        </div>
+        <div class="country-grid" id="countryGrid"></div>
+        <p class="ranking-note" data-i18n="rankingNote">说明：本名单为圣诞传播示例，不是官方“友好度排名”。综合参考华人社区成熟度、中文生活便利与多元文化环境，不构成移民、投资或政策建议。</p>
+      </div>
+    </section>
+
+    <section id="claim">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow" id="claimKicker" data-i18n="claimKicker">Solana Claim Portal</div><h2 id="claimTitle" data-i18n="claimTitle">留下地址，生成节日领取单。</h2></div>
+          <p id="claimIntro" data-i18n="claimIntro">当前为安全演示模式：只在你的浏览器本地生成领取单，不连接钱包、不请求授权、不发送任何资产。</p>
+        </div>
+        <div class="claim-panel">
+          <div class="claim-aside">
+            <div><div class="claim-status" id="claimStatus">DEMO · NOT LIVE</div><h3 id="claimAsideTitle">先验证地址，<br>再配置安全后端。</h3><p id="claimAsideText">真实空投需要托管钱包、私钥签名、手续费预算、防重复领取与合规风控。Helius API Key 不能代替这些基础设施。</p></div>
+            <div class="story-signature">Claim with care, EACO ✦</div>
+          </div>
+          <div class="claim-form">
+            <label for="solanaAddress" id="addressLabel">Solana 钱包地址</label>
+            <input id="solanaAddress" type="text" value="1225sTqqdxb2jf44ku4ALSVgzFwLTDYLzyscLxpEqQGR" maxlength="44" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如：1225sTqqdxb2jf44ku4ALSVgzFwLTDYLzyscLxpEqQGR" aria-describedby="claimNote">
+            <div class="asset-grid" id="assetGrid">
+              <label class="asset-option"><input type="checkbox" value="EACO" checked><span class="asset-symbol">EACO</span><span class="asset-name">Solana SPL</span></label>
+              <label class="asset-option"><input type="checkbox" value="SOL"><span class="asset-symbol">SOL</span><span class="asset-name">Native</span></label>
+              <label class="asset-option"><input type="checkbox" value="USDT"><span class="asset-symbol">USDT</span><span class="asset-name">Solana SPL</span></label>
+              <label class="asset-option"><input type="checkbox" value="eCNH" disabled><span class="asset-symbol">eCNH</span><span class="asset-name" id="ecnhNote">需发行方授权</span></label>
+            </div>
+            <button class="btn btn-primary" id="createClaim"><span id="claimButton">验证地址并生成领取单</span> <span>↗</span></button>
+            <p class="fine-note" id="claimNote">演示领取单仅保存在本机浏览器；清除浏览器数据后会丢失。请勿输入私钥或助记词。</p>
+            <div class="claim-result" id="claimResult" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow" id="platformKicker">Solana Gift & API Directory</div><h2 id="platformTitle">10 个赠送平台，10 个 API 备选。</h2></div>
+          <p id="platformIntro">按“链接赠送、领取分发、批量发送、锁仓、RPC/API”分类展示。全部支持 Solana；免费额度、服务费与网络费分别标注，手动选择后可复制集成清单。</p>
+        </div>
+        <div class="platform-toolbar" role="group" aria-label="Platform filters">
+          <button class="filter-btn active" data-platform-filter="all" id="filterAll">全部 20</button>
+          <button class="filter-btn" data-platform-filter="gift" id="filterGift">赠送 / 分发 10</button>
+          <button class="filter-btn" data-platform-filter="api" id="filterApi">API / RPC 10</button>
+          <button class="filter-btn" data-platform-filter="free" id="filterFree">免费 / 试用</button>
+          <button class="filter-btn" data-platform-filter="selected" id="filterSelected">我的选择</button>
+        </div>
+        <p class="platform-count" id="platformCount">显示 20 个备选方案</p>
+        <div class="platform-grid" id="platformGrid"></div>
+        <div class="selection-panel">
+          <h3 id="selectionTitle">我的集成清单</h3>
+          <p class="platform-note" id="selectionHint">点击平台卡片中的“加入选择”。清单只保存在本机浏览器，不会配置密钥或发起交易。</p>
+          <div class="selection-list" id="selectionList">尚未选择平台。</div>
+          <div class="platform-actions">
+            <button class="btn btn-primary" id="copyPlatformPlan">复制集成清单</button>
+            <button class="btn btn-ghost" id="clearPlatformPlan">清空选择</button>
+          </div>
+          <p class="source-note" id="platformSourceNote">口径日期：2026-12-14。名单为集成备选，不是官方“全球前十”排名。免费 API 通常仅提供 RPC/数据能力，不等于免费转账；所有方案均需后端签名、手续费预算、防重与合规审核。费率与额度请在正式发送前回到官方页面复核。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow" data-i18n="aboutKicker">Earth's Best Coin</div><h2 data-i18n="aboutTitle">让财富与善意，一起生长。</h2></div>
+          <p data-i18n="aboutIntro">EACO = 正能量 × 积极态度 × 全球协作 × 持续优化。一切文明为人类文明服务，包括 EACO。</p>
+        </div>
+        <div class="about-panel">
+          <div class="about-top">
+            <div>
+              <div class="eyebrow">EACO · Solana</div>
+              <div class="about-title">Earth's Best Coin<br><span>地球最好币</span></div>
+              <p class="about-desc" data-i18n="positioning">Solana 链上「地球最好的 AI + RWA + Web3 代币」。</p>
+              <div class="principle" data-i18n="principle">最高原则：一切文明为人类文明服务，包括 EACO。</div>
+            </div>
+            <div class="stats">
+              <div class="stat"><div class="stat-label" data-i18n="supplyLabel">总供应量</div><div class="stat-value">1,350,000,000</div></div>
+              <div class="stat"><div class="stat-label" data-i18n="lpLabel">LP 永久锁定</div><div class="stat-value">10%</div></div>
+              <div class="stat"><div class="stat-label" data-i18n="chainLabel">区块链</div><div class="stat-value">Solana</div></div>
+              <div class="stat"><div class="stat-label" data-i18n="languageLabel">页面语言</div><div class="stat-value">11</div></div>
+            </div>
+          </div>
+          <div class="about-body">
+            <div class="info-block">
+              <h3 data-i18n="fourTitle">四要素</h3>
+              <div class="four-elements">EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization</div>
+              <div class="four-cn">EACO = 正能量 × 积极态度 × 全球协作 × 持续优化</div>
+              <div class="ca-box">
+                <div class="stat-label" data-i18n="caLabel">Solana 合约地址（CA）</div>
+                <code class="ca-code">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</code>
+                <div class="warning" data-i18n="caWarning">认准合约地址，谨防假币。</div>
+              </div>
+            </div>
+            <div class="info-block">
+              <h3 data-i18n="goalsTitle">五大目标</h3>
+              <ol class="goals">
+                <li data-i18n="goal1">提升个体认知</li>
+                <li data-i18n="goal2">提升组织效率</li>
+                <li data-i18n="goal3">推动社会文明进步</li>
+                <li data-i18n="goal4">促进地球可持续发展</li>
+                <li data-i18n="goal5">融合 100 个认知模型</li>
+              </ol>
+              <p class="fine-note" data-i18n="aboutNote">本页为节日祝福与生态信息展示，不提供价格、收益或投资回报承诺。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="links" style="background:var(--bg-soft)">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow" data-i18n="linksKicker">EACO Ecosystem</div><h2 data-i18n="linksTitle">继续探索 EACO。</h2></div>
+          <p data-i18n="linksText">六个常用入口：从官网到社区，从兑换到链上流动性，欢迎继续了解这个由全球协作者共同建设的生态。</p>
+        </div>
+        <div class="links-grid">
+          <a class="link-card" href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener noreferrer"><div><div class="link-name" data-i18n="link1">EACO 官网</div><div class="link-desc">Official Website</div></div><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://ucoingroup.github.io/eacoSWAP/" target="_blank" rel="noopener noreferrer"><div><div class="link-name" data-i18n="link2">eacoSWAP</div><div class="link-desc">Swap Portal</div></div><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://github.com/ucoingroup/eacoagent" target="_blank" rel="noopener noreferrer"><div><div class="link-name" data-i18n="link3">GitHub 仓库</div><div class="link-desc">Open-source Ecosystem</div></div><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://discord.gg/bWCDME9Pkc" target="_blank" rel="noopener noreferrer"><div><div class="link-name" data-i18n="link4">Discord 社区</div><div class="link-desc">Global Community</div></div><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://app.meteora.ag/dammv2/H4P6RUcyQPG7yCrSyE51P4sfj32aTJC2qE86hodCH1Cc" target="_blank" rel="noopener noreferrer"><div><div class="link-name" data-i18n="link5">DAO 流动性池</div><div class="link-desc">Meteora DAMM v2</div></div><span class="link-arrow">↗</span></a>
+          <a class="link-card" href="https://ucoingroup.github.io/eacoagent/Chinese-Friendly-Web3.html" target="_blank" rel="noopener noreferrer"><div><div class="link-name" data-i18n="link6">华人友好指南</div><div class="link-desc">Chinese-friendly Web3 Guide</div></div><span class="link-arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow" id="faqKicker" data-i18n="faqKicker">Claim FAQ · 30 Questions</div><h2 id="faqTitle" data-i18n="faqTitle">领取专题：30个常见问题。</h2></div>
+          <p id="faqIntro" data-i18n="faqIntro">关于 Solana 地址、EACO、SOL、USDT、eCNH、Helius、手续费、风控与合规，这里给出清晰答案。</p>
+        </div>
+        <div class="faq-toolbar">
+          <span class="fine-note" id="faqLangNote">问答提供中英双语 / Bilingual Q&A</span>
+          <div class="faq-lang" role="group" aria-label="FAQ language"><button class="active" data-faq-lang="zh">中文</button><button data-faq-lang="en">English</button></div>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="footer-brand">EACO ✦</div><div class="footer-tag" data-i18n="footerTag">感恩 · 布施 · 回向 · 利他</div></div>
+        <div class="disclaimer" data-i18n="disclaimer">免责声明：本页面仅用于圣诞祝福、文化传播与生态信息展示，不构成投资建议、证券发行或任何募资承诺。加密资产价格波动剧烈，参与任何交易前请自行核实合约地址与当地合规要求。EACO 总供应量为 1,350,000,000 枚，LP 10% 永久锁定；认准合约地址，谨防假币。</div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 EACO · Earth's Best Coin</span><span data-i18n="footerBottom">愿财富向上，愿心念向善，愿万物共生。</span></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const locales = [
+      { code: "zh-CN", label: "简体中文", short: "中" },
+      { code: "en", label: "English", short: "EN" },
+      { code: "ms", label: "Bahasa Melayu", short: "MS" },
+      { code: "th", label: "ไทย", short: "TH" },
+      { code: "ja", label: "日本語", short: "JA" },
+      { code: "ko", label: "한국어", short: "KO" },
+      { code: "de", label: "Deutsch", short: "DE" },
+      { code: "fr", label: "Français", short: "FR" },
+      { code: "es", label: "Español", short: "ES" },
+      { code: "it", label: "Italiano", short: "IT" },
+      { code: "pt", label: "Português", short: "PT" }
+    ];
+
+    const translations = {
+      "zh-CN": {
+        title: "EACO · 圣诞感恩祝福", navGift: "圣诞祝福", navCountries: "十国语言", navAbout: "关于 EACO", navLinks: "生态链接",
+        heroKicker: "EACO · 2026 圣诞", heroTitleA: "把感恩，", heroTitleB: "送给全世界。",
+        heroText: "一份来自 EACO 的圣诞祝福：以 11 种语言，跨越 10 个国家，愿财富与善意同行，愿每一份真诚都被温柔回应。",
+        heroPrimary: "打开圣诞祝福", heroSecondary: "查看十国语言", cardGreeting: "圣诞快乐", cardMessage: "愿你所付出的善意，都以丰盛回到你身边。",
+        ribbon: "感恩 · 布施 · 回向 · 利他 · 让财富成为世界的祝福",
+        giftKicker: "一份感恩的礼物", giftTitle: "写一份，送给重要的人。", giftIntro: "输入名字，生成一份 EACO 圣诞祝福。它是一份心意的传递，不会自动转账，也不会要求任何钱包授权。",
+        storyKicker: "礼物的真谛", storyTitle: "最好的礼物，是让彼此更好。", storyText: "EACO 相信，财富的意义不止于拥有，更在于分享机会、守护善意，并让更多生命因我们的行动而丰盛。",
+        fromLabel: "来自", toLabel: "送给", copyBlessing: "复制祝福", shareBlessing: "分享网页", giftNote: "祝福免费生成；页面不连接钱包、不发起交易、不收集姓名。",
+        blessingText: "愿这份祝福带给你平安、丰盛与无尽的好运。愿你所付出的善意，都以温暖回到你身边。",
+        countriesKicker: "10 个国家 · 多种语言", countriesTitle: "同一份祝福，十种回响。", countriesText: "国家名称、语言与货币会随页面语言自动本地化。点击“复制祝福”，即可把当地语言的圣诞问候送给朋友。",
+        localLanguage: "当地语言", currency: "货币", copyGreeting: "复制祝福", copied: "已复制", copiedGreeting: "当地问候已复制",
+        rankingNote: "说明：本名单为圣诞传播示例，不是官方“友好度排名”。综合参考华人社区成熟度、中文生活便利与多元文化环境，不构成移民、投资或政策建议。",
+        aboutKicker: "地球最好币", aboutTitle: "让财富与善意，一起生长。", aboutIntro: "EACO = 正能量 × 积极态度 × 全球协作 × 持续优化。一切文明为人类文明服务，包括 EACO。",
+        positioning: "Solana 链上「地球最好的 AI + RWA + Web3 代币」。", principle: "最高原则：一切文明为人类文明服务，包括 EACO。",
+        supplyLabel: "总供应量", lpLabel: "LP 永久锁定", chainLabel: "区块链", languageLabel: "页面语言",
+        fourTitle: "四要素", caLabel: "Solana 合约地址（CA）", caWarning: "认准合约地址，谨防假币。",
+        goalsTitle: "五大目标", goal1: "提升个体认知", goal2: "提升组织效率", goal3: "推动社会文明进步", goal4: "促进地球可持续发展", goal5: "融合 100 个认知模型",
+        aboutNote: "本页为节日祝福与生态信息展示，不提供价格、收益或投资回报承诺。",
+        linksKicker: "EACO 生态", linksTitle: "继续探索 EACO。", linksText: "六个常用入口：从官网到社区，从兑换到链上流动性，欢迎继续了解这个由全球协作者共同建设的生态。",
+        link1: "EACO 官网", link2: "eacoSWAP", link3: "GitHub 仓库", link4: "Discord 社区", link5: "DAO 流动性池", link6: "华人友好指南",
+        footerTag: "感恩 · 布施 · 回向 · 利他", footerBottom: "愿财富向上，愿心念向善，愿万物共生。",
+        disclaimer: "免责声明：本页面仅用于圣诞祝福、文化传播与生态信息展示，不构成投资建议、证券发行或任何募资承诺。加密资产价格波动剧烈，参与任何交易前请自行核实合约地址与当地合规要求。EACO 总供应量为 1,350,000,000 枚，LP 10% 永久锁定；认准合约地址，谨防假币。"
+      },
+      en: {
+        title: "EACO · A Christmas of Gratitude", navGift: "Christmas Gift", navCountries: "10 Countries", navAbout: "About EACO", navLinks: "Ecosystem",
+        heroKicker: "EACO · Christmas 2026", heroTitleA: "Send gratitude", heroTitleB: "around the world.",
+        heroText: "An EACO Christmas blessing in 11 languages across 10 countries — may wealth walk with kindness, and may every sincere heart be gently answered.",
+        heroPrimary: "Open your blessing", heroSecondary: "Explore 10 countries", cardGreeting: "Merry Christmas", cardMessage: "May the kindness you give return to you in abundance.",
+        ribbon: "Gratitude · Giving · Dedication · Altruism · Let wealth become a blessing to the world",
+        giftKicker: "A Gift of Gratitude", giftTitle: "Write one for someone special.", giftIntro: "Add a name and create an EACO Christmas blessing. It is a message of goodwill — no transfer is made and no wallet permission is requested.",
+        storyKicker: "The True Spirit", storyTitle: "The best gift helps each other grow.", storyText: "EACO believes wealth means more than possession. It means sharing opportunity, protecting kindness, and helping more lives flourish through what we do.",
+        fromLabel: "From", toLabel: "To", copyBlessing: "Copy blessing", shareBlessing: "Share page", giftNote: "Free to create. No wallet connection, no transactions, and no names are collected.",
+        blessingText: "May this blessing bring you peace, abundance, and endless good fortune. May the kindness you give return to you in warmth.",
+        countriesKicker: "10 Countries · Many Languages", countriesTitle: "One blessing, ten echoes.", countriesText: "Country, language, and currency names update with the page language. Copy a local greeting and send it to someone you love.",
+        localLanguage: "Local language", currency: "Currency", copyGreeting: "Copy greeting", copied: "Copied", copiedGreeting: "Local greeting copied",
+        rankingNote: "Note: This is an illustrative Christmas list, not an official ranking of friendliness. It considers established Chinese communities, everyday language convenience, and multicultural environments. It is not immigration, investment, or policy advice.",
+        aboutKicker: "Earth's Best Coin", aboutTitle: "Let wealth and kindness grow together.", aboutIntro: "EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization. All civilization serves human civilization, including EACO.",
+        positioning: "The “Earth's best AI + RWA + Web3 token” on Solana.", principle: "Highest principle: All civilization serves human civilization, including EACO.",
+        supplyLabel: "Total supply", lpLabel: "Permanently locked LP", chainLabel: "Blockchain", languageLabel: "Page languages",
+        fourTitle: "Four Elements", caLabel: "Solana contract address (CA)", caWarning: "Verify the contract address. Beware of counterfeit tokens.",
+        goalsTitle: "Five Core Goals", goal1: "Elevate individual cognition", goal2: "Improve organizational efficiency", goal3: "Advance social civilization", goal4: "Promote sustainable development of the Earth", goal5: "Integrate 100 cognitive models",
+        aboutNote: "This page is a holiday greeting and ecosystem information display. It makes no price, return, or investment promise.",
+        linksKicker: "EACO Ecosystem", linksTitle: "Continue exploring EACO.", linksText: "Six useful gateways: from the official site to the community, from swapping to on-chain liquidity. Discover an ecosystem built by global collaborators.",
+        link1: "Official Website", link2: "eacoSWAP", link3: "GitHub Repository", link4: "Discord Community", link5: "DAO Liquidity Pool", link6: "Chinese-friendly Guide",
+        footerTag: "Gratitude · Giving · Dedication · Altruism", footerBottom: "May wealth rise, may intention be kind, may all life flourish together.",
+        disclaimer: "Disclaimer: This page is for Christmas greetings, cultural exchange, and ecosystem information only. It is not investment advice, a securities offering, or a fundraising promise. Crypto assets are highly volatile. Verify the contract address and local compliance requirements before any transaction. EACO total supply is 1,350,000,000; 10% of LP is permanently locked. Verify the CA and beware of counterfeit tokens."
+      },
+      ms: {
+        title: "EACO · Christmas Penuh Kesyukuran", navGift: "Hadiah Krismas", navCountries: "10 Negara", navAbout: "Tentang EACO", navLinks: "Ekosistem",
+        heroKicker: "EACO · Krismas 2026", heroTitleA: "Hantar syukur", heroTitleB: "ke seluruh dunia.",
+        heroText: "Salam Krismas EACO dalam 11 bahasa merentasi 10 negara — semoga kekayaan berjalan bersama kebaikan, dan setiap hati yang tulus mendapat balasan yang lembut.",
+        heroPrimary: "Buka salam anda", heroSecondary: "Teroka 10 negara", cardGreeting: "Selamat Hari Natal", cardMessage: "Semoga kebaikan yang anda beri kembali dalam kelimpahan.",
+        ribbon: "Syukur · Memberi · Dedikasi · Altruisme · Jadikan kekayaan berkat untuk dunia",
+        giftKicker: "Hadiah Kesyukuran", giftTitle: "Tulis untuk seseorang yang istimewa.", giftIntro: "Masukkan nama dan cipta salam Krismas EACO. Ini ialah mesej niat baik — tiada pemindahan wang dan tiada kebenaran wallet diminta.",
+        storyKicker: "Semangat Sebenar", storyTitle: "Hadiah terbaik membantu sesama manusia.", storyText: "EACO percaya kekayaan bukan sekadar memiliki. Ia bermaksud berkongsi peluang, menjaga kebaikan, dan membantu lebih banyak hayat berkembang.",
+        fromLabel: "Daripada", toLabel: "Kepada", copyBlessing: "Salin salam", shareBlessing: "Kongsi halaman", giftNote: "Percuma. Tiada sambungan wallet, tiada transaksi, dan tiada nama dikumpul.",
+        blessingText: "Semoga salam ini membawa ketenangan, kelimpahan, dan keberuntungan yang tidak berakhir. Semoga kebaikan anda kembali kepada anda dengan hangat.",
+        countriesKicker: "10 Negara · Pelbagai Bahasa", countriesTitle: "Satu salam, sepuluh gema.", countriesText: "Nama negara, bahasa, dan mata wang dikemas kini mengikut bahasa halaman. Salin sapaan setempat untuk insan tersayang.",
+        localLanguage: "Bahasa setempat", currency: "Mata wang", copyGreeting: "Salin sapaan", copied: "Disalin", copiedGreeting: "Sapaan setempat disalin",
+        rankingNote: "Nota: Ini ialah senarai ilustratif Krismas, bukan kedudukan rasmi tentang keramahan. Ia mengambil kira komuniti Cina yang mantap, kemudahan bahasa harian, dan persekitaran pelbagai budaya. Ia bukan nasihat imigrasi, pelaburan, atau dasar.",
+        aboutKicker: "Earth's Best Coin", aboutTitle: "Biar kekayaan dan kebaikan tumbuh bersama.", aboutIntro: "EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization. Semua tamadun berkhidmat untuk tamadun manusia, termasuk EACO.",
+        positioning: "“Token AI + RWA + Web3 terbaik di Bumi” pada Solana.", principle: "Prinsip tertinggi: Semua tamadun berkhidmat untuk tamadun manusia, termasuk EACO.",
+        supplyLabel: "Jumlah bekalan", lpLabel: "LP dikunci kekal", chainLabel: "Rantaian blok", languageLabel: "Bahasa halaman",
+        fourTitle: "Empat Unsur", caLabel: "Alamat kontrak Solana (CA)", caWarning: "Sahkan alamat kontrak. Berhati-hati dengan token palsu.",
+        goalsTitle: "Lima Matlamat Teras", goal1: "Meningkatkan kognisi individu", goal2: "Meningkatkan kecekapan organisasi", goal3: "Memajukan tamadun masyarakat", goal4: "Menggalakkan pembangunan mampan Bumi", goal5: "Menggabungkan 100 model kognitif",
+        aboutNote: "Halaman ini ialah ucapan perayaan dan paparan maklumat ekosistem. Ia tidak memberi janji harga, pulangan, atau pelaburan.",
+        linksKicker: "Ekosistem EACO", linksTitle: "Terus teroka EACO.", linksText: "Enam pintu masuk berguna: daripada laman rasmi kepada komuniti, daripada pertukaran kepada kecairan rantaian blok.",
+        link1: "Laman Rasmi", link2: "eacoSWAP", link3: "Repositori GitHub", link4: "Komuniti Discord", link5: "Kolam Kecairan DAO", link6: "Panduan Mesra Cina",
+        footerTag: "Syukur · Memberi · Dedikasi · Altruisme", footerBottom: "Semoga kekayaan meningkat, niat berkati, dan semua kehidupan berkembang bersama.",
+        disclaimer: "Penafian: Halaman ini hanya untuk ucapan Krismas, pertukaran budaya, dan maklumat ekosistem. Ia bukan nasihat pelaburan, tawaran sekuriti, atau janji pengumpulan dana. Aset kripto sangat tidak menentu. Sahkan alamat kontrak dan keperluan pematuhan tempatan sebelum sebarang transaksi. Jumlah bekalan EACO ialah 1,350,000,000; 10% LP dikunci kekal. Sahkan CA dan berhati-hati dengan token palsu."
+      },
+      th: {
+        title: "EACO · คริสต์มาสแห่งความกตัญญู", navGift: "ของขวัญคริสต์มาส", navCountries: "10 ประเทศ", navAbout: "เกี่ยวกับ EACO", navLinks: "ระบบนิเวศ",
+        heroKicker: "EACO · คริสต์มาส 2026", heroTitleA: "ส่งความขอบคุณ", heroTitleB: "ออกไปสู่โลก",
+        heroText: "คำอวยพรคริสต์มาสจาก EACO ใน 11 ภาษา ข้าม 10 ประเทศ ขอให้ความมั่งคั่งเดินไปกับความดี และทุกหัวใจที่จริงใจได้รับคำตอบอันอ่อนโยน",
+        heroPrimary: "เปิดคำอวยพร", heroSecondary: "สำรวจ 10 ประเทศ", cardGreeting: "สุขสันต์วันคริสต์มาส", cardMessage: "ขอให้ความดีที่คุณมอบกลับมาในความอุดมสมบูรณ์",
+        ribbon: "ความกตัญญู · การให้ · การประทานผล · ความเอื้อเฟื้อ · ให้ความร่ำรวยเป็นพรแก่โลก",
+        giftKicker: "ของขวัญแห่งความกตัญญู", giftTitle: "เขียนให้คนที่คุณรัก", giftIntro: "ใส่ชื่อและสร้างคำอวยพรคริสต์มาส EACO นี่คือข้อความแห่งความดีใจ ไม่มีการโอนเงินและไม่ขอสิทธิ์กระเป๋า",
+        storyKicker: "แก่นแท้ของของขวัญ", storyTitle: "ของขวัญที่ดีที่สุดคือทำให้กันและกันดีขึ้น", storyText: "EACO เชื่อว่าความมั่งคั่งไม่ใช่เพียงการมี แต่คือการแบ่งปันโอกาส ปกป้องความดี และช่วยให้ชีวิตมากกว่าเติบโต",
+        fromLabel: "จาก", toLabel: "ถึง", copyBlessing: "คัดลอกคำอวยพร", shareBlessing: "แชร์หน้าเว็บ", giftNote: "สร้างฟรี ไม่เชื่อมต่อกระเป๋า ไม่ทำธุรกรรม และไม่เก็บชื่อ",
+        blessingText: "ขอให้คำอวยพรนี้มอบความสงบ ความมั่งคั่ง และโชคดีที่ไม่สิ้นสุด ขอให้ความดีที่คุณให้กลับมาหาคุณด้วยความอบอุ่น",
+        countriesKicker: "10 ประเทศ · หลายภาษา", countriesTitle: "คำอวยพรเดียว สิบเสียงสะท้อน", countriesText: "ชื่อประเทศ ภาษา และสกุลเงินจะเปลี่ยนตามภาษาหน้าเว็บ คัดลอกคำอวยพรภาษาท้องถิ่นเพื่อส่งให้คนที่รัก",
+        localLanguage: "ภาษาท้องถิ่น", currency: "สกุลเงิน", copyGreeting: "คัดลอกคำอวยพร", copied: "คัดลอกแล้ว", copiedGreeting: "คัดลอกคำอวยพรท้องถิ่นแล้ว",
+        rankingNote: "หมายเหตุ: นี่เป็นรายการตัวอย่างสำหรับคริสต์มาส ไม่ใช่การจัดอันดับความเป็นมิตรอย่างเป็นทางการ พิจารณาชุมชนชาวจีนที่มั่นคง ความสะดวกด้านภาษา และสภาพแวดล้อมพหุวัฒนธรรม ไม่ใช่คำแนะนำเรื่องการย้ายถิ่นฐาน การลงทุน หรือนโยบาย",
+        aboutKicker: "Earth's Best Coin", aboutTitle: "ให้ความมั่งคั่งและความดีเติบโตด้วยกัน", aboutIntro: "EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization ทุกอารยธรรมรับใช้อารยธรรมมนุษย์ รวมถึง EACO",
+        positioning: "“โทเคน AI + RWA + Web3 ที่ดีที่สุดในโลก” บน Solana", principle: "หลักสูงสุด: ทุกอารยธรรมรับใช้อารยธรรมมนุษย์ รวมถึง EACO",
+        supplyLabel: "อุปทานรวม", lpLabel: "LP ล็อกถาวร", chainLabel: "บล็อกเชน", languageLabel: "ภาษาหน้าเว็บ",
+        fourTitle: "สี่องค์ประกอบ", caLabel: "ที่อยู่สัญญา Solana (CA)", caWarning: "ตรวจสอบที่อยู่สัญญา ระวังโทเคนปลอม",
+        goalsTitle: "ห้าประสงค์หลัก", goal1: "ยกระดับความรู้สึกของบุคคล", goal2: "เพิ่มประสิทธิภาพองค์กร", goal3: "ส่งเสริมความตื่นคิดของสังคม", goal4: "ส่งเสริมการพัฒนาอย่างยั่งยืนของโลก", goal5: "รวม 100 รูปแบบความคิด",
+        aboutNote: "หน้านี้เป็นการแสดงคำอวยพรและข้อมูลระบบนิเวศ ไม่ให้คำสัญญาเรื่องราคา ผลตอบแทน หรือการลงทุน",
+        linksKicker: "ระบบนิเวศ EACO", linksTitle: "สำรวจ EACO ต่อ", linksText: "ช่องทางใช้งานทั่วไปหกช่อง ตั้งแต่เว็บไซต์ทางการและชุมชน ไปจนถึงการแลกเปลี่ยนและสภาพคล่องบนเชน",
+        link1: "เว็บไซต์ทางการ", link2: "eacoSWAP", link3: "คลัง GitHub", link4: "ชุมชน Discord", link5: "สระสภาพคล่อง DAO", link6: "คู่มือที่เป็นมิตรกับชาวจีน",
+        footerTag: "ความกตัญญู · การให้ · การประทานผล · ความเอื้อเฟื้อ", footerBottom: "ขอให้ความมั่งคั่งเติบโต จิตใจมีความดี และทุกชีวิตอยู่ด้วยกัน",
+        disclaimer: "ข้อจำกัดความรับผิดชอบ: หน้านี้ใช้เพื่อคำอวยพรคริสต์มาส การแลกเปลี่ยนวัฒนธรรม และข้อมูลระบบนิเวศเท่านั้น ไม่ใช่คำแนะนำการลงทุน การเสนอขายหลักทรัพย์ หรือคำสัญญาระดมทุน สินทรัพย์คริปโตมีความผันผวนสูง โปรดตรวจสอบที่อยู่สัญญาและข้อกำหนดการปฏิบัติตามกฎหมายท้องถิ่นก่อนทำธุรกรรม อุปทานรวม EACO คือ 1,350,000,000 และ LP 10% ถูกล็อกถาวร โปรดตรวจสอบ CA และระวังโทเคนปลอม"
+      },
+      ja: {
+        title: "EACO · 感謝のクリスマス", navGift: "クリスマスギフト", navCountries: "10か国", navAbout: "EACOについて", navLinks: "エコシステム",
+        heroKicker: "EACO · Christmas 2026", heroTitleA: "感謝を、", heroTitleB: "世界へ届けよう。",
+        heroText: "11の言語、10の国に広がるEACOのクリスマスメッセージ。豊かさと優しさがともに歩み、誠実な心に優しい応えが訪れますように。",
+        heroPrimary: "メッセージを開く", heroSecondary: "10か国を見る", cardGreeting: "メリークリスマス", cardMessage: "あなたが届けた優しさが、豊かさになって戻りますように。",
+        ribbon: "感謝 · 布施 · 回向 · 利他 · 富を世界の祝福に",
+        giftKicker: "感謝の贈り物", giftTitle: "大切な人へ、言葉を贈ろう。", giftIntro: "名前を入力してEACOのクリスマスメッセージを作成できます。送金は行われず、ウォレットの許可も求めません。",
+        storyKicker: "贈り物の本質", storyTitle: "最高の贈り物は、共に成長すること。", storyText: "EACOは、富とは所有することだけではないと考えます。機会を分かち合い、優しさを守り、より多くの命が育つことが豊かさです。",
+        fromLabel: "差出人", toLabel: "贈り先", copyBlessing: "メッセージをコピー", shareBlessing: "ページを共有", giftNote: "無料で作成できます。ウォレット接続・取引・名前の収集はありません。",
+        blessingText: "このメッセージが、平安、豊かさ、尽きることのない幸運をもたらしますように。あなたの優しさが、温かさとなって戻りますように。",
+        countriesKicker: "10か国 · 多くの言語", countriesTitle: "ひとつの祝福、十の響き。", countriesText: "国名・言語・通貨はページの言語に合わせて表示されます。現地の言葉のメッセージをコピーして、大切な人へ届けましょう。",
+        localLanguage: "現地の言語", currency: "通貨", copyGreeting: "メッセージをコピー", copied: "コピーしました", copiedGreeting: "現地のメッセージをコピーしました",
+        rankingNote: "注：これはクリスマス発信用の例示リストであり、友好度の公式ランキングではありません。華人コミュニティの成熟度、日常の言語の利便性、多文化環境を総合的に考慮しています。移民・投資・政策の助言ではありません。",
+        aboutKicker: "Earth's Best Coin", aboutTitle: "富と優しさを、ともに育てる。", aboutIntro: "EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization。すべての文明は人類文明に奉仕する。EACOもまた、である。",
+        positioning: "Solana上の「地球最高のAI + RWA + Web3トークン」。", principle: "最高原則：すべての文明は人類文明に奉仕する。EACOもまた、である。",
+        supplyLabel: "総供給量", lpLabel: "LP永久ロック", chainLabel: "ブロックチェーン", languageLabel: "ページ言語",
+        fourTitle: "四つの要素", caLabel: "Solanaコントラクトアドレス（CA）", caWarning: "コントラクトアドレスを確認し、偽トークンにご注意ください。",
+        goalsTitle: "五つの核心目標", goal1: "個人の認識を高める", goal2: "組織の効率を高める", goal3: "社会文明の進歩を推進する", goal4: "地球の持続可能な発展を促進する", goal5: "100の認知モデルを統合する",
+        aboutNote: "本ページはクリスマスメッセージとエコシステム情報の展示です。価格・収益・投資リターンの約束はありません。",
+        linksKicker: "EACOエコシステム", linksTitle: "EACOをさらに探索しよう。", linksText: "公式サイト、コミュニティ、スワップ、オンチェーン流動性への6つの入口。世界の協力者が築くエコシステムをご覧ください。",
+        link1: "公式サイト", link2: "eacoSWAP", link3: "GitHubリポジトリ", link4: "Discordコミュニティ", link5: "DAO流動性プール", link6: "華人友好ガイド",
+        footerTag: "感謝 · 布施 · 回向 · 利他", footerBottom: "富は高く、心は善く、すべての命が共に栄えますように。",
+        disclaimer: "免責事項：本ページはクリスマスメッセージ、文化交流、エコシステム情報のみを目的とします。投資助言、証券募集、資金調達の約束ではありません。暗号資産は価格変動が激しいため、取引前にコントラクトアドレスと現地の法令を確認してください。EACOの総供給量は1,350,000,000、LPの10%は永久ロックです。CAを確認し、偽トークンにご注意ください。"
+      },
+      ko: {
+        title: "EACO · 감사의 크리스마스", navGift: "크리스마스 선물", navCountries: "10개국", navAbout: "EACO 소개", navLinks: "생태계",
+        heroKicker: "EACO · Christmas 2026", heroTitleA: "감사를,", heroTitleB: "세상에 전하세요.",
+        heroText: "11개 언어, 10개국으로 이어지는 EACO의 크리스마스 축복. 부와 친절이 함께하고, 진심 어린 마음에 부드러운 응답이 찾아오길 바랍니다.",
+        heroPrimary: "축복 열기", heroSecondary: "10개국 둘러보기", cardGreeting: "메리 크리스마스", cardMessage: "당신이 베푼 친절이 풍요로움으로 돌아오길.",
+        ribbon: "감사 · 보시 · 회향 · 이타 · 부를 세상의 축복으로",
+        giftKicker: "감사의 선물", giftTitle: "소중한 사람에게 마음을 전하세요.", giftIntro: "이름을 입력해 EACO 크리스마스 축복을 만드세요. 송금은 이루어지지 않으며 지갑 권한도 요청하지 않습니다.",
+        storyKicker: "선물의 진정한 의미", storyTitle: "최고의 선물은 함께 성장하게 하는 것입니다.", storyText: "EACO는 부가 단순한 소유를 넘어 기회를 나누고 친절을 지키며 더 많은 삶이 번성하도록 돕는 것이라고 믿습니다.",
+        fromLabel: "보내는 사람", toLabel: "받는 사람", copyBlessing: "축복 복사", shareBlessing: "페이지 공유", giftNote: "무료로 만들 수 있습니다. 지갑 연결, 거래, 이름 수집이 없습니다.",
+        blessingText: "이 축복이 평화와 풍요, 끝없는 행운을 가져오길 바랍니다. 당신이 베푼 친절이 따뜻함으로 돌아오길.",
+        countriesKicker: "10개국 · 다양한 언어", countriesTitle: "하나의 축복, 열 개의 울림.", countriesText: "국가, 언어, 통화 이름은 페이지 언어에 맞춰 바뀝니다. 현지 언어의 인사를 복사해 소중한 사람에게 보내세요.",
+        localLanguage: "현지 언어", currency: "통화", copyGreeting: "인사 복사", copied: "복사됨", copiedGreeting: "현지 인사를 복사했습니다",
+        rankingNote: "안내: 이것은 크리스마스 전파용 예시 목록이며 공식 친밀도 순위가 아닙니다. 화교 공동체 성숙도, 일상 언어 편의, 다문화 환경을 종합적으로 고려했습니다. 이민, 투자, 정책 조언이 아닙니다.",
+        aboutKicker: "Earth's Best Coin", aboutTitle: "부와 친절을 함께 기르세요.", aboutIntro: "EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization. 모든 문명은 인류 문명을 위해 봉사합니다. EACO도 그렇습니다.",
+        positioning: "Solana의 ‘지구 최고의 AI + RWA + Web3 토론’.", principle: "최고 원칙: 모든 문명은 인류 문명을 위해 봉사합니다. EACO도 그렇습니다.",
+        supplyLabel: "총 공급량", lpLabel: "LP 영구 잠금", chainLabel: "블록체인", languageLabel: "페이지 언어",
+        fourTitle: "네 가지 요소", caLabel: "Solana 계약 주소(CA)", caWarning: "계약 주소를 확인하고 가짜 토큰을 주의하세요.",
+        goalsTitle: "다섯 핵심 목표", goal1: "개인의 인지 능력 향상", goal2: "조직 효율성 향상", goal3: "사회 문명 진보 추진", goal4: "지구 지속 가능한 발전 촉진", goal5: "100개 인지 모델 통합",
+        aboutNote: "이 페이지는 명절 축복과 생태계 정보를 보여줍니다. 가격, 수익, 투자 수익을 약속하지 않습니다.",
+        linksKicker: "EACO 생태계", linksTitle: "EACO를 더 탐험하세요.", linksText: "공식 사이트, 커뮤니티, 스왑, 온체인 유동성으로 이어지는 여섯 관문. 전 세계 협력자가 만드는 생태계입니다.",
+        link1: "공식 웹사이트", link2: "eacoSWAP", link3: "GitHub 저장소", link4: "Discord 커뮤니티", link5: "DAO 유동성 풀", link6: "화교 친화 가이드",
+        footerTag: "감사 · 보시 · 회향 · 이타", footerBottom: "부는 높이, 마음은 선하게, 모든 생명이 함께 번성하길.",
+        disclaimer: "면책 조항: 이 페이지는 크리스마스 축복, 문화 교류, 생태계 정보만을 위한 것입니다. 투자 조언, 증권 제공, 자금 모집 약속이 아닙니다. 암호자산은 변동성이 매우 크므로 거래 전 계약 주소와 현지 법규를 확인하세요. EACO 총 공급량은 1,350,000,000이며 LP의 10%는 영구 잠금됩니다. CA를 확인하고 가짜 토큰을 주의하세요."
+      },
+      de: {
+        title: "EACO · Weihnachten der Dankbarkeit", navGift: "Weihnachtsgruß", navCountries: "10 Länder", navAbout: "Über EACO", navLinks: "Ökosystem",
+        heroKicker: "EACO · Weihnachten 2026", heroTitleA: "Dankbarkeit", heroTitleB: "in die Welt tragen.",
+        heroText: "Ein EACO-Weihnachtssegen in 11 Sprachen und 10 Ländern — mögen Reichtum und Güte gemeinsam gehen und jedes aufrichtige Herz sanft erhört werden.",
+        heroPrimary: "Segen öffnen", heroSecondary: "10 Länder entdecken", cardGreeting: "Frohe Weihnachten", cardMessage: "Möge die Güte, die du gibst, in Fülle zu dir zurückkehren.",
+        ribbon: "Dankbarkeit · Geben · Hingabe · Altruismus · Lass Reichtum ein Segen für die Welt sein",
+        giftKicker: "Ein Geschenk der Dankbarkeit", giftTitle: "Schreibe etwas für einen besonderen Menschen.", giftIntro: "Füge einen Namen hinzu und erstelle einen EACO-Weihnachtssegen. Es ist eine Botschaft — es erfolgt keine Überweisung und keine Wallet-Freigabe.",
+        storyKicker: "Der wahre Geist", storyTitle: "Das beste Geschenk lässt uns gemeinsam wachsen.", storyText: "EACO glaubt, dass Reichtum mehr bedeutet als Besitz: Chancen teilen, Güte schützen und mehr Leben durch unser Handeln gedeihen lassen.",
+        fromLabel: "Von", toLabel: "An", copyBlessing: "Segen kopieren", shareBlessing: "Seite teilen", giftNote: "Kostenlos. Keine Wallet-Verbindung, keine Transaktionen, keine Namensspeicherung.",
+        blessingText: "Möge dieser Segen dir Frieden, Fülle und endloses Glück bringen. Möge die Güte, die du gibst, mit Wärme zu dir zurückkehren.",
+        countriesKicker: "10 Länder · Viele Sprachen", countriesTitle: "Ein Segen, zehn Echos.", countriesText: "Länder-, Sprach- und Währungsnamen passen sich der Seitensprache an. Kopiere einen lokalen Gruß für einen lieben Menschen.",
+        localLanguage: "Lokale Sprache", currency: "Währung", copyGreeting: "Gruß kopieren", copied: "Kopiert", copiedGreeting: "Lokaler Gruß kopiert",
+        rankingNote: "Hinweis: Dies ist eine illustrative Weihnachtsliste, kein offizielles Freundlichkeitsranking. Berücksichtigt werden etablierte chinesische Gemeinschaften, sprachliche Alltagsvorteile und multikulturelles Umfeld. Keine Einwanderungs-, Anlage- oder Politikberatung.",
+        aboutKicker: "Earth's Best Coin", aboutTitle: "Lass Reichtum und Güte gemeinsam wachsen.", aboutIntro: "EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization. Alle Zivilisation dient der menschlichen Zivilisation, einschließlich EACO.",
+        positioning: "Der „beste AI + RWA + Web3-Token der Erde“ auf Solana.", principle: "Höchstes Prinzip: Alle Zivilisation dient der menschlichen Zivilisation, einschließlich EACO.",
+        supplyLabel: "Gesamtangebot", lpLabel: "Dauerhaft gesperrte LP", chainLabel: "Blockchain", languageLabel: "Seitensprachen",
+        fourTitle: "Vier Elemente", caLabel: "Solana-Vertragsadresse (CA)", caWarning: "Vertragsadresse prüfen. Vorsicht vor gefälschten Token.",
+        goalsTitle: "Fünf Kernziele", goal1: "Individuelle Erkenntnis fördern", goal2: "Organisationseffizienz verbessern", goal3: "Gesellschaftlichen Fortschritt fördern", goal4: "Nachhaltige Entwicklung der Erde fördern", goal5: "100 kognitive Modelle integrieren",
+        aboutNote: "Diese Seite dient der Feiertagsgrüßen und Ökosysteminformation. Sie verspricht keine Preise, Renditen oder Anlagegewinne.",
+        linksKicker: "EACO-Ökosystem", linksTitle: "Entdecke EACO weiter.", linksText: "Sechs nützliche Zugänge: offizielle Website, Community, Swap und On-Chain-Liquidität. Ein Ökosystem globaler Mitgestalter.",
+        link1: "Offizielle Website", link2: "eacoSWAP", link3: "GitHub-Repository", link4: "Discord-Community", link5: "DAO-Liquiditätspool", link6: "Chinesisch-freundlicher Leitfaden",
+        footerTag: "Dankbarkeit · Geben · Hingabe · Altruismus", footerBottom: "Möge Reichtum wachsen, die Absicht gütig sein und alles Leben gemeinsam gedeihen.",
+        disclaimer: "Haftungsausschluss: Diese Seite dient nur Weihnachtsgrüßen, Kulturaustausch und Ökosysteminformationen. Sie ist keine Anlageberatung, kein Wertpapierangebot und kein Spendenzielversprechen. Kryptoassets sind sehr volatil. Prüfe vor Transaktionen die Vertragsadresse und lokale Vorschriften. Das Gesamtangebot von EACO beträgt 1.350.000.000; 10 % der LP sind dauerhaft gesperrt. Prüfe die CA und hüte dich vor gefälschten Token."
+      },
+      fr: {
+        title: "EACO · Noël de gratitude", navGift: "Cadeau de Noël", navCountries: "10 pays", navAbout: "À propos d'EACO", navLinks: "Écosystème",
+        heroKicker: "EACO · Noël 2026", heroTitleA: "Offrons la gratitude", heroTitleB: "au monde entier.",
+        heroText: "Une bénédiction de Noël EACO en 11 langues et 10 pays — que la richesse marche avec la bonté et que chaque cœur sincère reçoive une réponse douce.",
+        heroPrimary: "Ouvrir la bénédiction", heroSecondary: "Découvrir 10 pays", cardGreeting: "Joyeux Noël", cardMessage: "Que la bonté que vous donnez vous revienne en abondance.",
+        ribbon: "Gratitude · Don · Dédicace · Altruisme · Faisons de la richesse une bénédiction pour le monde",
+        giftKicker: "Un cadeau de gratitude", giftTitle: "Écrivez à quelqu'un de précieux.", giftIntro: "Ajoutez un prénom et créez une bénédiction de Noël EACO. Aucun transfert n'est effectué et aucune autorisation de portefeuille n'est demandée.",
+        storyKicker: "Le véritable esprit", storyTitle: "Le plus beau cadeau nous fait grandir ensemble.", storyText: "EACO croit que la richesse ne signifie pas seulement posséder : elle consiste à partager les opportunités, à protéger la bonté et à faire fleurir davantage de vies.",
+        fromLabel: "De", toLabel: "À", copyBlessing: "Copier la bénédiction", shareBlessing: "Partager la page", giftNote: "Gratuit. Aucune connexion de portefeuille, aucune transaction, aucun nom collecté.",
+        blessingText: "Que cette bénédiction vous apporte paix, abondance et bonheur sans fin. Que la bonté que vous donnez vous revienne avec chaleur.",
+        countriesKicker: "10 pays · Plusieurs langues", countriesTitle: "Une bénédiction, dix échos.", countriesText: "Les noms des pays, langues et monnaies suivent la langue de la page. Copiez une salutation locale pour un être cher.",
+        localLanguage: "Langue locale", currency: "Monnaie", copyGreeting: "Copier la salutation", copied: "Copié", copiedGreeting: "Salutation locale copiée",
+        rankingNote: "Remarque : ceci est une liste illustrative de Noël, pas un classement officiel de convivialité. Elle prend en compte la maturité des communautés chinoises, la commodité linguistique et les environnements multiculturels. Ce n'est pas un conseil en immigration, investissement ou politique.",
+        aboutKicker: "Earth's Best Coin", aboutTitle: "Faisons grandir richesse et bonté ensemble.", aboutIntro: "EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization. Toute civilisation sert l'humanité, y compris EACO.",
+        positioning: "Le « meilleur token AI + RWA + Web3 de la Terre » sur Solana.", principle: "Principe suprême : toute civilisation sert l'humanité, y compris EACO.",
+        supplyLabel: "Offre totale", lpLabel: "LP verrouillé définitivement", chainLabel: "Blockchain", languageLabel: "Langues de la page",
+        fourTitle: "Quatre éléments", caLabel: "Adresse du contrat Solana (CA)", caWarning: "Vérifiez l'adresse du contrat. Méfiez-vous des faux tokens.",
+        goalsTitle: "Cinq objectifs principaux", goal1: "Élever la cognition individuelle", goal2: "Améliorer l'efficacité organisationnelle", goal3: "Faire progresser la civilisation sociale", goal4: "Favoriser le développement durable de la Terre", goal5: "Intégrer 100 modèles cognitifs",
+        aboutNote: "Cette page présente des vœux de fête et des informations sur l'écosystème. Elle ne promet aucun prix, rendement ou gain.",
+        linksKicker: "Écosystème EACO", linksTitle: "Continuez à explorer EACO.", linksText: "Six portes d'entrée : site officiel, communauté, échange et liquidité on-chain. Un écosystème bâti par des collaborateurs du monde entier.",
+        link1: "Site officiel", link2: "eacoSWAP", link3: "Dépôt GitHub", link4: "Communauté Discord", link5: "Pool de liquidité DAO", link6: "Guide favorable aux Chinois",
+        footerTag: "Gratitude · Don · Dédicace · Altruisme", footerBottom: "Que la richesse s'élève, que l'intention soit bonne et que toute vie prospère ensemble.",
+        disclaimer: "Avertissement : cette page sert uniquement aux vœux de Noël, aux échanges culturels et aux informations sur l'écosystème. Elle ne constitue pas un conseil en investissement, une offre de titres ou une promesse de collecte de fonds. Les crypto-actifs sont très volatils. Vérifiez l'adresse du contrat et les règles locales avant toute transaction. L'offre totale d'EACO est de 1 350 000 000 ; 10 % de la LP est verrouillé définitivement. Vérifiez le CA et méfiez-vous des faux tokens."
+      },
+      es: {
+        title: "EACO · Navidad de gratitud", navGift: "Regalo de Navidad", navCountries: "10 países", navAbout: "Sobre EACO", navLinks: "Ecosistema",
+        heroKicker: "EACO · Navidad 2026", heroTitleA: "Lleva la gratitud", heroTitleB: "a todo el mundo.",
+        heroText: "Una bendición navideña de EACO en 11 idiomas y 10 países: que la riqueza camine con la bondad y que cada corazón sincero reciba una respuesta amable.",
+        heroPrimary: "Abrir bendición", heroSecondary: "Explorar 10 países", cardGreeting: "Feliz Navidad", cardMessage: "Que la bondad que das vuelva a ti en abundancia.",
+        ribbon: "Gratitud · Dar · Dedicación · Altruismo · Haz de la riqueza una bendición para el mundo",
+        giftKicker: "Un regalo de gratitud", giftTitle: "Escribe para alguien especial.", giftIntro: "Añade un nombre y crea una bendición navideña EACO. Es un mensaje de buena voluntad: no se realiza ninguna transferencia ni se pide permiso de billetera.",
+        storyKicker: "El verdadero espíritu", storyTitle: "El mejor regalo nos ayuda a crecer juntos.", storyText: "EACO cree que la riqueza es más que poseer: compartir oportunidades, proteger la bondad y ayudar a más vidas a florecer.",
+        fromLabel: "De", toLabel: "Para", copyBlessing: "Copiar bendición", shareBlessing: "Compartir página", giftNote: "Gratis. Sin conexión de billetera, sin transacciones y sin recopilar nombres.",
+        blessingText: "Que esta bendición te traiga paz, abundancia y buena fortuna sin fin. Que la bondad que das vuelva a ti con calidez.",
+        countriesKicker: "10 países · Muchos idiomas", countriesTitle: "Una bendición, diez ecos.", countriesText: "Los nombres de países, idiomas y monedas cambian según el idioma de la página. Copia un saludo local para un ser querido.",
+        localLanguage: "Idioma local", currency: "Moneda", copyGreeting: "Copiar saludo", copied: "Copiado", copiedGreeting: "Saludo local copiado",
+        rankingNote: "Nota: esta es una lista ilustrativa navideña, no un ranking oficial de amabilidad. Considera la madurez de las comunidades chinas, la comodidad lingüística y los entornos multiculturales. No es asesoramiento de inmigración, inversión o políticas.",
+        aboutKicker: "Earth's Best Coin", aboutTitle: "Hagamos crecer riqueza y bondad juntas.", aboutIntro: "EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization. Toda civilización sirve a la humanidad, incluida EACO.",
+        positioning: "El «mejor token de IA + RWA + Web3 de la Tierra» en Solana.", principle: "Principio supremo: toda civilización sirve a la humanidad, incluida EACO.",
+        supplyLabel: "Suministro total", lpLabel: "LP bloqueado permanentemente", chainLabel: "Blockchain", languageLabel: "Idiomas de la página",
+        fourTitle: "Cuatro elementos", caLabel: "Dirección del contrato de Solana (CA)", caWarning: "Verifica la dirección del contrato. Cuidado con tokens falsos.",
+        goalsTitle: "Cinco objetivos principales", goal1: "Elevar la cognición individual", goal2: "Mejorar la eficiencia organizativa", goal3: "Impulsar el progreso de la civilización social", goal4: "Promover el desarrollo sostenible de la Tierra", goal5: "Integrar 100 modelos cognitivos",
+        aboutNote: "Esta página muestra saludos festivos e información del ecosistema. No promete precios, rendimientos ni ganancias.",
+        linksKicker: "Ecosistema EACO", linksTitle: "Sigue explorando EACO.", linksText: "Seis accesos útiles: sitio oficial, comunidad, intercambio y liquidez on-chain. Un ecosistema creado por colaboradores globales.",
+        link1: "Sitio oficial", link2: "eacoSWAP", link3: "Repositorio GitHub", link4: "Comunidad Discord", link5: "Pool de liquidez DAO", link6: "Guía amigable con chinos",
+        footerTag: "Gratitud · Dar · Dedicación · Altruismo", footerBottom: "Que la riqueza crezca, la intención sea bondadosa y toda la vida prospere junta.",
+        disclaimer: "Aviso legal: esta página solo ofrece saludos navideños, intercambio cultural e información del ecosistema. No es asesoramiento de inversión, oferta de valores ni promesa de recaudación. Los criptoactivos son muy volátiles. Verifica la dirección del contrato y el cumplimiento local antes de cualquier transacción. El suministro total de EACO es 1.350.000.000; el 10 % de la LP está bloqueado permanentemente. Verifica el CA y cuidado con tokens falsos."
+      },
+      it: {
+        title: "EACO · Un Natale di gratitudine", navGift: "Regalo di Natale", navCountries: "10 paesi", navAbout: "Informazioni su EACO", navLinks: "Ecosistema",
+        heroKicker: "EACO · Natale 2026", heroTitleA: "Porta la gratitudine", heroTitleB: "nel mondo.",
+        heroText: "Una benedizione natalizia EACO in 11 lingue e 10 paesi: che la ricchezza cammini con la gentilezza e ogni cuore sincero riceva una risposta dolce.",
+        heroPrimary: "Apri la benedizione", heroSecondary: "Scopri 10 paesi", cardGreeting: "Buon Natale", cardMessage: "Che la gentilezza che doni ti ritorni in abbondanza.",
+        ribbon: "Gratitudine · Dono · Dedizione · Altruismo · Fai della ricchezza una benedizione per il mondo",
+        giftKicker: "Un dono di gratitudine", giftTitle: "Scrivi per qualcuno di speciale.", giftIntro: "Aggiungi un nome e crea una benedizione natalizia EACO. È un messaggio di buona volontà: nessun trasferimento e nessuna autorizzazione del wallet.",
+        storyKicker: "Il vero spirito", storyTitle: "Il dono migliore ci aiuta a crescere insieme.", storyText: "EACO crede che la ricchezza non sia solo possedere: significa condividere opportunità, proteggere la gentilezza e aiutare più vite a fiorire.",
+        fromLabel: "Da", toLabel: "A", copyBlessing: "Copia benedizione", shareBlessing: "Condividi pagina", giftNote: "Gratuito. Nessuna connessione al wallet, nessuna transazione, nessun nome raccolto.",
+        blessingText: "Che questa benedizione ti porti pace, abbondanza e fortuna senza fine. Che la gentilezza che doni ti ritorni con calore.",
+        countriesKicker: "10 paesi · Molte lingue", countriesTitle: "Una benedizione, dieci echi.", countriesText: "I nomi di paesi, lingue e valute seguono la lingua della pagina. Copia un saluto locale per una persona cara.",
+        localLanguage: "Lingua locale", currency: "Valuta", copyGreeting: "Copia saluto", copied: "Copiato", copiedGreeting: "Saluto locale copiato",
+        rankingNote: "Nota: questo è un elenco illustrativo natalizio, non una classifica ufficiale di cordialità. Considera la maturità delle comunità cinesi, la comodità linguistica e gli ambienti multiculturali. Non è un consiglio su immigrazione, investimenti o politiche.",
+        aboutKicker: "Earth's Best Coin", aboutTitle: "Facciamo crescere ricchezza e gentilezza insieme.", aboutIntro: "EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization. Ogni civiltà serve l'umanità, inclusa EACO.",
+        positioning: "Il «miglior token AI + RWA + Web3 della Terra» su Solana.", principle: "Principio supremo: ogni civiltà serve l'umanità, inclusa EACO.",
+        supplyLabel: "Offerta totale", lpLabel: "LP bloccata permanentemente", chainLabel: "Blockchain", languageLabel: "Lingue della pagina",
+        fourTitle: "Quattro elementi", caLabel: "Indirizzo del contratto Solana (CA)", caWarning: "Verifica l'indirizzo del contratto. Attenzione ai token falsi.",
+        goalsTitle: "Cinque obiettivi principali", goal1: "Elevare la cognizione individuale", goal2: "Migliorare l'efficienza organizzativa", goal3: "Promuovere il progresso della civiltà sociale", goal4: "Favorire lo sviluppo sostenibile della Terra", goal5: "Integrare 100 modelli cognitivi",
+        aboutNote: "Questa pagina presenta auguri festivi e informazioni sull'ecosistema. Non promette prezzi, rendimenti o guadagni.",
+        linksKicker: "Ecosistema EACO", linksTitle: "Continua a esplorare EACO.", linksText: "Sei accessi utili: sito ufficiale, comunità, scambio e liquidità on-chain. Un ecosistema costruito da collaboratori globali.",
+        link1: "Sito ufficiale", link2: "eacoSWAP", link3: "Repository GitHub", link4: "Comunità Discord", link5: "Pool di liquidità DAO", link6: "Guida per la comunità cinese",
+        footerTag: "Gratitudine · Dono · Dedizione · Altruismo", footerBottom: "Che la ricchezza cresca, che l'intenzione sia buona e che ogni vita fiorisca insieme.",
+        disclaimer: "Dichiarazione di non responsabilità: questa pagina serve solo per auguri natalizi, scambio culturale e informazioni sull'ecosistema. Non è consulenza sugli investimenti, offerta di titoli o promessa di raccolta fondi. Le criptovalute sono molto volatili. Verifica l'indirizzo del contratto e i requisiti locali prima di qualsiasi transazione. L'offerta totale di EACO è 1.350.000.000; il 10% della LP è bloccato permanentemente. Verifica il CA e attenzione ai token falsi."
+      },
+      pt: {
+        title: "EACO · Natal de gratidão", navGift: "Presente de Natal", navCountries: "10 países", navAbout: "Sobre a EACO", navLinks: "Ecossistema",
+        heroKicker: "EACO · Natal 2026", heroTitleA: "Leve a gratidão", heroTitleB: "ao mundo inteiro.",
+        heroText: "Uma bênção de Natal da EACO em 11 idiomas e 10 países — que a riqueza caminhe com a bondade e que cada coração sincero receba uma resposta gentil.",
+        heroPrimary: "Abrir bênção", heroSecondary: "Explorar 10 países", cardGreeting: "Feliz Natal", cardMessage: "Que a bondade que você oferece retorne em abundância.",
+        ribbon: "Gratidão · Doação · Dedicação · Altruísmo · Faça da riqueza uma bênção para o mundo",
+        giftKicker: "Um presente de gratidão", giftTitle: "Escreva para alguém especial.", giftIntro: "Adicione um nome e crie uma bênção de Natal da EACO. É uma mensagem de boa vontade — nenhuma transferência é feita e nenhuma permissão de carteira é solicitada.",
+        storyKicker: "O verdadeiro espírito", storyTitle: "O melhor presente nos ajuda a crescer juntos.", storyText: "A EACO acredita que riqueza é mais do que possuir: compartilhar oportunidades, proteger a bondade e ajudar mais vidas a florescer.",
+        fromLabel: "De", toLabel: "Para", copyBlessing: "Copiar bênção", shareBlessing: "Compartilhar página", giftNote: "Grátis. Sem conexão de carteira, sem transações e sem coleta de nomes.",
+        blessingText: "Que esta bênção traga paz, abundância e boa sorte sem fim. Que a bondade que você oferece retorne com calor.",
+        countriesKicker: "10 países · Muitos idiomas", countriesTitle: "Uma bênção, dez ecos.", countriesText: "Os nomes de países, idiomas e moedas acompanham o idioma da página. Copie uma saudação local para alguém querido.",
+        localLanguage: "Idioma local", currency: "Moeda", copyGreeting: "Copiar saudação", copied: "Copiado", copiedGreeting: "Saudação local copiada",
+        rankingNote: "Nota: esta é uma lista ilustrativa de Natal, não um ranking oficial de simpatia. Considera a maturidade das comunidades chinesas, a conveniência linguística e ambientes multiculturais. Não é aconselhamento de imigração, investimento ou políticas.",
+        aboutKicker: "Earth's Best Coin", aboutTitle: "Faça riqueza e bondade crescerem juntas.", aboutIntro: "EACO = Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization. Toda civilização serve à humanidade, incluindo a EACO.",
+        positioning: "O “melhor token de IA + RWA + Web3 da Terra” no Solana.", principle: "Princípio supremo: toda civilização serve à humanidade, incluindo a EACO.",
+        supplyLabel: "Fornecimento total", lpLabel: "LP bloqueado permanentemente", chainLabel: "Blockchain", languageLabel: "Idiomas da página",
+        fourTitle: "Quatro elementos", caLabel: "Endereço do contrato Solana (CA)", caWarning: "Verifique o endereço do contrato. Cuidado com tokens falsos.",
+        goalsTitle: "Cinco objetivos principais", goal1: "Elevar a cognição individual", goal2: "Melhorar a eficiência organizacional", goal3: "Promover o progresso da civilização social", goal4: "Promover o desenvolvimento sustentável da Terra", goal5: "Integrar 100 modelos cognitivos",
+        aboutNote: "Esta página apresenta saudações festivas e informações do ecossistema. Não promete preços, retornos ou ganhos.",
+        linksKicker: "Ecossistema EACO", linksTitle: "Continue explorando a EACO.", linksText: "Seis acessos úteis: site oficial, comunidade, troca e liquidez on-chain. Um ecossistema construído por colaboradores globais.",
+        link1: "Site oficial", link2: "eacoSWAP", link3: "Repositório GitHub", link4: "Comunidade Discord", link5: "Pool de liquidez DAO", link6: "Guia para chineses",
+        footerTag: "Gratidão · Doação · Dedicação · Altruísmo", footerBottom: "Que a riqueza cresça, que a intenção seja boa e que toda a vida floresça junta.",
+        disclaimer: "Aviso legal: esta página serve apenas para saudações de Natal, intercâmbio cultural e informações do ecossistema. Não é consultoria de investimento, oferta de valores mobiliários ou promessa de arrecadação. Criptoativos são muito voláteis. Verifique o endereço do contrato e os requisitos locais antes de qualquer transação. O fornecimento total da EACO é 1.350.000.000; 10% da LP está bloqueado permanentemente. Verifique o CA e cuidado com tokens falsos."
+      }
+    };
+
+    const festivalData = {
+      "zh-CN": {
+        christmas: { name: "圣诞节", date: "25 · 12", greeting: "圣诞快乐", cardMessage: "愿你所付出的善意，\n都以丰盛回到你身边。", blessing: "愿这份祝福带给你平安、丰盛与无尽的好运。愿你所付出的善意，都以温暖回到你身边。", storyKicker: "礼物的真谛", storyTitle: "最好的礼物，是让彼此更好。", storyText: "EACO 相信，财富的意义不止于拥有，更在于分享机会、守护善意，并让更多生命因我们的行动而丰盛。", giftKicker: "一份圣诞感恩礼物" },
+        newyear: { name: "元旦节", date: "01 · 01", greeting: "元旦快乐", cardMessage: "愿新的一年，\n心中有光，脚下有路。", blessing: "愿新的一年为你打开新的可能：身体健康，内心丰盈，所行皆顺，所愿皆成。愿你的每一步都走向更大的善意与自由。", storyKicker: "新年的起点", storyTitle: "把昨天收藏，向新年出发。", storyText: "感恩过去一年所有的相遇与成长。新的一年，愿我们以更清醒的认知、更开放的协作，创造属于自己也属于更多人的价值。", giftKicker: "一份元旦感恩礼物" },
+        spring: { name: "春节", date: "正月初一", greeting: "新春快乐", cardMessage: "愿你团团圆圆，\n好运生生不息。", blessing: "愿新春为你带来团圆、健康与丰盛。愿旧岁的烦恼随冬散去，新年的喜悦像灯火一样长明；愿你所爱的人平安，所做的事顺遂。", storyKicker: "新春的祝福", storyTitle: "灯火可亲，人间皆安。", storyText: "春节是团圆与重新出发的时刻。愿 EACO 的祝福跨过山海，陪伴每一个家庭灯火可亲，也愿财富与善意一起，流向更多需要温暖的角落。", giftKicker: "一份春节感恩礼物" }
+      },
+      en: {
+        christmas: { name: "Christmas", date: "25 · 12", greeting: "Merry Christmas", cardMessage: "May the kindness you give\nreturn to you in abundance.", blessing: "May this blessing bring you peace, abundance, and endless good fortune. May the kindness you give return to you in warmth.", storyKicker: "The True Spirit", storyTitle: "The best gift helps each other grow.", storyText: "EACO believes wealth means more than possession. It means sharing opportunity, protecting kindness, and helping more lives flourish through what we do.", giftKicker: "A Christmas Gift of Gratitude" },
+        newyear: { name: "New Year", date: "01 · 01", greeting: "Happy New Year", cardMessage: "May the new year bring\nlight within and a path ahead.", blessing: "May the new year open new possibilities: good health, inner abundance, smooth paths, and fulfilled wishes. May every step move you toward greater kindness and freedom.", storyKicker: "A New Beginning", storyTitle: "Keep yesterday. Step into tomorrow.", storyText: "Give thanks for every encounter and lesson of the past year. In the year ahead, may clearer thinking and open collaboration create value for you and for many others.", giftKicker: "A New Year Gift of Gratitude" },
+        spring: { name: "Spring Festival", date: "LUNAR 01 · 01", greeting: "Happy Chinese New Year", cardMessage: "May your home be full of reunion,\nand good fortune endure.", blessing: "May the Spring Festival bring reunion, health, and abundance. May last year's worries fade with winter, and new joys shine like lanterns. May your loved ones be safe and your endeavors smooth.", storyKicker: "A Spring Blessing", storyTitle: "Warm lights, peaceful homes.", storyText: "The Spring Festival is a time for reunion and new beginnings. May EACO's blessing cross mountains and seas, bringing warmth to every home and guiding wealth and kindness toward those in need.", giftKicker: "A Spring Festival Gift of Gratitude" }
+      },
+      ms: {
+        christmas: { name: "Krismas", date: "25 · 12", greeting: "Selamat Hari Natal", cardMessage: "Semoga kebaikan yang anda beri\nkembali dalam kelimpahan.", blessing: "Semoga salam ini membawa ketenangan, kelimpahan, dan keberuntungan yang tidak berakhir. Semoga kebaikan anda kembali kepada anda dengan hangat.", storyKicker: "Semangat Sebenar", storyTitle: "Hadiah terbaik membantu sesama manusia.", storyText: "EACO percaya kekayaan bukan sekadar memiliki. Ia bermaksud berkongsi peluang, menjaga kebaikan, dan membantu lebih banyak hayat berkembang.", giftKicker: "Hadiah Krismas Penuh Kesyukuran" },
+        newyear: { name: "Tahun Baharu", date: "01 · 01", greeting: "Selamat Tahun Baharu", cardMessage: "Semoga tahun baharu membawa\ncahaya dan jalan yang cerah.", blessing: "Semoga tahun baharu membuka kemungkinan baharu: sihat, tenang, lancar, dan hajah tercapai. Semoga setiap langkah membawa anda kepada kebaikan dan kebebasan yang lebih besar.", storyKicker: "Permulaan Baharu", storyTitle: "Simpan semalam, melangkah ke esok.", storyText: "Bersyukur untuk setiap pertemuan dan pelajaran tahun lalu. Semoga tahun baharu membawa pemikiran yang lebih jernih dan kerjasama yang lebih terbuka.", giftKicker: "Hadiah Tahun Baharu Penuh Kesyukuran" },
+        spring: { name: "Tahun Baharu Cina", date: "BULAN 01 · 01", greeting: "Selamat Tahun Baharu Cina", cardMessage: "Semoga keluarga berkumpul,\ndan keberuntungan berpanjangan.", blessing: "Semoga Tahun Baharu Cina membawa perjumpaan, kesihatan, dan kelimpahan. Semoga kebimbangan tahun lama hilang bersama musim sejuk dan kegembiraan baharu bersinar seperti lentera.", storyKicker: "Salam Musim Bunga", storyTitle: "Lampu yang hangat, rumah yang damai.", storyText: "Tahun Baharu Cina ialah masa untuk berkumpul dan memulakan semula. Semoga salam EACO merentasi gunung dan laut, membawa kehangatan kepada setiap keluarga.", giftKicker: "Hadiah Tahun Baharu Cina Penuh Kesyukuran" }
+      },
+      th: {
+        christmas: { name: "คริสต์มาส", date: "25 · 12", greeting: "สุขสันต์วันคริสต์มาส", cardMessage: "ขอให้ความดีที่คุณมอบ\nกลับมาในความอุดมสมบูรณ์", blessing: "ขอให้คำอวยพรนี้มอบความสงบ ความมั่งคั่ง และโชคดีที่ไม่สิ้นสุด ขอให้ความดีที่คุณให้กลับมาหาคุณด้วยความอบอุ่น", storyKicker: "แก่นแท้ของของขวัญ", storyTitle: "ของขวัญที่ดีที่สุดคือทำให้กันและกันดีขึ้น", storyText: "EACO เชื่อว่าความมั่งคั่งไม่ใช่เพียงการมี แต่คือการแบ่งปันโอกาส ปกป้องความดี และช่วยให้ชีวิตมากกว่าเติบโต", giftKicker: "ของขวัญคริสต์มาสแห่งความกตัญญู" },
+        newyear: { name: "ปีใหม่", date: "01 · 01", greeting: "สวัสดีปีใหม่", cardMessage: "ขอให้ปีใหม่มีแสงสว่าง\nและเส้นทางที่สดใส", blessing: "ขอให้ปีใหม่เปิดโอกาสใหม่ ทั้งสุขภาพ ความสมบูรณ์ ความสำเร็จ และความปรารถนาที่เป็นจริง ขอให้ทุกก้าวของคุณนำไปสู่ความดีและอิสระที่ยิ่งใหญ่กว่า", storyKicker: "การเริ่มต้นใหม่", storyTitle: "เก็บเมื่อวานไว้ แล้วก้าวสู่อนาคต", storyText: "ขอขอขอขอบคุณทุกการพบและการเรียนรู้ของปีที่ผ่านมา ขอให้ปีใหม่นำมาซึ่งความคิดที่ชัดเจนยิ่งขึ้นและการร่วมมือที่เปิดกว้างยิ่งขึ้น", giftKicker: "ของขวัญปีใหม่แห่งความกตัญญู" },
+        spring: { name: "ตรุษจีน", date: "จันทรา 01 · 01", greeting: "สุขสันต์ตรุษจีน", cardMessage: "ขอให้บ้านมีผู้ช่วย์รัก\nและโชคดีอย่างยืนยาว", blessing: "ขอให้ตรุษจีนนำมาซึ่งการรวมญาติ สุขภาพ และความมั่งคั่ง ขอให้ความห่วงใยของปีที่ผ่านมาจางหายไปพร้อมฤดูหนาว และความสุขใหม่ส่องสว่างเหมือนโคม", storyKicker: "คำอวยพรฤดูใบไม้ผลิ", storyTitle: "โหลนอบอุ่น บ้านที่สงบ", storyText: "ตรุษจีนเป็นเวลาของการรวมครอบครัวและการเริ่มต้นใหม่ ขอให้คำอวยพร EACO ข้ามภูเขาและทะเล นำความอบอุ่นไปสู่ทุกบ้าน", giftKicker: "ของขวัญตรุษจีนแห่งความกตัญญู" }
+      },
+      ja: {
+        christmas: { name: "クリスマス", date: "25 · 12", greeting: "メリークリスマス", cardMessage: "あなたが届けた優しさが、\n豊かさになって戻りますように。", blessing: "このメッセージが、平安、豊かさ、尽きることのない幸運をもたらしますように。あなたの優しさが、温かさとなって戻りますように。", storyKicker: "贈り物の本質", storyTitle: "最高の贈り物は、共に成長すること。", storyText: "EACOは、富とは所有することだけではないと考えます。機会を分かち合い、優しさを守り、より多くの命が育つことが豊かさです。", giftKicker: "感謝のクリスマスギフト" },
+        newyear: { name: "元旦", date: "01 · 01", greeting: "明けましておめでとうございます", cardMessage: "新しい年に、内なる光と\n進む道がありますように。", blessing: "新しい年が新しい可能性を開きますように。健康、内なる豊かさ、穏やかな道、願いの成就。そして一歩一歩が、より大きな優しさと自由へ近づきますように。", storyKicker: "新しい始まり", storyTitle: "昨日を慈しみ、明日へ歩む。", storyText: "過ぎた一年の出会いと学びに感謝します。新しい年は、より明確な思考と開かれた協働が、あなたと多くの人に価値を生む年となりますように。", giftKicker: "感謝の元旦ギフト" },
+        spring: { name: "春節", date: "旧暦 01 · 01", greeting: "春節快樂", cardMessage: "ご家族が笑顔で集い、\n幸運が長く続きますように。", blessing: "春節が再会、健康、豊かさをもたらしますように。去年の悩みは冬とともに消え、新しい喜びがランタンのように灯りますように。愛する人が安心し、道が滑らかでありますように。", storyKicker: "春の祝福", storyTitle: "温かな灯り、安らかな家。", storyText: "春節は再会と新たな始まりの時。EACOの祝福が山と海を越え、すべての家庭に温かさを届け、富と優しさが必要な人へ流れますように。", giftKicker: "感謝の春節ギフト" }
+      },
+      ko: {
+        christmas: { name: "크리스마스", date: "25 · 12", greeting: "메리 크리스마스", cardMessage: "당신이 베푼 친절이\n풍요로움으로 돌아오길.", blessing: "이 축복이 평화와 풍요, 끝없는 행운을 가져오길 바랍니다. 당신이 베푼 친절이 따뜻함으로 돌아오길.", storyKicker: "선물의 진정한 의미", storyTitle: "최고의 선물은 함께 성장하게 하는 것입니다.", storyText: "EACO는 부가 단순한 소유를 넘어 기회를 나누고 친절을 지키며 더 많은 삶이 번성하도록 돕는 것이라고 믿습니다.", giftKicker: "감사의 크리스마스 선물" },
+        newyear: { name: "새해", date: "01 · 01", greeting: "새해 복 많이 받으세요", cardMessage: "새해에 마음속 빛과\n나아갈 길이 있기를.", blessing: "새해가 새로운 가능성을 열어 주길 바랍니다. 건강, 내면의 풍요, 순탄한 길, 이루어지는 소망. 모든 걸음이 더 큰 친절과 자유로 나아가길.", storyKicker: "새로운 시작", storyTitle: "어제를 소중히 하고 내일로 걸어가세요.", storyText: "지난해의 모든 만남과 배움에 감사합니다. 새해에는 더 맑은 생각과 열린 협력이 나와 많은 이에게 가치를 만들기를.", giftKicker: "감사의 새해 선물" },
+        spring: { name: "춘절", date: "음력 01 · 01", greeting: "춘절 복 많이 받으세요", cardMessage: "가족이 함께 모이고\n행운이 오래가기를.", blessing: "춘절이 재회, 건강, 풍요를 가져오길 바랍니다. 지난해의 걱정은 겨울과 함께 사라지고 새로운 기쁨이 등불처럼 밝게 빛나길. 사랑하는 이는 안전하고 모든 일이 순탄하기를.", storyKicker: "봄의 축복", storyTitle: "따뜻한 등불, 평화로운 집.", storyText: "춘절은 재회와 새 출발의 시간입니다. EACO의 축복이 산과 바다를 넘어 모든 가정에 따뜻함을 전하고 부와 친절이 도움이 필요한 이에게 흐르기를.", giftKicker: "감사의 춘절 선물" }
+      },
+      de: {
+        christmas: { name: "Weihnachten", date: "25 · 12", greeting: "Frohe Weihnachten", cardMessage: "Möge die Güte, die du gibst,\nin Fülle zu dir zurückkehren.", blessing: "Möge dieser Segen dir Frieden, Fülle und endloses Glück bringen. Möge die Güte, die du gibst, mit Wärme zu dir zurückkehren.", storyKicker: "Der wahre Geist", storyTitle: "Das beste Geschenk lässt uns gemeinsam wachsen.", storyText: "EACO glaubt, dass Reichtum mehr bedeutet als Besitz: Chancen teilen, Güte schützen und mehr Leben durch unser Handeln gedeihen lassen.", giftKicker: "Ein Weihnachtsgeschenk der Dankbarkeit" },
+        newyear: { name: "Neujahr", date: "01 · 01", greeting: "Frohes neues Jahr", cardMessage: "Möge das neue Jahr Licht\nund einen Weg nach vorn bringen.", blessing: "Möge das neue Jahr neue Möglichkeiten eröffnen: Gesundheit, innere Fülle, klare Wege und erfüllte Wünsche. Möge jeder Schritt dich zu mehr Güte und Freiheit führen.", storyKicker: "Ein neuer Anfang", storyTitle: "Behalte gestern. Gehe morgen entgegen.", storyText: "Sei dankbar für jede Begegnung und Lektion des vergangenen Jahres. Möge klareres Denken und offene Zusammenarbeit im neuen Jahr dir und vielen anderen Wert schaffen.", giftKicker: "Ein Neujahrsgeschenk der Dankbarkeit" },
+        spring: { name: "Frühlingsfest", date: "MOND 01 · 01", greeting: "Frohes chinesisches Neujahr", cardMessage: "Möge dein Zuhause voller Liebe sein\nund das Glück lange bleiben.", blessing: "Möge das Frühlingsfest Wiedervereinigung, Gesundheit und Fülle bringen. Mögen die Sorgen des alten Jahres mit dem Winter vergehen und neue Freude wie Laternen leuchten.", storyKicker: "Ein Frühlingssegen", storyTitle: "Warmes Licht, friedvolle Häuser.", storyText: "Das Frühlingsfest ist eine Zeit der Wiedervereinigung und des Neubeginns. Möge EACOs Segen Berge und Meere überqueren und Wärme in jedes Zuhause tragen.", giftKicker: "Ein Frühlingsfestgeschenk der Dankbarkeit" }
+      },
+      fr: {
+        christmas: { name: "Noël", date: "25 · 12", greeting: "Joyeux Noël", cardMessage: "Que la bonté que vous donnez\nvous revienne en abondance.", blessing: "Que cette bénédiction vous apporte paix, abondance et bonheur sans fin. Que la bonté que vous donnez vous revienne avec chaleur.", storyKicker: "Le véritable esprit", storyTitle: "Le plus beau cadeau nous fait grandir ensemble.", storyText: "EACO croit que la richesse ne signifie pas seulement posséder : elle consiste à partager les opportunités, à protéger la bonté et à faire fleurir davantage de vies.", giftKicker: "Un cadeau de Noël rempli de gratitude" },
+        newyear: { name: "Nouvel An", date: "01 · 01", greeting: "Bonne année", cardMessage: "Que la nouvelle année apporte\nlumière et chemin devant vous.", blessing: "Que la nouvelle année ouvre de nouvelles possibilités : santé, abondance intérieure, chemins sereins et souhaits exaucés. Que chaque pas vous rapproche d'une plus grande bonté et liberté.", storyKicker: "Un nouveau départ", storyTitle: "Chérissez hier. Avancez vers demain.", storyText: "Soyez reconnaissant pour chaque rencontre et leçon de l'année écoulée. Que la nouvelle année apporte une pensée plus claire et une collaboration plus ouverte.", giftKicker: "Un cadeau du Nouvel An rempli de gratitude" },
+        spring: { name: "Nouvel An chinois", date: "LUNAIRE 01 · 01", greeting: "Bonne année chinoise", cardMessage: "Que votre famille soit réunie\net que le bonheur demeure.", blessing: "Que le Nouvel An chinois apporte retrouvailles, santé et abondance. Que les soucis de l'an dernier disparaissent avec l'hiver et que les joies nouvelles brillent comme des lanternes.", storyKicker: "Une bénédiction de printemps", storyTitle: "Des lumières chaudes, des foyers paisibles.", storyText: "Le Nouvel An chinois est un temps de retrouvailles et de renouveau. Que la bénédiction EACO traverse montagnes et mers pour apporter de la chaleur à chaque foyer.", giftKicker: "Un cadeau du Nouvel An chinois rempli de gratitude" }
+      },
+      es: {
+        christmas: { name: "Navidad", date: "25 · 12", greeting: "Feliz Navidad", cardMessage: "Que la bondad que das\nvuelva a ti en abundancia.", blessing: "Que esta bendición te traiga paz, abundancia y buena fortuna sin fin. Que la bondad que das vuelva a ti con calidez.", storyKicker: "El verdadero espíritu", storyTitle: "El mejor regalo nos ayuda a crecer juntos.", storyText: "EACO cree que la riqueza es más que poseer: compartir oportunidades, proteger la bondad y ayudar a más vidas a florecer.", giftKicker: "Un regalo de Navidad con gratitud" },
+        newyear: { name: "Año Nuevo", date: "01 · 01", greeting: "Feliz Año Nuevo", cardMessage: "Que el nuevo año traiga luz\ny un camino por delante.", blessing: "Que el nuevo año abra nuevas posibilidades: salud, abundancia interior, caminos serenos y deseos cumplidos. Que cada paso te acerque a una mayor bondad y libertad.", storyKicker: "Un nuevo comienzo", storyTitle: "Cuida ayer. Camina hacia mañana.", storyText: "Agradece cada encuentro y aprendizaje del año pasado. Que el nuevo año traiga pensamiento más claro y colaboración más abierta para crear valor para ti y para muchos.", giftKicker: "Un regalo de Año Nuevo con gratitud" },
+        spring: { name: "Año Nuevo chino", date: "LUNAR 01 · 01", greeting: "Feliz Año Nuevo chino", cardMessage: "Que tu familia esté reunida\ny la buena fortuna perdure.", blessing: "Que el Año Nuevo chino traiga reencuentro, salud y abundancia. Que las preocupaciones del año pasado se desvanezcan con el invierno y las nuevas alegrías brillen como faroles.", storyKicker: "Una bendición de primavera", storyTitle: "Luces cálidas, hogares en paz.", storyText: "El Año Nuevo chino es tiempo de reencuentro y nuevos comienzos. Que la bendición EACO cruce montañas y mares para llevar calidez a cada hogar.", giftKicker: "Un regalo del Año Nuevo chino con gratitud" }
+      },
+      it: {
+        christmas: { name: "Natale", date: "25 · 12", greeting: "Buon Natale", cardMessage: "Che la gentilezza che doni\nti ritorni in abbondanza.", blessing: "Che questa benedizione ti porti pace, abbondanza e fortuna senza fine. Che la gentilezza che doni ti ritorni con calore.", storyKicker: "Il vero spirito", storyTitle: "Il dono migliore ci aiuta a crescere insieme.", storyText: "EACO crede che la ricchezza non sia solo possedere: significa condividere opportunità, proteggere la gentilezza e aiutare più vite a fiorire.", giftKicker: "Un regalo di Natale di gratitudine" },
+        newyear: { name: "Capodanno", date: "01 · 01", greeting: "Buon anno", cardMessage: "Che il nuovo anno porti luce\ne una strada davanti a te.", blessing: "Che il nuovo anno apra nuove possibilità: salute, abbondanza interiore, cammini sereni e desideri realizzati. Che ogni passo ti avvicini a una maggiore gentilezza e libertà.", storyKicker: "Un nuovo inizio", storyTitle: "Conserva ieri. Avanza verso domani.", storyText: "Ringrazia per ogni incontro e lezione dell'anno passato. Che il nuovo anno porti pensiero più chiaro e collaborazione più aperta per creare valore per te e per molti.", giftKicker: "Un regalo di Capodanno di gratitudine" },
+        spring: { name: "Capodanno cinese", date: "LUNARE 01 · 01", greeting: "Felice Anno Nuovo cinese", cardMessage: "Che la tua famiglia sia riunita\ne la fortuna duri a lungo.", blessing: "Che il Capodanno cinese porti riunioni, salute e abbondanza. Che le preoccupazioni dell'anno passato svaniscano con l'inverno e le nuove gioie brillino come lanterne.", storyKicker: "Una benedizione di primavera", storyTitle: "Luci calde, case pacifiche.", storyText: "Il Capodanno cinese è un momento di riunione e nuovi inizi. Che la benedizione EACO attraversi montagne e mari per portare calore a ogni casa.", giftKicker: "Un regalo del Capodanno cinese di gratitudine" }
+      },
+      pt: {
+        christmas: { name: "Natal", date: "25 · 12", greeting: "Feliz Natal", cardMessage: "Que a bondade que você oferece\nretorne em abundância.", blessing: "Que esta bênção traga paz, abundância e boa sorte sem fim. Que a bondade que você oferece retorne com calor.", storyKicker: "O verdadeiro espírito", storyTitle: "O melhor presente nos ajuda a crescer juntos.", storyText: "A EACO acredita que riqueza é mais do que possuir: compartilhar oportunidades, proteger a bondade e ajudar mais vidas a florescer.", giftKicker: "Um presente de Natal com gratidão" },
+        newyear: { name: "Ano Novo", date: "01 · 01", greeting: "Feliz Ano Novo", cardMessage: "Que o novo ano traga luz\ne um caminho pela frente.", blessing: "Que o novo ano abra novas possibilidades: saúde, abundância interior, caminhos serenos e desejos realizados. Que cada passo o aproxime de maior bondade e liberdade.", storyKicker: "Um novo começo", storyTitle: "Guarde ontem. Caminhe para amanhã.", storyText: "Agradeça cada encontro e aprendizado do ano passado. Que o novo ano traga pensamento mais claro e colaboração mais aberta para criar valor para você e para muitos.", giftKicker: "Um presente de Ano Novo com gratidão" },
+        spring: { name: "Ano Novo Chinês", date: "LUNAR 01 · 01", greeting: "Feliz Ano Novo Chinês", cardMessage: "Que sua família esteja reunida\ne a boa sorte permaneça.", blessing: "Que o Ano Novo Chinês traga reencontro, saúde e abundância. Que as preocupações do ano passado desapareçam com o inverno e as novas alegrias brilhem como lanternas.", storyKicker: "Uma bênção da primavera", storyTitle: "Luzes acolhedoras, lares pacíficos.", storyText: "O Ano Novo Chinês é um momento de reencontro e novos começos. Que a bênção da EACO atravesse montanhas e mares para levar calor a cada lar.", giftKicker: "Um presente do Ano Novo Chinês com gratidão" }
+      }
+    };
+
+    const seasonCopy = {
+      "zh-CN": { title: "EACO · 圣诞元旦春节感恩祝福", navGift: "节日祝福", heroKicker: "EACO · 2026–2027 节日季", heroText: "一份来自 EACO 的节日祝福：从圣诞、元旦到春节，以 11 种语言跨越 10 个国家，愿财富与善意同行，愿每一份真诚都被温柔回应。", heroPrimary: "打开节日祝福", giftIntro: "选择节日并输入名字，生成一份 EACO 祝福。它是一份心意的传递，不会自动转账，也不会要求任何钱包授权。", countriesKicker: "10 个国家 · 华人便利 × Web3 友好", countriesText: "国家名称、语言与货币会随页面语言自动本地化。切换圣诞、元旦或春节，即可复制对应节日的当地语言祝福。", rankingNote: "说明：本名单为节日传播示例，不是官方排名。综合参考华人社区成熟度、中文生活便利、数字资产监管清晰度与 Web3 生态基础；监管清晰不代表投资背书，不构成移民、投资或政策建议。" },
+      en: { title: "EACO · Christmas, New Year & Spring Festival", navGift: "Festival Gifts", heroKicker: "EACO · 2026–2027 Festive Season", heroText: "An EACO festive blessing from Christmas to New Year and the Spring Festival — in 11 languages across 10 countries, may wealth walk with kindness and every sincere heart be gently answered.", heroPrimary: "Open your blessing", giftIntro: "Choose a festival and add a name to create an EACO blessing. It is a message of goodwill — no transfer is made and no wallet permission is requested.", countriesKicker: "10 Countries · Chinese-friendly × Web3-ready", countriesText: "Country, language, and currency names update with the page language. Switch between Christmas, New Year, and Spring Festival to copy each local greeting.", rankingNote: "Note: This is an illustrative festive list, not an official ranking. It considers established Chinese communities, everyday language convenience, digital-asset regulatory clarity, and Web3 ecosystem foundations. Regulatory clarity is not an investment endorsement; this is not immigration, investment, or policy advice." },
+      ms: { title: "EACO · Krismas, Tahun Baharu & Tahun Baharu Cina", navGift: "Hadiah Perayaan", heroKicker: "EACO · Musim Perayaan 2026–2027", heroText: "Salam perayaan EACO dari Krismas hingga Tahun Baharu dan Tahun Baharu Cina — dalam 11 bahasa merentasi 10 negara, semoga kekayaan berjalan bersama kebaikan.", heroPrimary: "Buka salam anda", giftIntro: "Pilih perayaan dan masukkan nama untuk mencipta salam EACO. Ini ialah mesej niat baik — tiada pemindahan wang dan tiada kebenaran wallet diminta.", countriesKicker: "10 Negara · Mesra Cina × Mesra Web3", countriesText: "Nama negara, bahasa, dan mata wang mengikut bahasa halaman. Tukar antara Krismas, Tahun Baharu, dan Tahun Baharu Cina untuk menyalin sapaan setempat.", rankingNote: "Nota: Ini ialah senarai ilustratif, bukan kedudukan rasmi. Ia mempertimbangkan komuniti Cina, kemudahan bahasa, kejelasan peraturan aset digital, dan asas ekosistem Web3. Kejelasan peraturan bukan sokongan pelaburan; bukan nasihat imigrasi, pelaburan, atau dasar." },
+      th: { title: "EACO · คริสต์มาส ปีใหม่ และตรุษจีน", navGift: "ของขวัญเทศกาล", heroKicker: "EACO · ฤดูกาลเทศกาล 2026–2027", heroText: "คำอวยพรเทศกาล EACO จากคริสต์มาส ปีใหม่ ถึงตรุษจีน ใน 11 ภาษา ข้าม 10 ประเทศ ขอให้ความมั่งคั่งเดินไปกับความดี", heroPrimary: "เปิดคำอวยพร", giftIntro: "เลือกเทศกาลและใส่ชื่อเพื่อสร้างคำอวยพร EACO เป็นข้อความแห่งความดีใจ ไม่มีการโอนเงินและไม่ขอสิทธิ์กระเป๋า", countriesKicker: "10 ประเทศ · เป็นมิตรกับชาวจีน × Web3", countriesText: "ชื่อประเทศ ภาษา และสกุลเงินจะเปลี่ยนตามภาษาหน้าเว็บ สลับระหว่างคริสต์มาส ปีใหม่ และตรุษจีนเพื่อคัดลอกคำอวยพรท้องถิ่น", rankingNote: "หมายเหตุ: นี่เป็นรายการตัวอย่าง ไม่ใช่การจัดอันดับอย่างเป็นทางการ พิจารณาชุมชนชาวจีน ความสะดวกด้านภาษา ความชัดเจนของกฎระเบียบสินทรัพย์ดิจิทัล และฐานระบบนิเวศ Web3 ความชัดเจนของกฎระเบียบไม่ใช่การรับรองการลงทุน และไม่ใช่คำแนะนำเรื่องการย้ายถิ่นฐาน การลงทุน หรือนโยบาย" },
+      ja: { title: "EACO · クリスマス・元旦・春節の感謝", navGift: "节日ギフト", heroKicker: "EACO · 2026–2027 ホリデーシーズン", heroText: "クリスマスから元旦、春節へ。11の言語、10の国に広がるEACOの祝福。豊かさと優しさがともに歩み、誠実な心に優しい応えが訪れますように。", heroPrimary: "メッセージを開く", giftIntro: "祭りを選び、名前を入力してEACOのメッセージを作成できます。送金は行われず、ウォレットの許可も求めません。", countriesKicker: "10か国 · 華人に友好 × Web3対応", countriesText: "国名・言語・通貨はページの言語に合わせて表示されます。クリスマス、元旦、春節を切り替えて、現地の言葉のメッセージをコピーできます。", rankingNote: "注：これは例示リストであり、公式ランキングではありません。華人コミュニティの成熟度、言語の利便性、デジタル資産規制の明確さ、Web3基盤を総合考慮しています。規制の明確さは投資の推奨ではありません。移民・投資・政策の助言ではありません。" },
+      ko: { title: "EACO · 크리스마스, 새해, 춘절 감사 축복", navGift: "명절 선물", heroKicker: "EACO · 2026–2027 명절 시즌", heroText: "크리스마스에서 새해와 춘절까지. 11개 언어, 10개국으로 이어지는 EACO의 축복. 부와 친절이 함께하고 진심 어린 마음에 부드러운 응답이 찾아오길.", heroPrimary: "축복 열기", giftIntro: "명절을 선택하고 이름을 입력해 EACO 축복을 만드세요. 송금은 이루어지지 않으며 지갑 권한도 요청하지 않습니다.", countriesKicker: "10개국 · 화교 친화 × Web3 친화", countriesText: "국가, 언어, 통화 이름은 페이지 언어에 맞춰 바뀝니다. 크리스마스, 새해, 춘절을 전환하며 현지 언어의 인사를 복사하세요.", rankingNote: "안내: 이것은 예시 목록이며 공식 순위가 아닙니다. 화교 공동체 성숙도, 언어 편의, 디지털 자산 규제 명확성, Web3 기반을 종합 고려했습니다. 규제 명확성은 투자 추천이 아니며 이민, 투자, 정책 조언이 아닙니다." },
+      de: { title: "EACO · Weihnachten, Neujahr & Frühlingsfest", navGift: "Festgeschenke", heroKicker: "EACO · Festtage 2026–2027", heroText: "Ein EACO-Festsegen von Weihnachten über Neujahr bis zum Frühlingsfest — in 11 Sprachen und 10 Ländern. Mögen Reichtum und Güte gemeinsam gehen.", heroPrimary: "Segen öffnen", giftIntro: "Wähle ein Fest und füge einen Namen hinzu, um einen EACO-Segen zu erstellen. Es erfolgt keine Überweisung und keine Wallet-Freigabe.", countriesKicker: "10 Länder · Chinesisch-freundlich × Web3-ready", countriesText: "Länder-, Sprach- und Währungsnamen folgen der Seitensprache. Wechsle zwischen Weihnachten, Neujahr und Frühlingsfest, um lokale Grüße zu kopieren.", rankingNote: "Hinweis: Dies ist eine illustrative Festliste, kein offizielles Ranking. Berücksichtigt werden chinesische Gemeinschaften, Sprachkomfort, Klarheit der Digitalasset-Regulierung und Web3-Grundlagen. Regulatorische Klarheit ist keine Anlageempfehlung; keine Einwanderungs-, Anlage- oder Politikberatung." },
+      fr: { title: "EACO · Noël, Nouvel An & Nouvel An chinois", navGift: "Cadeaux de fête", heroKicker: "EACO · Saison des fêtes 2026–2027", heroText: "Une bénédiction EACO de Noël au Nouvel An et au Nouvel An chinois — en 11 langues et 10 pays. Que la richesse marche avec la bonté.", heroPrimary: "Ouvrir la bénédiction", giftIntro: "Choisissez une fête et ajoutez un prénom pour créer une bénédiction EACO. Aucun transfert n'est effectué et aucune autorisation de portefeuille n'est demandée.", countriesKicker: "10 pays · Convivialité chinoise × Web3", countriesText: "Les noms des pays, langues et monnaies suivent la langue de la page. Changez de fête pour copier la salutation locale correspondante.", rankingNote: "Remarque : ceci est une liste illustrative, pas un classement officiel. Elle considère la maturité des communautés chinoises, la commodité linguistique, la clarté réglementaire des actifs numériques et les bases Web3. La clarté réglementaire n'est pas une recommandation d'investissement ; ce n'est pas un conseil en immigration, investissement ou politiques." },
+      es: { title: "EACO · Navidad, Año Nuevo y Año Nuevo chino", navGift: "Regalos de fiesta", heroKicker: "EACO · Temporada festiva 2026–2027", heroText: "Una bendición EACO desde Navidad hasta Año Nuevo y Año Nuevo chino — en 11 idiomas y 10 países. Que la riqueza camine con la bondad.", heroPrimary: "Abrir bendición", giftIntro: "Elige una fiesta y añade un nombre para crear una bendición EACO. No se realiza ninguna transferencia ni se pide permiso de billetera.", countriesKicker: "10 países · Amigable con chinos × Web3", countriesText: "Los nombres de países, idiomas y monedas siguen el idioma de la página. Cambia de fiesta para copiar el saludo local correspondiente.", rankingNote: "Nota: esta es una lista ilustrativa, no un ranking oficial. Considera la madurez de las comunidades chinas, la comodidad lingüística, la claridad regulatoria de activos digitales y las bases Web3. La claridad regulatoria no es una recomendación de inversión; no es asesoramiento de inmigración, inversión o políticas." },
+      it: { title: "EACO · Natale, Capodanno e Capodanno cinese", navGift: "Regali festivi", heroKicker: "EACO · Stagione festiva 2026–2027", heroText: "Una benedizione EACO dal Natale al Capodanno e al Capodanno cinese — in 11 lingue e 10 paesi. Che la ricchezza cammini con la gentilezza.", heroPrimary: "Apri la benedizione", giftIntro: "Scegli una festa e aggiungi un nome per creare una benedizione EACO. Nessun trasferimento viene effettuato e nessuna autorizzazione del wallet è richiesta.", countriesKicker: "10 paesi · Accoglienza cinese × Web3", countriesText: "I nomi di paesi, lingue e valute seguono la lingua della pagina. Cambia festa per copiare il saluto locale corrispondente.", rankingNote: "Nota: questo è un elenco illustrativo, non una classifica ufficiale. Considera la maturità delle comunità cinesi, la comodità linguistica, la chiarezza normativa degli asset digitali e le basi Web3. La chiarezza normativa non è una raccomandazione di investimento; non è consulenza su immigrazione, investimenti o politiche." },
+      pt: { title: "EACO · Natal, Ano Novo e Ano Novo Chinês", navGift: "Presentes festivos", heroKicker: "EACO · Temporada festiva 2026–2027", heroText: "Uma bênção EACO do Natal ao Ano Novo e ao Ano Novo Chinês — em 11 idiomas e 10 países. Que a riqueza caminhe com a bondade.", heroPrimary: "Abrir bênção", giftIntro: "Escolha uma festa e adicione um nome para criar uma bênção EACO. Nenhuma transferência é feita e nenhuma permissão de carteira é solicitada.", countriesKicker: "10 países · Acolhimento chinês × Web3", countriesText: "Os nomes de países, idiomas e moedas acompanham o idioma da página. Alterne entre as festas para copiar a saudação local correspondente.", rankingNote: "Nota: esta é uma lista ilustrativa, não um ranking oficial. Considera a maturidade das comunidades chinesas, a conveniência linguística, a clareza regulatória de ativos digitais e as bases Web3. Clareza regulatória não é recomendação de investimento; não é aconselhamento de imigração, investimento ou políticas." }
+    };
+
+    const platformData = [
+      { id: "tiplink", name: "TipLink", group: "gift", kind: "LINK GIFT", free: false, api: "API / SDK", cost: "费用与 API 额度需官方确认", note: "适合一对一链接赠送：接收者可通过 Google 或钱包领取 SOL/SPL。官方文档要求 API Key 仅放在后端。", url: "https://tiplink.io/" },
+      { id: "streamflow", name: "Streamflow", group: "gift", kind: "CLAIM / AIRDROP", free: false, api: "SDK / API", cost: "领取费 0.0237–0.0317 SOL/人", note: "支持领取门户、资格校验、归属期、未领取回收与反女巫；创建 Airdrop 无服务费，但领取人付费。", url: "https://streamflow.finance/airdrops" },
+      { id: "crossmint", name: "Crossmint", group: "gift", kind: "WALLET / TOKEN API", free: false, api: "REST / SDK", cost: "1,000 MAW 免费；Solana NFT 铸造 $0.02/枚", note: "支持 Solana 钱包与代币化分发，可投递到邮箱或社交账号；免费钱包层不等于所有操作免费。", url: "https://www.crossmint.com/" },
+      { id: "airship", name: "Helius AirShip", group: "gift", kind: "COMPRESSED AIRDROP", free: true, api: "OPEN-SOURCE CLI / UI", cost: "软件免费；仅网络费", note: "基于 ZK Compression 的开源批量分发工具，适合大规模低成本空投；需确认钱包支持压缩代币。", url: "https://airship.helius.dev/" },
+      { id: "jupiter-lock", name: "Jupiter Lock", group: "gift", kind: "VESTING / LOCK", free: true, api: "PROGRAM / SCRIPTS", cost: "无协议费；仅网络费", note: "支持 SPL/Token-2022 锁仓与线性释放，合约开源并经审计；不是开箱即用的 REST 赠送 API。", url: "https://developers.jup.ag/docs/lock/index" },
+      { id: "smithii", name: "Smithii", group: "gift", kind: "MULTISENDER", free: false, api: "NO PUBLIC API", cost: "0.001 SOL/钱包 + 网络费", note: "支持 CSV/TXT、持有者快照与去重，单次最多 5,000 地址；通过网页和钱包签名使用。", url: "https://tools.smithii.io/" },
+      { id: "slerf", name: "Slerf Tools", group: "gift", kind: "MULTISENDER", free: false, api: "NO PUBLIC API", cost: "0.008 SOL/批 + 网络费", note: "支持 SPL 与 Token-2022 批量发送；按批计费，适合中小规模名单。", url: "https://slerf.tools/" },
+      { id: "jumpbit", name: "Jumpbit", group: "gift", kind: "MULTISENDER / CLAIM", free: false, api: "NO PUBLIC API", cost: "标准 0.0031 SOL/代币地址；压缩 0.0015 SOL/人", note: "提供批量发送与压缩领取空投；标准模式报价包含新建代币账户租金，适合成本可预测的分发。", url: "https://jumpbit.io/" },
+      { id: "solstack", name: "Solstack", group: "gift", kind: "MULTISENDER / AIRDROP", free: false, api: "NO PUBLIC API", cost: "0.001 SOL/钱包", note: "Solana 多功能工具站，支持批量发送与 Airdrop；发送前仍需核对授权范围与合约交互。", url: "https://solstack.xyz/" },
+      { id: "monkeytools", name: "Monkey Tools", group: "gift", kind: "MULTISENDER", free: true, api: "NO PUBLIC API", cost: "0 服务费；网络费 + 新账户租金", note: "批量发送、归属期与快照工具；适合一次性免费分发，但接收人首次持有代币时可能产生租金。", url: "https://monkeytools.io/" },
+      { id: "helius", name: "Helius", group: "api", kind: "SOLANA RPC / DAS", free: true, api: "RPC / REST / WS", cost: "100 万 credits/月；10 RPC req/s", note: "Solana 原生基础设施，可查询余额、解析交易、发送已签名交易；免费档 sendTransaction 为 1 次/秒。", url: "https://www.helius.dev/" },
+      { id: "alchemy", name: "Alchemy", group: "api", kind: "SOLANA RPC", free: true, api: "RPC / WS", cost: "3,000 万 CU/月；300 CU/s", note: "多链开发者平台，免费档支持 Solana RPC 与 WebSocket；需按方法消耗的 CU 估算额度。", url: "https://www.alchemy.com/solana" },
+      { id: "chainstack", name: "Chainstack", group: "api", kind: "SOLANA RPC", free: true, api: "RPC / WS", cost: "300 万请求单元/月；主网 5 req/s", note: "无需信用卡的 Developer 档；部分索引方法仅付费档可用，适合轻量生产原型。", url: "https://chainstack.com/solana" },
+      { id: "ankr", name: "Ankr", group: "api", kind: "MULTICHAIN RPC", free: true, api: "RPC / HTTPS", cost: "2 亿 credits/月；约 30 req/s", note: "多链 RPC，免费档额度较高；Solana 请求按 credits 计费，需确认高级方法限制。", url: "https://www.ankr.com/chain/solana" },
+      { id: "getblock", name: "GetBlock", group: "api", kind: "SOLANA RPC", free: true, api: "RPC / WS", cost: "5 万 CU/天；20 req/s", note: "提供 Solana 主网、测试网端点；免费档适合开发验证，生产发送需评估日额度。", url: "https://getblock.io/nodes/sol/" },
+      { id: "infura", name: "Infura", group: "api", kind: "SOLANA RPC", free: true, api: "RPC / HTTPS", cost: "300 万 credits/天；约 3 次调用/秒", note: "支持 Solana 的免费 Core 档；按 160 credits/方法计费，适合低频验证和状态查询。", url: "https://www.infura.com/networks/solana" },
+      { id: "shyft", name: "Shyft", group: "api", kind: "SOLANA DATA API", free: true, api: "RPC / REST", cost: "Free credits；10 req/s", note: "提供 Solana 数据与解析能力；部分索引方法在免费档受限，接入前需逐项验证。", url: "https://shyft.to/" },
+      { id: "tatum", name: "Tatum", group: "api", kind: "RPC / REST / SDK", free: true, api: "RPC / REST", cost: "10 万 credits；3 req/s", note: "多链开发者 API；免费档对 getBalance、getProgramAccounts 等方法可能有限制。", url: "https://docs.tatum.com/reference/rpc-solana-getsupply" },
+      { id: "drpc", name: "dRPC", group: "api", kind: "MULTICHAIN RPC", free: true, api: "RPC / HTTPS", cost: "名义 5,000 万 CU/月；25 req/s", note: "多链路由 RPC；免费密钥下 Solana 可用性需实测，页面曾提示 free plan 不可用。", url: "https://drpc.org/" },
+      { id: "quicknode", name: "QuickNode", group: "api", kind: "SOLANA RPC", free: false, api: "RPC / WS", cost: "1 个月试用 1,000 万 credits", note: "多链 RPC 与开发者工具；这是试用而非永久免费档，适合短期压测和原型验证。", url: "https://www.quicknode.com/chains/solana" }
+    ];
+
+    const platformCopy = {
+      "zh-CN": { navPlatforms: "赠送备选", kicker: "Solana 赠送与 API 目录", title: "10 个赠送平台，10 个 API 备选。", intro: "按链接赠送、领取分发、批量发送、锁仓与 RPC/API 分类。免费额度、服务费和网络费分别标注，可手动选择并复制集成清单。", all: "全部 20", gift: "赠送 / 分发 10", api: "API / RPC 10", free: "免费 / 试用", selected: "我的选择", count: "显示 {n} 个备选方案", selectionTitle: "我的集成清单", selectionHint: "点击“加入选择”。清单只保存在本机浏览器，不会配置密钥或发起交易。", empty: "尚未选择平台。", add: "加入选择", remove: "移出选择", open: "官方网站", copy: "复制集成清单", clear: "清空选择", copied: "集成清单已复制", source: "口径日期：2026-12-14。名单为集成备选，不是官方“全球前十”排名。免费 API 通常只提供 RPC/数据能力，不等于免费转账；所有方案均需后端签名、手续费预算、防重与合规审核。费率与额度请在正式发送前回到官方页面复核。" },
+      en: { navPlatforms: "Gift options", kicker: "Solana Gift & API Directory", title: "10 gifting platforms. 10 API options.", intro: "Browse link gifts, claim distribution, bulk send, locks, and RPC/API providers. Free quotas, service fees, and network fees are labeled separately; select options to copy an integration plan.", all: "All 20", gift: "Gifting / Distribution 10", api: "API / RPC 10", free: "Free / Trial", selected: "My selection", count: "Showing {n} options", selectionTitle: "My integration plan", selectionHint: "Choose “Add to plan”. It stays in this browser only; no keys are configured and no transaction is sent.", empty: "No platforms selected yet.", add: "Add to plan", remove: "Remove", open: "Official website", copy: "Copy integration plan", clear: "Clear selection", copied: "Integration plan copied", source: "Checked 2026-12-14. This is an integration shortlist, not an official global top-10 ranking. Free APIs usually provide RPC/data access, not free transfers. Every option needs backend signing, a fee budget, duplicate protection, and compliance review. Recheck official fees and quotas before sending." },
+      ms: { navPlatforms: "Pilihan hadiah", kicker: "Direktori Hadiah & API Solana", title: "10 platform hadiah, 10 pilihan API.", intro: "Lihat hadiah pautan, pengagihan tuntutan, hantar pukal, lock dan RPC/API. Kuota percuma, fi perkhidmatan dan fi rangkaian dipisahkan.", all: "Semua 20", gift: "Hadiah / Pengagihan 10", api: "API / RPC 10", free: "Percuma / Percubaan", selected: "Pilihan saya", count: "Memaparkan {n} pilihan", selectionTitle: "Pelan integrasi saya", selectionHint: "Pilih “Tambah”. Disimpan dalam pelayar ini sahaja; tiada transaksi dihantar.", empty: "Belum ada pilihan.", add: "Tambah", remove: "Buang", open: "Laman rasmi", copy: "Salin pelan", clear: "Kosongkan", copied: "Pelan disalin", source: "Disemak 2026-12-14. Senarai integrasi, bukan ranking rasmi. API percuma bukan bermaksud pemindahan percuma. Semak fi rasmi sebelum menghantar." },
+      th: { navPlatforms: "ตัวเลือกของขวัญ", kicker: "ไดเรกทอรีของขวัญและ API Solana", title: "10 แพลตฟอร์มของขวัญ 10 ตัวเลือก API", intro: "แสดงของขวัญแบบลิงก์ การแจกแบบเคลม การส่งกลุ่ม การล็อก และ RPC/API พร้อมแยกโควตาฟรีและค่าธรรมเนียม", all: "ทั้งหมด 20", gift: "ของขวัญ / แจก 10", api: "API / RPC 10", free: "ฟรี / ทดลอง", selected: "รายการของฉัน", count: "แสดง {n} รายการ", selectionTitle: "แผนการเชื่อมต่อของฉัน", selectionHint: "เลือก“เพิ่ม” บันทึกในเบราว์เซอร์นี้เท่านั้น ไม่ส่งธุรกรรม", empty: "ยังไม่ได้เลือก", add: "เพิ่ม", remove: "ลบ", open: "เว็บไซต์ทางการ", copy: "คัดลอกแผน", clear: "ล้างรายการ", copied: "คัดลอกแผนแล้ว", source: "ตรวจสอบ 2026-12-14 เป็นรายการประกอบ ไม่ใช่อันดับทางการ API ฟรีไม่ใช่การโอนฟรี กรุณาตรวจสอบค่าธรรมเนียมก่อนส่ง" },
+      ja: { navPlatforms: "ギフト候補", kicker: "Solanaギフト・APIディレクトリ", title: "10のギフトプラットフォーム、10のAPI候補", intro: "リンクギフト、クレーム配布、一括送信、ロック、RPC/APIを分類。無料枠、サービス料、ネットワーク料を分けて表示します。", all: "すべて20", gift: "ギフト / 配布 10", api: "API / RPC 10", free: "無料 / トライアル", selected: "選択中", count: "{n}件を表示", selectionTitle: "統合プラン", selectionHint: "「追加」を選択。ブラウザ内のみに保存され、送金は行われません。", empty: "未選択です。", add: "追加", remove: "削除", open: "公式サイト", copy: "プランをコピー", clear: "選択をクリア", copied: "プランをコピーしました", source: "2026-12-14確認。公式の世界ランキングではありません。無料APIは無料送金を意味しません。送信前に公式料金を再確認してください。" },
+      ko: { navPlatforms: "선물 옵션", kicker: "Solana 선물 및 API 디렉터리", title: "선물 플랫폼 10개, API 옵션 10개", intro: "링크 선물, 클레임 배포, 일괄 전송, 잠금, RPC/API를 분류해 표시합니다. 무료 한도와 수수료를 구분합니다.", all: "전체 20", gift: "선물 / 배포 10", api: "API / RPC 10", free: "무료 / 체험", selected: "내 선택", count: "{n}개 표시", selectionTitle: "내 연동 계획", selectionHint: "“추가”를 선택하세요. 브라우저에만 저장되며 거래는 발생하지 않습니다.", empty: "선택한 항목이 없습니다.", add: "추가", remove: "제거", open: "공식 사이트", copy: "계획 복사", clear: "선택 지우기", copied: "계획을 복사했습니다", source: "2026-12-14 확인. 공식 순위가 아닌 연동 후보 목록입니다. 무료 API는 무료 송금을 의미하지 않습니다. 전송 전 공식 수수료를 다시 확인하세요." },
+      de: { navPlatforms: "Geschenkoptionen", kicker: "Solana-Geschenk- & API-Verzeichnis", title: "10 Geschenkplattformen, 10 API-Optionen.", intro: "Link-Geschenke, Claim-Verteilung, Massensendungen, Sperren und RPC/API werden mit getrennten Gebühren und Kontingenten angezeigt.", all: "Alle 20", gift: "Geschenke / Verteilung 10", api: "API / RPC 10", free: "Kostenlos / Test", selected: "Meine Auswahl", count: "{n} Optionen", selectionTitle: "Mein Integrationsplan", selectionHint: "„Hinzufügen“ wählen. Nur lokal gespeichert; keine Transaktion.", empty: "Noch keine Auswahl.", add: "Hinzufügen", remove: "Entfernen", open: "Offizielle Website", copy: "Plan kopieren", clear: "Auswahl leeren", copied: "Plan kopiert", source: "Geprüft am 2026-12-14. Keine offizielle Top-10-Rangliste. Kostenlose API bedeutet keine kostenlosen Transfers. Gebühren vor dem Senden prüfen." },
+      fr: { navPlatforms: "Options cadeaux", kicker: "Annuaire Solana cadeaux et API", title: "10 plateformes cadeaux, 10 options API.", intro: "Liens cadeaux, distribution par claim, envois groupés, verrouillage et RPC/API sont classés avec quotas et frais distincts.", all: "Tout 20", gift: "Cadeaux / Distribution 10", api: "API / RPC 10", free: "Gratuit / Essai", selected: "Ma sélection", count: "{n} options", selectionTitle: "Mon plan d’intégration", selectionHint: "Choisissez « Ajouter ». Enregistré uniquement dans ce navigateur ; aucune transaction.", empty: "Aucune sélection.", add: "Ajouter", remove: "Retirer", open: "Site officiel", copy: "Copier le plan", clear: "Effacer", copied: "Plan copié", source: "Vérifié le 2026-12-14. Liste de travail, pas un classement officiel. Une API gratuite ne signifie pas des transferts gratuits. Vérifiez les frais avant l’envoi." },
+      es: { navPlatforms: "Opciones de regalo", kicker: "Directorio de regalos y API de Solana", title: "10 plataformas de regalos, 10 opciones API.", intro: "Enlaces de regalo, distribución por reclamo, envíos masivos, bloqueos y RPC/API con cuotas y comisiones separadas.", all: "Todo 20", gift: "Regalos / Distribución 10", api: "API / RPC 10", free: "Gratis / Prueba", selected: "Mi selección", count: "{n} opciones", selectionTitle: "Mi plan de integración", selectionHint: "Elige «Añadir». Solo se guarda en este navegador; no se envían transacciones.", empty: "Sin selección.", add: "Añadir", remove: "Quitar", open: "Sitio oficial", copy: "Copiar plan", clear: "Borrar selección", copied: "Plan copiado", source: "Verificado el 2026-12-14. Lista de integración, no ranking oficial. Una API gratuita no implica transferencias gratuitas. Revisa las comisiones antes de enviar." },
+      it: { navPlatforms: "Opzioni regalo", kicker: "Directory regali e API Solana", title: "10 piattaforme regalo, 10 opzioni API.", intro: "Link regalo, distribuzione claim, invii massivi, lock e RPC/API con quote e commissioni separate.", all: "Tutto 20", gift: "Regali / Distribuzione 10", api: "API / RPC 10", free: "Gratis / Prova", selected: "La mia selezione", count: "{n} opzioni", selectionTitle: "Il mio piano di integrazione", selectionHint: "Scegli «Aggiungi». Salvato solo nel browser; nessuna transazione.", empty: "Nessuna selezione.", add: "Aggiungi", remove: "Rimuovi", open: "Sito ufficiale", copy: "Copia piano", clear: "Svuota", copied: "Piano copiato", source: "Verificato il 2026-12-14. Elenco di integrazione, non classifica ufficiale. API gratuite non significa trasferimenti gratuiti. Verifica le commissioni prima dell’invio." },
+      pt: { navPlatforms: "Opções de presente", kicker: "Diretório de presentes e API Solana", title: "10 plataformas de presentes, 10 opções de API.", intro: "Links de presente, distribuição por resgate, envios em massa, bloqueios e RPC/API com cotas e taxas separadas.", all: "Tudo 20", gift: "Presentes / Distribuição 10", api: "API / RPC 10", free: "Grátis / Teste", selected: "Minha seleção", count: "{n} opções", selectionTitle: "Meu plano de integração", selectionHint: "Escolha “Adicionar”. Salvo apenas neste navegador; nenhuma transação.", empty: "Nenhuma seleção.", add: "Adicionar", remove: "Remover", open: "Site oficial", copy: "Copiar plano", clear: "Limpar", copied: "Plano copiado", source: "Verificado em 2026-12-14. Lista de integração, não ranking oficial. API grátis não significa transferências grátis. Confira as taxas antes de enviar." }
+    };
+
+    const claimCopy = {
+      "zh-CN": { navClaim: "领取专题", claimKicker: "Solana Claim Portal", claimTitle: "留下地址，生成节日领取单。", claimIntro: "当前为安全演示模式：只在你的浏览器本地生成领取单，不连接钱包、不请求授权、不发送任何资产。", claimAsideTitle: "先验证地址，再配置安全后端。", claimAsideText: "真实空投需要托管钱包、私钥签名、手续费预算、防重复领取与合规风控。Helius API Key 不能代替这些基础设施。", addressLabel: "Solana 钱包地址", placeholder: "例如：7xKX...", claimButton: "验证地址并生成领取单", claimNote: "演示领取单仅保存在本机浏览器；清除浏览器数据后会丢失。请勿输入私钥或助记词。", ecnhNote: "需发行方授权", status: "DEMO · NOT LIVE", resultTitle: "演示领取单已生成", copyRecord: "复制领取单", faqKicker: "Claim FAQ · 30 Questions", faqTitle: "领取专题：30个常见问题。", faqIntro: "关于 Solana 地址、EACO、SOL、USDT、eCNH、Helius、手续费、风控与合规，这里给出清晰答案。", faqLangNote: "问答提供中英双语 / Bilingual Q&A" },
+      en: { navClaim: "Claim", claimKicker: "Solana Claim Portal", claimTitle: "Leave an address. Create a festive claim record.", claimIntro: "Safe demo mode: the claim record is created only in your browser. No wallet connection, no signature request, and no asset transfer.", claimAsideTitle: "Validate the address, then configure a secure backend.", claimAsideText: "A real airdrop needs a custody wallet, private-key signing, a fee budget, duplicate-claim protection, and compliance controls. A Helius API key cannot replace these.", addressLabel: "Solana wallet address", placeholder: "e.g. 7xKX...", claimButton: "Validate & create claim record", claimNote: "The demo record is stored only in this browser and is lost if browser data is cleared. Never enter a private key or seed phrase.", ecnhNote: "Issuer approval required", status: "DEMO · NOT LIVE", resultTitle: "Demo claim record created", copyRecord: "Copy record", faqKicker: "Claim FAQ · 30 Questions", faqTitle: "Claim guide: 30 common questions.", faqIntro: "Clear answers about Solana addresses, EACO, SOL, USDT, eCNH, Helius, fees, risk controls, and compliance.", faqLangNote: "Bilingual Q&A / 中英双语问答" },
+      ms: { navClaim: "Tuntutan", claimKicker: "Portal Tuntutan Solana", claimTitle: "Tinggalkan alamat, cipta rekod tuntutan.", claimIntro: "Mod demo selamat: rekod hanya dibuat dalam pelayar anda. Tiada sambungan wallet, tiada permintaan tandatangan, dan tiada pemindahan aset.", claimAsideTitle: "Sahkan alamat, kemudian sediakan backend selamat.", claimAsideText: "Airdrop sebenar memerlukan wallet simpanan, tandatangan kunci peribadi, bajet fi, perlindungan tuntutan pendua dan kawalan pematuhan.", addressLabel: "Alamat wallet Solana", placeholder: "Contoh: 7xKX...", claimButton: "Sahkan & cipta rekod", claimNote: "Rekod demo disimpan dalam pelayar ini sahaja. Jangan masukkan kunci peribadi atau frasa benih.", ecnhNote: "Perlu kelulusan pengeluar", status: "DEMO · BELUM AKTIF", resultTitle: "Rekod demo dicipta", copyRecord: "Salin rekod", faqKicker: "Soalan Lazim · 30", faqTitle: "Panduan tuntutan: 30 soalan.", faqIntro: "Jawapan tentang alamat Solana, EACO, SOL, USDT, eCNH, Helius, fi, risiko dan pematuhan.", faqLangNote: "Soalan dua bahasa / Bilingual Q&A" },
+      th: { navClaim: "รับของขวัญ", claimKicker: "พอร์ทัลรับ Solana", claimTitle: "กรอกที่อยู่และสร้างใบรับของขวัญ", claimIntro: "โหมดสาธิตปลอดภัย: สร้างรายการในเบราว์เซอร์เท่านั้น ไม่เชื่อมต่อกระเป๋า ไม่ขอลายเซ็น และไม่โอนทรัพย์สิน", claimAsideTitle: "ตรวจสอบที่อยู่ แล้วตั้งค่าแบ็กเอนด์ที่ปลอดภัย", claimAsideText: "แอร์ดรอปจริงต้องมีกระเป๋าฝาก custody กุญแจส่วนตัว งบค่าธรรมเนียม ระบบป้องกันการรับซ้ำ และการควบคุม-compliance", addressLabel: "ที่อยู่กระเป๋า Solana", placeholder: "ตัวอย่าง: 7xKX...", claimButton: "ตรวจสอบและสร้างรายการ", claimNote: "รายการสาธิตเก็บในเบราว์เซอร์นี้เท่านั้น ห้ามกรอกคีย์ส่วนตัวหรือคำช่วยจำ", ecnhNote: "ต้องได้รับอนุญาตจากผู้ออก", status: "สาธิต · ยังไม่เปิดใช้งาน", resultTitle: "สร้างรายการสาธิตแล้ว", copyRecord: "คัดลอกรายการ", faqKicker: "คำถามที่พบบ่อย · 30 ข้อ", faqTitle: "คู่มือการรับ: 30 คำถาม", faqIntro: "คำตอบเกี่ยวกับที่อยู่ Solana, EACO, SOL, USDT, eCNH, Helius, ค่าธรรมเนียม ความเสี่ยง และการปฏิบัติตามกฎหมาย", faqLangNote: "คำถามสองภาษา / Bilingual Q&A" },
+      ja: { navClaim: "受取", claimKicker: "Solana受取ポータル", claimTitle: "アドレスを入力して受取記録を作成。", claimIntro: "安全なデモモードです。記録はブラウザ内にのみ作成され、ウォレット接続、署名要求、資産送付は行いません。", claimAsideTitle: "アドレスを検証し、安全なバックエンドを設定します。", claimAsideText: "実際のエアドロップには保管ウォレット、秘密鍵署名、手数料予算、重複受取防止、コンプライアンス管理が必要です。", addressLabel: "Solanaウォレットアドレス", placeholder: "例：7xKX...", claimButton: "検証して記録を作成", claimNote: "デモ記録はこのブラウザにのみ保存されます。秘密鍵やシードフレーズは入力しないでください。", ecnhNote: "発行者承認が必要", status: "デモ · 未公開", resultTitle: "デモ受取記録を作成しました", copyRecord: "記録をコピー", faqKicker: "よくある質問 · 30", faqTitle: "受取ガイド：30の質問", faqIntro: "Solanaアドレス、EACO、SOL、USDT、eCNH、Helius、手数料、リスク管理、規制について。", faqLangNote: "バイリンガルQ&A / 中英双语问答" },
+      ko: { navClaim: "수령", claimKicker: "Solana 수령 포털", claimTitle: "주소를 입력하고 수령 기록을 만드세요.", claimIntro: "안전한 데모 모드입니다. 기록은 브라우저에만 생성되며 지갑 연결, 서명 요청, 자산 전송은 없습니다.", claimAsideTitle: "주소를 검증하고 안전한 백엔드를 구성하세요.", claimAsideText: "실제 에어드랍에는 보관 지갑, 개인 키 서명, 수수료 예산, 중복 수령 방지, 컴플라이언스 관리가 필요합니다.", addressLabel: "Solana 지갑 주소", placeholder: "예: 7xKX...", claimButton: "검증 및 기록 생성", claimNote: "데모 기록은 이 브라우저에만 저장됩니다. 개인 키나 시드 문구를 입력하지 마세요.", ecnhNote: "발행자 승인 필요", status: "데모 · 미활성", resultTitle: "데모 수령 기록 생성됨", copyRecord: "기록 복사", faqKicker: "자주 묻는 질문 · 30", faqTitle: "수령 가이드: 30가지 질문", faqIntro: "Solana 주소, EACO, SOL, USDT, eCNH, Helius, 수수료, 위험 관리 및 규제에 대한 답변.", faqLangNote: "이중 언어 Q&A / Bilingual Q&A" },
+      de: { navClaim: "Claim", claimKicker: "Solana-Claim-Portal", claimTitle: "Adresse hinterlassen. Festrecord erstellen.", claimIntro: "Sicherer Demo-Modus: Der Datensatz wird nur im Browser erstellt. Keine Wallet-Verbindung, keine Signatur, kein Asset-Transfer.", claimAsideTitle: "Adresse prüfen, dann sicheres Backend konfigurieren.", claimAsideText: "Ein echter Airdrop benötigt Custody-Wallet, Private-Key-Signatur, Fee-Budget, Duplikatsschutz und Compliance-Kontrollen.", addressLabel: "Solana-Wallet-Adresse", placeholder: "z. B. 7xKX...", claimButton: "Prüfen & Datensatz erstellen", claimNote: "Der Demo-Datensatz wird nur in diesem Browser gespeichert. Niemals Private Keys oder Seed-Phrasen eingeben.", ecnhNote: "Emittentengenehmigung nötig", status: "DEMO · NICHT LIVE", resultTitle: "Demo-Datensatz erstellt", copyRecord: "Datensatz kopieren", faqKicker: "Claim-FAQ · 30 Fragen", faqTitle: "Claim-Leitfaden: 30 Fragen.", faqIntro: "Antworten zu Solana-Adressen, EACO, SOL, USDT, eCNH, Helius, Gebühren, Risiko und Compliance.", faqLangNote: "Zweisprachige Q&A / Bilingual Q&A" },
+      fr: { navClaim: "Réclamer", claimKicker: "Portail de réclamation Solana", claimTitle: "Laissez une adresse. Créez un reçu de fête.", claimIntro: "Mode démo sûr : le reçu est créé uniquement dans votre navigateur. Aucune connexion de wallet, signature ou transfert.", claimAsideTitle: "Validez l'adresse, puis configurez un backend sécurisé.", claimAsideText: "Un vrai airdrop exige un wallet de garde, une signature par clé privée, un budget de frais, une anti-duplication et des contrôles de conformité.", addressLabel: "Adresse du wallet Solana", placeholder: "ex. 7xKX...", claimButton: "Valider et créer le reçu", claimNote: "Le reçu démo reste dans ce navigateur. Ne saisissez jamais de clé privée ou de phrase de récupération.", ecnhNote: "Autorisation de l'émetteur requise", status: "DÉMO · NON ACTIF", resultTitle: "Reçu démo créé", copyRecord: "Copier le reçu", faqKicker: "FAQ · 30 questions", faqTitle: "Guide de réclamation : 30 questions.", faqIntro: "Réponses sur les adresses Solana, EACO, SOL, USDT, eCNH, Helius, les frais, les risques et la conformité.", faqLangNote: "Q&R bilingues / Bilingual Q&A" },
+      es: { navClaim: "Reclamar", claimKicker: "Portal de reclamo Solana", claimTitle: "Deja una dirección. Crea un registro festivo.", claimIntro: "Modo demo seguro: el registro se crea solo en tu navegador. Sin conexión de billetera, firma ni transferencia.", claimAsideTitle: "Valida la dirección y configura un backend seguro.", claimAsideText: "Un airdrop real requiere wallet de custodia, firma con clave privada, presupuesto de comisiones, prevención de duplicados y controles de cumplimiento.", addressLabel: "Dirección de billetera Solana", placeholder: "ej. 7xKX...", claimButton: "Validar y crear registro", claimNote: "El registro demo se guarda solo en este navegador. Nunca ingreses claves privadas ni frases semilla.", ecnhNote: "Requiere autorización del emisor", status: "DEMO · NO ACTIVO", resultTitle: "Registro demo creado", copyRecord: "Copiar registro", faqKicker: "Preguntas frecuentes · 30", faqTitle: "Guía de reclamo: 30 preguntas.", faqIntro: "Respuestas sobre direcciones Solana, EACO, SOL, USDT, eCNH, Helius, comisiones, riesgos y cumplimiento.", faqLangNote: "Preguntas bilingües / Bilingual Q&A" },
+      it: { navClaim: "Riscatta", claimKicker: "Portale di riscatto Solana", claimTitle: "Lascia un indirizzo. Crea un ricevuta festiva.", claimIntro: "Modalità demo sicura: la ricevuta viene creata solo nel browser. Nessuna connessione wallet, firma o trasferimento.", claimAsideTitle: "Convalida l'indirizzo e configura un backend sicuro.", claimAsideText: "Un vero airdrop richiede wallet di custodia, firma con chiave privata, budget commissioni, protezione dai duplicati e controlli di conformità.", addressLabel: "Indirizzo wallet Solana", placeholder: "es. 7xKX...", claimButton: "Convalida e crea ricevuta", claimNote: "La ricevuta demo resta solo in questo browser. Non inserire mai chiavi private o seed phrase.", ecnhNote: "Serve l'autorizzazione dell'emittente", status: "DEMO · NON ATTIVO", resultTitle: "Ricevuta demo creata", copyRecord: "Copia ricevuta", faqKicker: "Domande frequenti · 30", faqTitle: "Guida al riscatto: 30 domande.", faqIntro: "Risposte su indirizzi Solana, EACO, SOL, USDT, eCNH, Helius, commissioni, rischi e conformità.", faqLangNote: "Q&A bilingui / Bilingual Q&A" },
+      pt: { navClaim: "Resgatar", claimKicker: "Portal de resgate Solana", claimTitle: "Deixe um endereço. Crie um recibo festivo.", claimIntro: "Modo de demonstração seguro: o recibo é criado apenas no navegador. Sem conexão de carteira, assinatura ou transferência.", claimAsideTitle: "Valide o endereço e configure um backend seguro.", claimAsideText: "Um airdrop real exige carteira de custódia, assinatura com chave privada, orçamento de taxas, proteção contra duplicidade e controles de conformidade.", addressLabel: "Endereço da carteira Solana", placeholder: "ex. 7xKX...", claimButton: "Validar e criar recibo", claimNote: "O recibo demo fica apenas neste navegador. Nunca insira chaves privadas ou frases-semente.", ecnhNote: "Requer autorização do emissor", status: "DEMO · NÃO ATIVO", resultTitle: "Recibo demo criado", copyRecord: "Copiar recibo", faqKicker: "Perguntas frequentes · 30", faqTitle: "Guia de resgate: 30 perguntas.", faqIntro: "Respostas sobre endereços Solana, EACO, SOL, USDT, eCNH, Helius, taxas, riscos e conformidade.", faqLangNote: "Perguntas bilíngues / Bilingual Q&A" }
+    };
+
+    const countries = [
+      { code: "SG", flag: "🇸🇬", lang: "en", greetings: { christmas: "Merry Christmas", newyear: "Happy New Year", spring: "Happy Chinese New Year" } },
+      { code: "MY", flag: "🇲🇾", lang: "ms", greetings: { christmas: "Selamat Hari Natal", newyear: "Selamat Tahun Baharu", spring: "Selamat Tahun Baharu Cina" } },
+      { code: "JP", flag: "🇯🇵", lang: "ja", greetings: { christmas: "メリークリスマス", newyear: "明けましておめでとうございます", spring: "春節快樂" } },
+      { code: "AU", flag: "🇦🇺", lang: "en", greetings: { christmas: "Merry Christmas", newyear: "Happy New Year", spring: "Happy Chinese New Year" } },
+      { code: "CA", flag: "🇨🇦", lang: "en", greetings: { christmas: "Merry Christmas · Joyeux Noël", newyear: "Happy New Year · Bonne Année", spring: "Happy Chinese New Year" } },
+      { code: "GB", flag: "🇬🇧", lang: "en", greetings: { christmas: "Merry Christmas", newyear: "Happy New Year", spring: "Happy Chinese New Year" } },
+      { code: "DE", flag: "🇩🇪", lang: "de", greetings: { christmas: "Frohe Weihnachten", newyear: "Frohes neues Jahr", spring: "Frohes chinesisches Neujahr" } },
+      { code: "CH", flag: "🇨🇭", lang: "de", greetings: { christmas: "Frohe Weihnachten", newyear: "Frohes neues Jahr", spring: "Frohes chinesisches Neujahr" } },
+      { code: "AE", flag: "🇦🇪", lang: "ar", greetings: { christmas: "ميلاد مجيد", newyear: "سنة جديدة سعيدة", spring: "عيد رأس السنة الصينية سعيد" } },
+      { code: "PT", flag: "🇵🇹", lang: "pt", greetings: { christmas: "Feliz Natal", newyear: "Feliz Ano Novo", spring: "Feliz Ano Novo Chinês" } }
+    ];
+    const currencyByCountry = { SG: "SGD", MY: "MYR", JP: "JPY", AU: "AUD", CA: "CAD", GB: "GBP", DE: "EUR", CH: "CHF", AE: "AED", PT: "EUR" };
+    const faqData = [
+      { zh: ["这个领取页面现在可以真实转账吗？", "不可以。当前是安全演示模式，只会在浏览器本地生成领取单，不会连接钱包、请求签名或发送 EACO、SOL、USDT。"], en: ["Can this page transfer real assets now?", "No. It is a safe demo that creates a claim record locally in your browser. It does not connect a wallet, request a signature, or send EACO, SOL, or USDT."] },
+      { zh: ["为什么只需要 Solana 地址？", "Solana 公共地址用于接收资产，本身不包含转账权限。演示阶段只需校验地址格式；真实领取也不需要私钥或助记词。"], en: ["Why is only a Solana address needed?", "A public Solana address can receive assets but does not grant spending authority. The demo validates its format; a real claim also does not require your private key or seed phrase."] },
+      { zh: ["领取时需要连接钱包或签名吗？", "演示阶段不需要。未来真实领取如需验证地址所有权，应使用明确、可审查的签名消息，且任何签名都不应包含助记词或无限授权。"], en: ["Do I need to connect a wallet or sign?", "Not in demo mode. If a future live claim verifies address ownership, it should use a clear, reviewable sign-in message and never ask for a seed phrase or unlimited approval."] },
+      { zh: ["会不会索要私钥或助记词？", "永远不会。任何要求输入私钥、助记词、Keystore 或远程控制钱包的领取页面都应立即关闭。"], en: ["Will it ask for my private key or seed phrase?", "Never. Any claim page that asks for a private key, seed phrase, keystore, or remote wallet control should be closed immediately."] },
+      { zh: ["计划赠送哪些资产？", "规划中是 Solana 链上的 EACO 与 SOL，以及 Solana SPL USDT。具体数量、资格与活动时间尚未配置，演示页不承诺任何空投。"], en: ["Which assets are planned?", "The plan covers EACO and SOL on Solana, plus Solana SPL USDT. Amounts, eligibility, and dates are not configured; the demo promises no airdrop."] },
+      { zh: ["eCNH 为什么显示不可用？", "eCNH 不能仅凭一个 API Key 就在 Solana 上发行或转账。它涉及发行方授权、储备、赎回与合规安排；未经授权的链上凭证可能造成误导和损失。"], en: ["Why is eCNH unavailable?", "An API key cannot issue or transfer eCNH on Solana. It requires issuer authorization, reserves, redemption, and compliance arrangements; unauthorized on-chain representations can mislead and cause losses."] },
+      { zh: ["Helius API Key 的作用是什么？", "Helius 提供 Solana RPC、增强 API、Webhook 等链上数据与交互能力。它不是托管钱包，不保管你的资金，也不能代替私钥签名和风控。"], en: ["What does a Helius API key do?", "Helius provides Solana RPC, enhanced APIs, webhooks, and other chain services. It is not a custodial wallet, does not hold your funds, and cannot replace signing or risk controls."] },
+      { zh: ["可以把 Helius API Key 放在 HTML 里吗？", "不可以。前端代码会被用户查看和下载，长期 API Key 一旦暴露就可能被盗用、限额耗尽或产生费用。密钥只能保存在受控后端环境变量或密钥管理服务中。"], en: ["Can a Helius API key be embedded in HTML?", "No. Front-end code can be viewed and downloaded. An exposed long-lived key can be abused, exhaust quotas, or create charges. Keep it only in a controlled backend environment or secrets manager."] },
+      { zh: ["谁负责签署真实转账？", "真实转账必须由后端控制的资金钱包签署，例如限额热钱包、HSM 或多签方案。签名权限应最小化，并配合审批、监控和自动停用机制。"], en: ["Who signs a real transfer?", "A real transfer must be signed by a backend-controlled treasury wallet, such as a limited hot wallet, HSM, or multisig. Signing authority should be minimized and monitored."] },
+      { zh: ["链上手续费由谁承担？", "真实空投通常由活动运营方预算 SOL 手续费与可能的代币账户创建费。演示页不发起交易，因此不会消耗你的 SOL。"], en: ["Who pays network fees?", "A live airdrop operator normally budgets SOL fees and possible token-account creation costs. The demo sends no transaction and consumes none of your SOL."] },
+      { zh: ["每个地址能领取多少？", "目前没有设定数量。真实活动开始前，必须公开每个地址额度、总预算、领取次数、截止时间与剩余额度，避免模糊承诺。"], en: ["How much can each address claim?", "No amount is set. Before a live campaign, per-address limits, total budget, claim count, deadline, and remaining allocation must be published clearly."] },
+      { zh: ["哪些地址具备领取资格？", "资格规则尚未配置。未来可能综合持仓、社区贡献、活动白名单或身份验证，但必须提前公开，并避免任意歧视或误导。"], en: ["Which addresses are eligible?", "Eligibility is not configured. Future rules may consider holdings, contributions, allowlists, or identity verification, but they must be disclosed in advance."] },
+      { zh: ["同一个地址可以重复领取吗？", "真实系统应以“活动 + 地址”建立唯一约束，并通过幂等接口防止重复。演示页只保存本地记录，不具备服务器级防刷能力。"], en: ["Can the same address claim twice?", "A live system should enforce a unique campaign-plus-address constraint and idempotent APIs. The demo only stores local records and cannot prevent server-level abuse."] },
+      { zh: ["如何防止女巫攻击？", "可采用限速、IP 与设备风控、最低余额、白名单、邀请制、人工审核或去中心化身份验证。没有任何单一措施能完全消除女巫攻击。"], en: ["How can Sybil attacks be reduced?", "Use rate limits, IP/device controls, minimum balances, allowlists, invitations, manual review, or decentralized identity. No single measure eliminates Sybil attacks completely."] },
+      { zh: ["USDT 应该使用哪条网络？", "本专题只讨论 Solana SPL USDT。其他网络的 USDT 地址不能直接接收 Solana 资产，跨链需另行评估，切勿凭感觉选择网络。"], en: ["Which network should USDT use?", "This topic covers Solana SPL USDT only. USDT on other networks cannot directly receive Solana assets; cross-chain routes require separate review."] },
+      { zh: ["领取后多久到账？", "真实到账时间取决于交易是否被打包、网络拥堵和确认策略。任何“秒到账”承诺都应谨慎核实，最终以链上交易状态为准。"], en: ["How long does delivery take?", "Live delivery depends on inclusion, congestion, and confirmation policy. Treat instant-delivery claims cautiously and verify the final state on-chain."] },
+      { zh: ["如何查询领取是否成功？", "真实活动应返回可验证的交易签名，并可在 Solana 官方区块浏览器查询。不要仅凭聊天截图或客服口头说明判断成功。"], en: ["How can I verify a successful claim?", "A live campaign should return a verifiable transaction signature that can be checked on an official Solana explorer. Do not rely only on screenshots or support messages."] },
+      { zh: ["交易失败或长时间未确认怎么办？", "先核对交易签名、网络状态和接收地址，再联系官方渠道。不要向任何自称客服的人支付“加速费”或提供钱包权限。"], en: ["What if a transaction fails or stays pending?", "Check the signature, network status, and receiving address, then use official support. Never pay acceleration fees or grant wallet permissions to unsolicited support accounts."] },
+      { zh: ["填错地址可以撤回吗？", "区块链转账通常不可逆。提交前必须逐字核对地址，并先用测试网或小额交易验证接收方。"], en: ["Can a transfer to a wrong address be reversed?", "Blockchain transfers are usually irreversible. Verify every character and test with testnet or a small transaction first."] },
+      { zh: ["领取可以取消或退款吗？", "未确认交易在某些情况下可能被替换或取消，但需要专业钱包支持；一旦确认，链上资产转移不能像支付订单一样退款。"], en: ["Can a claim be cancelled or refunded?", "An unconfirmed transaction may sometimes be replaced or cancelled with advanced wallet support. Once confirmed, on-chain transfers cannot be refunded like ordinary orders."] },
+      { zh: ["自动空投有哪些托管风险？", "主要风险包括热钱包被盗、内部人员滥用、签名器故障、额度配置错误和私钥泄露。应使用最小权限、多签审批、实时监控与应急停用。"], en: ["What custody risks come with automated airdrops?", "Risks include hot-wallet theft, insider misuse, signer failure, limit misconfiguration, and key leakage. Use least privilege, multisig approval, monitoring, and emergency shutdown."] },
+      { zh: ["是否需要 KYC 或合规审查？", "取决于活动结构、司法辖区、资产性质和接收人所在地。大规模空投、代币发行或涉及收益宣传时，应在上线前取得专业法律与合规意见。"], en: ["Is KYC or compliance review required?", "It depends on jurisdiction, campaign structure, asset type, and recipient location. Obtain professional legal and compliance advice before large airdrops, token issuance, or return promotions."] },
+      { zh: ["领取资产是否需要纳税？", "税务处理因国家或地区、资产类型和持有情况而异。空投、赠品或奖励可能产生税务义务，请咨询当地专业人士。"], en: ["Are claimed assets taxable?", "Tax treatment varies by jurisdiction, asset type, and holding pattern. Airdrops, gifts, or rewards may create obligations; consult a local professional."] },
+      { zh: ["如何识别假冒领取页面？", "只使用官方域名和官方社区发布的链接；核对合约地址；不要点击私信中的“限时空投”；任何索要助记词的页面都是骗局。"], en: ["How can I spot a fake claim page?", "Use only official domains and links from official communities, verify contract addresses, ignore unsolicited direct-message airdrops, and treat any seed-phrase request as fraud."] },
+      { zh: ["EACO 的官方合约地址是什么？", "EACO 的 Solana CA 是 DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH。认准合约地址，谨防假币。"], en: ["What is the official EACO contract address?", "The Solana CA is DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH. Verify the contract address and beware of counterfeit tokens."] },
+      { zh: ["领取 EACO 等于投资建议吗？", "不等于。本页面是节日祝福与生态信息展示，不构成投资建议、收益承诺或募资要约。加密资产价格波动剧烈。"], en: ["Is claiming EACO investment advice?", "No. This page is a festive greeting and ecosystem display, not investment advice, a return promise, or a fundraising offer. Crypto assets are highly volatile."] },
+      { zh: ["空投会不会要求我支付保证金？", "正规赠送不应要求先支付保证金、解冻费或税费才能领取。任何“先转账才能领取”的要求都应视为高风险诈骗信号。"], en: ["Will an airdrop ask for a deposit?", "A legitimate gift should not require a deposit, unlock fee, or tax payment before release. Any pay-first-to-claim request is a high-risk scam signal."] },
+      { zh: ["支持哪些钱包？", "Solana 地址格式与具体钱包应用无关。真实领取前仍需确认钱包支持 Solana，并妥善备份；演示页不会连接任何钱包。"], en: ["Which wallets are supported?", "Solana address format is independent of the wallet app. Confirm your wallet supports Solana before any live claim; the demo connects to no wallet."] },
+      { zh: ["领取数据如何保存？", "演示领取单只保存在当前浏览器的 localStorage 中，不会上传。真实系统应最小化收集数据，只保存活动必需的公开地址、资格状态与交易签名，并设置保留期限。"], en: ["How is claim data stored?", "The demo record is stored only in this browser's localStorage and is not uploaded. A live system should minimize data, retain only necessary public addresses, eligibility status, and signatures, and set retention periods."] },
+      { zh: ["要上线真实自动赠送，还缺什么？", "至少需要：受控后端与资金钱包、密钥管理、服务器级防重与限速、额度审批、交易监控、失败重试、日志审计、法律合规审查和公开活动规则。完成前不应宣传为真实可领取。"], en: ["What is still needed for a live automatic gift?", "At minimum: a controlled backend and treasury wallet, key management, server-side duplicate protection, rate limits, budget approval, transaction monitoring, retries, audit logs, legal review, and public campaign rules."] }
+    ];
+
+    const themeColors = { paris: "#f6efe4", nordic: "#071b2b", classic: "#f8f5ec" };
+    let currentLocale = "zh-CN";
+    let currentFestival = "christmas";
+    let currentPlatformFilter = "all";
+    let selectedPlatforms = [];
+    let toastTimer;
+
+    const $ = (selector) => document.querySelector(selector);
+    const t = (key) => translations[currentLocale][key] || translations.en[key] || key;
+    const f = () => festivalData[currentLocale][currentFestival];
+
+    function safeDisplayNames(type, code, locale = currentLocale) {
+      try { return new Intl.DisplayNames([locale], { type }).of(code); }
+      catch (e) { return code; }
+    }
+
+    function currencySymbol(currency, locale = currentLocale) {
+      try {
+        const parts = new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol" }).formatToParts(0);
+        return parts.find(p => p.type === "currency").value;
+      } catch (e) { return currency; }
+    }
+
+    function renderLanguages() {
+      const select = $("#languageSelect");
+      select.innerHTML = locales.map(l => `<option value="${l.code}">${l.short} · ${l.label}</option>`).join("");
+      select.value = currentLocale;
+    }
+
+    function renderFAQ(lang) {
+      $("#faqList").innerHTML = faqData.map((item, index) => {
+        const value = item[lang] || item.zh;
+        return `<details class="faq-item"><summary><span><span class="faq-index">${String(index + 1).padStart(2, "0")}</span>${value[0]}</span></summary><p>${value[1]}</p></details>`;
+      }).join("");
+      document.querySelectorAll("[data-faq-lang]").forEach(btn => btn.classList.toggle("active", btn.dataset.faqLang === lang));
+    }
+
+    function isValidSolanaAddress(address) {
+      if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(address)) return false;
+      const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+      let num = 0n;
+      for (const char of address) {
+        const digit = alphabet.indexOf(char);
+        if (digit < 0) return false;
+        num = num * 58n + BigInt(digit);
+      }
+      const bytes = [];
+      while (num > 0n) { bytes.unshift(Number(num & 255n)); num >>= 8n; }
+      for (let i = 0; i < address.length && address[i] === "1"; i++) bytes.unshift(0);
+      return bytes.length === 32;
+    }
+
+    function claimMessage(kind) {
+      const zh = currentLocale === "zh-CN";
+      const messages = {
+        invalid: zh ? "Solana 地址格式不正确，请核对后重试。" : "Invalid Solana address. Please check it and try again.",
+        assets: zh ? "请至少选择一种可用资产。" : "Please select at least one available asset.",
+        duplicate: zh ? "此地址已有演示领取单，已为你打开原记录。" : "A demo record already exists for this address. The existing record is shown below.",
+        storage: zh ? "浏览器无法保存本地记录，请检查隐私设置。" : "This browser could not save the local record. Please check privacy settings."
+      };
+      return messages[kind];
+    }
+
+    function showClaimResult(record, duplicate = false) {
+      const box = $("#claimResult");
+      box.innerHTML = `<div class="preview-small">${duplicate ? "EXISTING RECORD" : "DEMO RECORD"}</div><div class="preview-title">${claimCopy[currentLocale].resultTitle}</div><code>${record.id}\n${record.address}</code><div class="fine-note">${record.assets.join(" + ")} · ${record.status} · ${record.createdAt}</div><button class="btn btn-ghost" id="copyClaimRecord" style="margin-top:12px">${claimCopy[currentLocale].copyRecord} ⧉</button>`;
+      box.classList.add("show");
+      $("#copyClaimRecord").addEventListener("click", async () => {
+        await copyText(`${record.id}\n${record.address}\nAssets: ${record.assets.join(", ")}\nStatus: ${record.status}\nCreated: ${record.createdAt}\nMode: DEMO - no assets sent`);
+        showToast(claimCopy[currentLocale].copyRecord);
+      });
+    }
+
+    function createDemoClaim() {
+      const address = $("#solanaAddress").value.trim();
+      const result = $("#claimResult");
+      if (!isValidSolanaAddress(address)) {
+        result.textContent = claimMessage("invalid");
+        result.classList.add("show");
+        return;
+      }
+      const assets = [...document.querySelectorAll("#assetGrid input:checked:not(:disabled)")].map(input => input.value);
+      if (!assets.length) {
+        result.textContent = claimMessage("assets");
+        result.classList.add("show");
+        return;
+      }
+      let records = [];
+      try {
+        records = JSON.parse(localStorage.getItem("eaco-demo-claims-v1") || "[]");
+        if (!Array.isArray(records)) records = [];
+      } catch (e) { records = []; }
+      const existing = records.find(item => item.address === address);
+      if (existing) {
+        showClaimResult(existing, true);
+        showToast(claimMessage("duplicate"));
+        return;
+      }
+      const record = {
+        id: `DEMO-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 5).toUpperCase()}`,
+        address,
+        assets,
+        createdAt: new Date().toISOString(),
+        status: "demo_pending_backend",
+        network: "solana"
+      };
+      records.push(record);
+      try { localStorage.setItem("eaco-demo-claims-v1", JSON.stringify(records.slice(-100))); }
+      catch (e) {
+        result.textContent = claimMessage("storage");
+        result.classList.add("show");
+        return;
+      }
+      showClaimResult(record);
+    }
+
+    function renderFestivalTabs() {
+      const tabs = $("#festivalTabs");
+      tabs.innerHTML = ["christmas", "newyear", "spring"].map(key => {
+        const item = festivalData[currentLocale][key];
+        return `<button class="festival-tab${key === currentFestival ? " active" : ""}" role="tab" aria-selected="${key === currentFestival}" data-festival="${key}"><span>${item.name}</span><small>${item.date}</small></button>`;
+      }).join("");
+      tabs.querySelectorAll("[data-festival]").forEach(btn => btn.addEventListener("click", () => setFestival(btn.dataset.festival)));
+    }
+
+    function renderFestivalContent() {
+      const item = f();
+      $("#cardDate").textContent = item.date;
+      $("#cardGreeting").textContent = item.greeting;
+      $("#cardMessage").textContent = item.cardMessage;
+      $("#giftKicker").textContent = item.giftKicker;
+      $("#storyKicker").textContent = item.storyKicker;
+      $("#storyTitle").textContent = item.storyTitle;
+      $("#storyText").textContent = item.storyText;
+      $("#previewSmall").textContent = `EACO · ${item.name}`;
+    }
+
+    function setFestival(key) {
+      if (!festivalData[currentLocale][key]) return;
+      currentFestival = key;
+      renderFestivalTabs();
+      renderFestivalContent();
+      renderCountries();
+      renderPreview();
+      renderPlatforms();
+      renderSelection();
+      try { localStorage.setItem("eaco-festival", key); } catch (e) {}
+    }
+
+    function renderCountries() {
+      const grid = $("#countryGrid");
+      grid.innerHTML = countries.map(c => {
+        const currency = currencyByCountry[c.code];
+        const countryName = safeDisplayNames("region", c.code);
+        const languageName = safeDisplayNames("language", c.lang);
+        const currencyName = safeDisplayNames("currency", currency);
+        const symbol = currencySymbol(currency);
+        return `<article class="country-card">
+          <div class="flag" aria-hidden="true">${c.flag}</div>
+          <div>
+            <div class="country-name">${countryName}</div>
+            <div class="country-native">${safeDisplayNames("region", c.code, c.lang)} · ${safeDisplayNames("language", c.lang, c.lang)}</div>
+            <div class="country-meta">
+              <span class="pill">${t("localLanguage")}: ${languageName}</span>
+              <span class="pill">${t("currency")}: ${symbol} ${currencyName} · ${currency}</span>
+              <span class="pill">Web3</span>
+            </div>
+          </div>
+          <div class="country-greeting">
+            <div class="greeting-local">${c.greetings[currentFestival]}</div>
+            <button class="copy-small" data-copy-greeting="${c.code}">${t("copyGreeting")} ↗</button>
+          </div>
+        </article>`;
+      }).join("");
+      grid.querySelectorAll("[data-copy-greeting]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const country = countries.find(c => c.code === btn.dataset.copyGreeting);
+          copyText(country.greetings[currentFestival]);
+          showToast(t("copiedGreeting"));
+        });
+      });
+    }
+
+    function renderPreview() {
+      const from = $("#fromName").value.trim();
+      const to = $("#toName").value.trim();
+      const title = `${f().greeting}${to ? `, ${to}` : ""}`;
+      const body = `${from ? `${from} → ` : ""}${f().blessing}`;
+      $("#previewTitle").textContent = title;
+      $("#previewText").textContent = body;
+    }
+
+    function savePlatformSelection() {
+      try { localStorage.setItem("eaco-platform-selection-v1", JSON.stringify(selectedPlatforms)); } catch (e) {}
+    }
+
+    function platformPlanText() {
+      const p = platformCopy[currentLocale];
+      const chosen = platformData.filter(item => selectedPlatforms.includes(item.id));
+      const lines = chosen.map((item, index) => `${index + 1}. ${item.name} — ${item.kind}\n   API: ${item.api}\n   Cost: ${item.cost}\n   ${item.url}`);
+      return `${p.selectionTitle}\nEACO (Solana): DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH\n\n${lines.join("\n\n") || p.empty}\n\n${p.source}`;
+    }
+
+    function renderSelection() {
+      const p = platformCopy[currentLocale];
+      const chosen = platformData.filter(item => selectedPlatforms.includes(item.id));
+      $("#selectionList").textContent = chosen.length
+        ? chosen.map((item, index) => `${index + 1}. ${item.name} · ${item.kind} · ${item.api}\n   ${item.cost}\n   ${item.url}`).join("\n\n")
+        : p.empty;
+    }
+
+    function renderPlatforms() {
+      const p = platformCopy[currentLocale];
+      const items = platformData.filter(item => {
+        if (currentPlatformFilter === "gift") return item.group === "gift";
+        if (currentPlatformFilter === "api") return item.group === "api";
+        if (currentPlatformFilter === "free") return item.free;
+        if (currentPlatformFilter === "selected") return selectedPlatforms.includes(item.id);
+        return true;
+      });
+      $("#platformCount").textContent = p.count.replace("{n}", items.length);
+      $("#platformGrid").innerHTML = items.map(item => {
+        const selected = selectedPlatforms.includes(item.id);
+        return `<article class="platform-card${selected ? " selected" : ""}" data-platform-id="${item.id}">
+          <div class="platform-head"><div><div class="platform-name">${item.name}</div><div class="platform-type">${item.kind}</div></div><span class="platform-pill${item.free ? " free" : ""}">${item.free ? p.free : item.group === "api" ? "TRIAL / PAID" : "FEE APPLIES"}</span></div>
+          <p class="platform-note">${item.note}</p>
+          <div class="platform-meta"><span class="platform-pill">${item.api}</span><span class="platform-pill">${item.cost}</span></div>
+          <div class="platform-actions"><button class="btn ${selected ? "btn-ghost" : "btn-primary"}" data-toggle-platform="${item.id}">${selected ? p.remove : p.add}</button><a class="btn btn-ghost" href="${item.url}" target="_blank" rel="noopener noreferrer">${p.open} ↗</a></div>
+        </article>`;
+      }).join("") || `<p class="platform-note">${p.empty}</p>`;
+      $("#platformGrid").querySelectorAll("[data-toggle-platform]").forEach(btn => btn.addEventListener("click", () => {
+        const id = btn.dataset.togglePlatform;
+        selectedPlatforms = selectedPlatforms.includes(id) ? selectedPlatforms.filter(value => value !== id) : [...selectedPlatforms, id];
+        savePlatformSelection();
+        renderPlatforms();
+        renderSelection();
+      }));
+      document.querySelectorAll("[data-platform-filter]").forEach(btn => btn.classList.toggle("active", btn.dataset.platformFilter === currentPlatformFilter));
+    }
+
+    function applyLanguage(locale) {
+      currentLocale = locale;
+      document.documentElement.lang = locale;
+      document.title = seasonCopy[locale].title;
+      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      const seasonal = seasonCopy[locale];
+      const seasonalNodes = { navGift: '[data-i18n="navGift"]', heroKicker: '[data-i18n="heroKicker"]', heroText: '[data-i18n="heroText"]', heroPrimary: '[data-i18n="heroPrimary"]', giftIntro: '[data-i18n="giftIntro"]', countriesKicker: '[data-i18n="countriesKicker"]', countriesText: '[data-i18n="countriesText"]', rankingNote: '[data-i18n="rankingNote"]' };
+      Object.entries(seasonalNodes).forEach(([key, selector]) => { const node = $(selector); if (node) node.textContent = seasonal[key]; });
+      const claim = claimCopy[locale];
+      const claimNodes = { navClaim: "#navClaim", claimKicker: "#claimKicker", claimTitle: "#claimTitle", claimIntro: "#claimIntro", claimAsideTitle: "#claimAsideTitle", claimAsideText: "#claimAsideText", addressLabel: "#addressLabel", claimButton: "#claimButton", claimNote: "#claimNote", ecnhNote: "#ecnhNote", status: "#claimStatus", faqKicker: "#faqKicker", faqTitle: "#faqTitle", faqIntro: "#faqIntro", faqLangNote: "#faqLangNote" };
+      Object.entries(claimNodes).forEach(([key, selector]) => { const node = $(selector); if (node) node.textContent = claim[key]; });
+      $("#solanaAddress").placeholder = claim.placeholder;
+      const platform = platformCopy[locale];
+      const platformNodes = { navPlatforms: "#navPlatforms", platformKicker: "#platformKicker", platformTitle: "#platformTitle", platformIntro: "#platformIntro", filterAll: "#filterAll", filterGift: "#filterGift", filterApi: "#filterApi", filterFree: "#filterFree", filterSelected: "#filterSelected", selectionTitle: "#selectionTitle", selectionHint: "#selectionHint", copyPlatformPlan: "#copyPlatformPlan", clearPlatformPlan: "#clearPlatformPlan", platformSourceNote: "#platformSourceNote" };
+      Object.entries(platformNodes).forEach(([key, selector]) => { const node = $(selector); if (node) node.textContent = platform[key]; });
+      $("#languageSelect").value = locale;
+      $("#fromName").placeholder = locale === "zh-CN" ? "EACO" : "EACO";
+      $("#toName").placeholder = locale === "zh-CN" ? "你想念的人" : translations[locale].toLabel;
+      renderFestivalTabs();
+      renderFestivalContent();
+      renderCountries();
+      renderPreview();
+      renderPlatforms();
+      renderSelection();
+      try { localStorage.setItem("eaco-christmas-locale", locale); } catch (e) {}
+    }
+
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = themeColors[theme];
+      document.querySelectorAll("[data-set-theme]").forEach(btn => btn.classList.toggle("active", btn.dataset.setTheme === theme));
+      try { localStorage.setItem("eaco-christmas-theme", theme); } catch (e) {}
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const area = document.createElement("textarea");
+        area.value = text; area.style.position = "fixed"; area.style.opacity = "0";
+        document.body.appendChild(area); area.select(); document.execCommand("copy"); area.remove();
+      }
+    }
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    $("#languageSelect").addEventListener("change", e => applyLanguage(e.target.value));
+    document.querySelectorAll("[data-set-theme]").forEach(btn => btn.addEventListener("click", () => setTheme(btn.dataset.setTheme)));
+    document.querySelectorAll("[data-faq-lang]").forEach(btn => btn.addEventListener("click", () => renderFAQ(btn.dataset.faqLang)));
+    document.querySelectorAll("[data-platform-filter]").forEach(btn => btn.addEventListener("click", () => { currentPlatformFilter = btn.dataset.platformFilter; renderPlatforms(); }));
+    $("#copyPlatformPlan").addEventListener("click", async () => { await copyText(platformPlanText()); showToast(platformCopy[currentLocale].copied); });
+    $("#clearPlatformPlan").addEventListener("click", () => { selectedPlatforms = []; savePlatformSelection(); renderPlatforms(); renderSelection(); });
+    $("#createClaim").addEventListener("click", createDemoClaim);
+    $("#solanaAddress").addEventListener("keydown", e => { if (e.key === "Enter") createDemoClaim(); });
+    $("#fromName").addEventListener("input", renderPreview);
+    $("#toName").addEventListener("input", renderPreview);
+    $("#copyBlessing").addEventListener("click", async () => {
+      await copyText(`${$("#previewTitle").textContent}\n${$("#previewText").textContent}\n\nEACO · ${f().greeting}`);
+      showToast(t("copied"));
+    });
+    $("#shareBlessing").addEventListener("click", async () => {
+      const data = { title: document.title, text: t("heroText"), url: location.href };
+      try {
+        if (navigator.share) await navigator.share(data);
+        else { await copyText(location.href); showToast(t("copied")); }
+      } catch (e) { /* User cancelled share. */ }
+    });
+
+    renderLanguages();
+    renderFAQ("zh");
+    let savedLocale = "zh-CN";
+    let savedTheme = "paris";
+    let savedFestival = "christmas";
+    const urlParams = new URLSearchParams(location.search);
+    try {
+      savedLocale = urlParams.get("lang") || localStorage.getItem("eaco-christmas-locale") || savedLocale;
+      savedTheme = urlParams.get("theme") || localStorage.getItem("eaco-christmas-theme") || savedTheme;
+      savedFestival = urlParams.get("festival") || localStorage.getItem("eaco-festival") || savedFestival;
+    } catch (e) {}
+    if (!translations[savedLocale]) savedLocale = "zh-CN";
+    if (!themeColors[savedTheme]) savedTheme = "paris";
+    if (!festivalData[savedLocale][savedFestival]) savedFestival = "christmas";
+    currentFestival = savedFestival;
+    try {
+      const stored = JSON.parse(localStorage.getItem("eaco-platform-selection-v1") || "[]");
+      if (Array.isArray(stored)) selectedPlatforms = stored.filter(id => platformData.some(item => item.id === id));
+    } catch (e) {}
+    applyLanguage(savedLocale);
+    setTheme(savedTheme);
+    const requestedView = urlParams.get("view");
+    if (requestedView && document.getElementById(requestedView)) {
+      setTimeout(() => {
+        const node = document.getElementById(requestedView);
+        window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY - 76, behavior: "instant" });
+      }, 60);
+    }
+  </script>
+</body>
+</html>
