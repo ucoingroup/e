@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="ink">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="地球村行业指南 v0.1 · 2026.12：适合亚洲网友工作的前 100 大行业、适合资产少于 100 万美元草根的前 100 大轻资产行业；15 语言 × 15 币种兑换 EACO / SOL / USDT；EACO × Web3 轻参与路径与行动闭环。">
+<meta name="theme-color" content="#f6efe2">
+<title>地球村行业指南 · EACO Web3 · v0.1 · 2026.12</title>
+<style>
+/* ============================================================
+   EACO Global Village Guide v0.1 · 2026-12
+   3 switchable Asian design languages: ink / wa / seoul
+   ============================================================ */
+:root,html[data-theme="ink"]{
+  --paper:#f6efe2; --paper-2:#efe5d2; --card:#fffaf0; --field:#fffdf7;
+  --ink:#2b2620; --ink-soft:#6b6153; --accent:#7a2334; --accent-deep:#5c1423;
+  --green:#3f5d4b; --gold:#b98a3c; --line:rgba(43,38,32,.13);
+  --shadow:0 10px 30px rgba(43,38,32,.09); --shadow-lg:0 18px 46px rgba(43,38,32,.16);
+  --r-s:10px; --r-m:16px; --r-l:24px;
+  --font-display:"Noto Serif SC","Songti SC","SimSun",Georgia,"Times New Roman",serif;
+  --font-body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --noise:.05; --hero-mark:"✦"; --hero-mark-color:rgba(122,35,52,.07);
+  --accent-soft:rgba(122,35,52,.10); --card-top:rgba(255,255,255,.45);
+}
+html[data-theme="wa"]{
+  --paper:#faf9f5; --paper-2:#f0eee7; --card:#ffffff; --field:#fdfdfb;
+  --ink:#2f2d29; --ink-soft:#7a766d; --accent:#45657a; --accent-deep:#2f4b5c;
+  --green:#6b7d64; --gold:#b08d57; --line:rgba(47,45,41,.12);
+  --shadow:0 8px 26px rgba(47,45,41,.06); --shadow-lg:0 18px 44px rgba(47,45,41,.11);
+  --r-s:4px; --r-m:6px; --r-l:10px;
+  --font-display:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","Songti SC",Georgia,serif;
+  --font-body:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans CJK JP","PingFang SC","Microsoft YaHei",sans-serif;
+  --noise:.025; --hero-mark:"一"; --hero-mark-color:rgba(69,101,122,.07);
+  --accent-soft:rgba(69,101,122,.09); --card-top:rgba(255,255,255,.55);
+}
+html[data-theme="seoul"]{
+  --paper:#f6f5fc; --paper-2:#eceaf8; --card:#ffffff; --field:#fbfaff;
+  --ink:#2a2740; --ink-soft:#77728f; --accent:#6d55e8; --accent-deep:#5038c8;
+  --green:#3aa88f; --gold:#e77aa4; --line:rgba(75,64,120,.13);
+  --shadow:0 10px 30px rgba(96,79,180,.10); --shadow-lg:0 18px 48px rgba(96,79,180,.20);
+  --r-s:14px; --r-m:22px; --r-l:30px;
+  --font-display:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","PingFang SC",sans-serif;
+  --font-body:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","PingFang SC","Microsoft YaHei",sans-serif;
+  --noise:0; --hero-mark:"❋"; --hero-mark-color:rgba(109,85,232,.10);
+  --accent-soft:rgba(109,85,232,.10); --card-top:rgba(255,255,255,.7);
+}
+html[data-theme="seoul"] body{background-image:radial-gradient(900px 500px at 85% -5%,rgba(109,85,232,.10),transparent 65%),radial-gradient(700px 500px at -10% 20%,rgba(231,122,164,.09),transparent 65%)}
+html[data-theme="seoul"] .card-ish,html[data-theme="seoul"] .conv-card,html[data-theme="seoul"] .ind,html[data-theme="seoul"] .w3,html[data-theme="seoul"] .sty,html[data-theme="seoul"] .loop-step,html[data-theme="seoul"] .stat{backdrop-filter:blur(8px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{font-family:var(--font-body);background:var(--paper);color:var(--ink);line-height:1.68;transition:background-color .35s,color .35s;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");}
+html[data-theme="wa"] body{background-image:none}
+html[data-theme="seoul"] body{background-image:radial-gradient(900px 500px at 85% -5%,rgba(109,85,232,.10),transparent 65%),radial-gradient(700px 500px at -10% 20%,rgba(231,122,164,.09),transparent 65%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+@supports not (background:color-mix(in srgb,red 50%,blue)){.topbar{background:var(--paper)}}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.brand{font-family:var(--font-display);font-weight:700;letter-spacing:.02em;font-size:15px;white-space:nowrap}
+.brand .star{color:var(--accent);margin-right:5px}
+.brand small{display:block;font-family:var(--font-body);font-weight:400;font-size:10px;letter-spacing:.15em;color:var(--ink-soft)}
+.nav-links{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav-links::-webkit-scrollbar,.langrow::-webkit-scrollbar{display:none}
+.nav-link{font-size:11.5px;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:5px 10px;border-radius:999px;transition:all .2s;white-space:nowrap}
+.nav-link:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
+.langrow{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;max-width:430px}
+.lang-btn{font-size:11px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);padding:4px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .2s}
+.lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+.lang-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.mini-sel{font-size:12px;padding:5px 8px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--card);color:var(--ink);max-width:148px}
+.mobile-sels{display:none;gap:8px}
+@media(max-width:1080px){.langrow{max-width:210px}}
+@media(max-width:860px){.langrow{display:none}.mobile-sels{display:flex}.nav-links{order:3;flex-basis:100%}.topbar .wrap{flex-wrap:wrap}#themeSelectDesk{display:none!important}}
+
+/* ---------- hero ---------- */
+.hero{padding:70px 0 48px;position:relative;overflow:hidden}
+.hero::after{content:var(--hero-mark);position:absolute;right:-20px;top:-50px;font-size:290px;color:var(--hero-mark-color);line-height:1;pointer-events:none;font-family:var(--font-display)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.2em;color:var(--accent);border:1px solid var(--accent);padding:6px 14px;border-radius:999px;background:var(--card);margin-bottom:24px;animation:rise .7s both}
+h1.hero-title{font-family:var(--font-display);font-size:clamp(36px,5.8vw,68px);font-weight:800;line-height:1.16;animation:rise .7s .06s both}
+h1 .accent{color:var(--accent);position:relative}
+h1 .accent::after{content:"";position:absolute;left:0;right:0;bottom:.05em;height:.46em;background:var(--accent-soft);z-index:-1}
+.hero-sub{max-width:760px;margin:20px 0 26px;font-size:15.5px;color:var(--ink-soft);animation:rise .7s .12s both}
+.stats{display:flex;flex-wrap:wrap;gap:12px;animation:rise .7s .18s both}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:12px 20px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:var(--font-display);font-size:29px;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--ink-soft);letter-spacing:.05em}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;animation:rise .7s .24s both}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+
+/* ---------- shared ---------- */
+.section{padding:50px 0 12px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sec-no{font-family:var(--font-display);font-size:12px;letter-spacing:.28em;color:var(--gold);margin-bottom:6px}
+.sec-title{font-family:var(--font-display);font-size:clamp(24px,3.4vw,38px);font-weight:800;line-height:1.3}
+.sec-sub{max-width:760px;color:var(--ink-soft);font-size:13.8px;margin-top:8px}
+.ruler{height:1px;background:linear-gradient(90deg,var(--accent),transparent);margin:30px 0 0}
+.btn{font-size:13px;border:1px solid var(--accent);color:var(--accent);background:transparent;padding:9px 18px;border-radius:999px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.btn:hover{background:var(--accent);color:#fff;text-decoration:none}
+.btn.solid{background:var(--accent);color:#fff}
+.btn.solid:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn.ghost{border-color:var(--line);color:var(--ink-soft)}
+.btn.ghost:hover{background:var(--paper-2);color:var(--accent);border-color:var(--accent)}
+.hint{font-size:12px;color:var(--ink-soft)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* ---------- converter ---------- */
+.conv-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow);padding:28px;position:relative;overflow:hidden}
+.conv-card::before{content:"EACO ✦ SOL ✦ 15 FIAT";position:absolute;right:16px;top:10px;font-family:var(--font-display);font-size:10.5px;letter-spacing:.2em;color:var(--gold);opacity:.75}
+.conv-grid{display:grid;grid-template-columns:1fr 1fr auto 1fr 1fr;gap:14px;align-items:start}
+@media(max-width:900px){.conv-grid{grid-template-columns:1fr 1fr}.conv-arrow{display:none}}
+@media(max-width:560px){.conv-grid{grid-template-columns:1fr}}
+.fld label{display:block;font-size:11.5px;color:var(--ink-soft);letter-spacing:.05em;margin-bottom:6px}
+.fld input,.fld select{width:100%;font-size:15.5px;padding:11px 13px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--field);color:var(--ink)}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--accent)}
+.conv-arrow{text-align:center;color:var(--gold);font-size:24px;align-self:center;padding-top:22px}
+.qrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.qbtn,.qcur{font-size:11.5px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);color:var(--ink-soft);cursor:pointer;transition:all .2s}
+.qbtn:hover,.qcur:hover{color:var(--accent);border-color:var(--accent)}
+.qcur.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.conv-result{margin-top:18px;background:var(--paper-2);border-radius:var(--r-m);padding:16px 20px;font-family:var(--font-display);font-size:clamp(16px,2.2vw,21px);line-height:1.7}
+.conv-result b{color:var(--accent)}
+.conv-result small{display:block;font-family:var(--font-body);font-size:11.5px;color:var(--ink-soft);margin-top:4px;line-height:1.6}
+.price-box{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.price-box .pf{font-size:11.5px;color:var(--ink-soft)}
+.price-box input{width:100%;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--field);color:var(--ink);margin-top:5px}
+.conv-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+details.rates{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+details.rates summary{cursor:pointer;font-size:12.5px;color:var(--accent);list-style:none}
+details.rates summary::-webkit-details-marker{display:none}
+details.rates summary::before{content:"▸ ";color:var(--gold)}
+details.rates[open] summary::before{content:"▾ "}
+.rate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:9px;margin-top:12px}
+.rate-grid label{font-size:11px;color:var(--ink-soft);display:block}
+.rate-grid input{width:100%;font-size:12.5px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--field);color:var(--ink);margin-top:3px}
+
+/* ---------- industry lists ---------- */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search-box{width:100%;max-width:430px;font-size:14px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);box-shadow:inset 0 1px 3px rgba(0,0,0,.03)}
+.search-box:focus{outline:none;border-color:var(--accent)}
+.filter-sel{font-size:12.5px;padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-soft);cursor:pointer;white-space:nowrap}
+.chk input{accent-color:var(--accent)}
+.search-count{font-size:11.5px;color:var(--ink-soft);margin:-4px 0 14px}
+.cat{margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.cat .tag{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--green);white-space:nowrap}
+.cat .tag-en{font-size:11.5px;color:var(--ink-soft);letter-spacing:.03em}
+.cat::after{content:"";flex:1;height:1px;background:var(--line)}
+.ind-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:9px}
+@media(max-width:640px){.ind-grid{grid-template-columns:1fr}}
+.ind{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:11px 13px;transition:transform .18s,box-shadow .18s,border-color .18s;opacity:0;transform:translateY(10px)}
+.ind.show{opacity:1;transform:none}
+.ind:hover{transform:translateX(3px);border-color:var(--accent);box-shadow:var(--shadow)}
+html[dir="rtl"] .ind:hover{transform:translateX(-3px)}
+.ind .num{font-family:var(--font-display);font-size:13px;color:var(--gold);min-width:30px;font-variant-numeric:tabular-nums;padding-top:2px}
+.ind .nm{flex:1;min-width:0}
+.ind .nm .zh{font-size:14px;font-weight:600;display:block}
+.ind .nm .en{display:block;font-size:11.5px;color:var(--ink-soft);margin-top:1px}
+.badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.bdg{font-size:10px;line-height:1.5;padding:1px 7px;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);background:var(--paper-2);white-space:nowrap}
+.bdg.w3{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.bdg.fast{color:var(--green);border-color:var(--green)}
+.add-btn{flex:none;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-soft);font-size:11px;padding:4px 9px;border-radius:999px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.add-btn:hover{border-color:var(--accent);color:var(--accent)}
+.add-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.note-biling{font-size:11.5px;color:var(--ink-soft);margin-top:12px;line-height:1.8}
+.empty{font-size:13px;color:var(--ink-soft);padding:18px;border:1px dashed var(--line);border-radius:var(--r-m)}
+
+/* ---------- web3 ---------- */
+.w3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:13px}
+.w3{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:19px;transition:transform .18s,box-shadow .18s}
+.w3:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.w3 .icon{font-size:25px}
+.w3 h3{font-family:var(--font-display);font-size:16.5px;margin:7px 0 2px;line-height:1.4}
+.w3 .en-t{font-size:11.5px;color:var(--gold);letter-spacing:.02em}
+.w3 p{font-size:13px;color:var(--ink-soft);margin-top:8px}
+.w3 p.en{font-size:11.5px;opacity:.85}
+.w3 .no{font-family:var(--font-display);font-size:11px;letter-spacing:.18em;color:var(--gold);float:right}
+.w3 .w3link{display:inline-block;margin-top:10px;font-size:11.5px;border-bottom:1px solid var(--accent);padding-bottom:1px}
+
+/* ---------- styles ---------- */
+.sty-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.sty{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:22px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.sty:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.sty.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.sty::before{content:attr(data-symbol);position:absolute;right:8px;top:0;font-size:72px;opacity:.07;font-family:var(--font-display)}
+.sty .st-tag{display:inline-block;font-size:10.5px;letter-spacing:.14em;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:3px 9px}
+.swatches{display:flex;gap:6px;margin:14px 0 12px}
+.swatches i{width:34px;height:34px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.07)}
+.sty h3{font-family:var(--font-display);font-size:17px;margin-bottom:6px;line-height:1.4}
+.sty .en-t{font-size:11.5px;color:var(--ink-soft)}
+.sty p{font-size:12.8px;color:var(--ink-soft);margin-top:8px}
+.sty .sty-btn{margin-top:14px}
+
+/* ---------- loop ---------- */
+.loop-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;position:relative}
+@media(max-width:1000px){.loop-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.loop-grid{grid-template-columns:1fr 1fr}}
+.loop-step{background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:15px 14px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
+.loop-step:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.loop-step .li{font-size:21px}
+.loop-step .ln{font-size:10.5px;letter-spacing:.16em;color:var(--gold)}
+.loop-step h4{font-family:var(--font-display);font-size:15px}
+.loop-step p{font-size:11.8px;color:var(--ink-soft);flex:1}
+.loop-step a{font-size:11.5px;align-self:flex-start;border-bottom:1px solid var(--accent);padding-bottom:1px}
+.loop-return{margin-top:14px;text-align:center;font-size:12px;color:var(--accent);letter-spacing:.08em}
+
+/* ---------- footer ---------- */
+.footer{margin-top:62px;background:#2b2620;color:#e8ddc6;border-radius:var(--r-l) var(--r-l) 0 0;padding:44px 0 28px}
+html[data-theme="wa"] .footer{background:#2f2d29;border-radius:0}
+html[data-theme="seoul"] .footer{background:#221f3a}
+.footer h2{font-family:var(--font-display);color:#f6efe2;font-size:25px;margin-bottom:6px}
+.footer .sub{color:#c9baa0;font-size:12.8px;max-width:820px;line-height:1.8}
+.eaco-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;margin:24px 0}
+@media(max-width:820px){.eaco-grid{grid-template-columns:1fr}}
+.eaco-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-m);padding:19px}
+.eaco-card h4{font-family:var(--font-display);font-size:14.5px;color:var(--gold);margin-bottom:10px;letter-spacing:.04em}
+.eaco-card table{width:100%;font-size:12.6px;border-collapse:collapse}
+.eaco-card td{padding:6px 0;vertical-align:top;color:#d9cdb7;border-bottom:1px solid rgba(255,255,255,.08);line-height:1.6}
+.eaco-card td:first-child{width:112px;color:#a99d87;font-size:11.5px;white-space:nowrap}
+.eaco-card .ca{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;word-break:break-all;color:#e9d377}
+.copy-ca{margin-left:6px;background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;cursor:pointer;font-size:12px;padding:2px 6px;color:#e9d377}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.link-chip{display:inline-block;font-size:12px;border:1px solid rgba(233,211,119,.45);color:#e9d377;border-radius:999px;padding:6px 12px;transition:all .2s}
+.link-chip:hover{background:#e9d377;color:#2b2620;text-decoration:none}
+.link-chip.hi{border-color:#e9d377;background:rgba(233,211,119,.12)}
+.christmas{margin-top:14px;border-top:1px dashed rgba(255,255,255,.18);padding-top:14px;font-size:12px;color:#c9baa0;line-height:1.8}
+.christmas a{color:#e9d377;border-bottom:1px solid rgba(233,211,119,.5)}
+.disclaimer{font-size:11.3px;color:#a99d87;margin-top:20px;border-top:1px solid rgba(255,255,255,.14);padding-top:15px;line-height:1.9}
+.version{text-align:center;margin-top:18px;font-size:11.5px;color:#a99d87;letter-spacing:.1em}
+
+/* ---------- floating / plan ---------- */
+.top-btn{position:fixed;right:20px;bottom:88px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:var(--accent);color:#fff;font-size:19px;cursor:pointer;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transform:translateY(8px);transition:all .3s;z-index:80}
+.top-btn.show{opacity:1;pointer-events:auto;transform:none}
+.plan-fab{position:fixed;right:20px;bottom:22px;z-index:85;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;padding:11px 17px;font-size:12.5px;cursor:pointer;box-shadow:var(--shadow-lg);transition:transform .2s}
+.plan-fab:hover{transform:translateY(-2px)}
+.plan-panel{position:fixed;right:18px;bottom:74px;width:min(370px,calc(100vw - 36px));max-height:min(620px,72vh);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow-lg);padding:20px;z-index:84;opacity:0;pointer-events:none;transform:translateY(14px) scale(.98);transition:all .25s}
+.plan-panel.open{opacity:1;pointer-events:auto;transform:none}
+.plan-panel h3{font-family:var(--font-display);font-size:18px;margin-bottom:4px}
+.plan-panel .hint{margin-bottom:12px;line-height:1.6}
+.plan-group{font-size:11px;letter-spacing:.12em;color:var(--gold);margin:12px 0 6px}
+.plan-item{display:flex;gap:8px;align-items:flex-start;border-bottom:1px dashed var(--line);padding:7px 0;font-size:12.5px}
+.plan-item .pi-n{color:var(--gold);font-family:var(--font-display);min-width:28px}
+.plan-item .pi-t{flex:1;line-height:1.5}
+.plan-item .pi-t small{display:block;color:var(--ink-soft);font-size:11px}
+.plan-item .rm{border:none;background:none;color:var(--ink-soft);cursor:pointer;font-size:14px}
+.plan-item .rm:hover{color:var(--accent)}
+.plan-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.plan-actions .btn{font-size:12px;padding:7px 13px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:9px 18px;border-radius:999px;font-size:12.5px;z-index:99;opacity:0;pointer-events:none;transition:all .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal,.ind{opacity:1!important;transform:none!important}}
+@media print{.top-btn,.plan-fab,.plan-panel,.toast,.nav-links,.langrow,.mobile-sels,.search-box,.toolbar,.add-btn,.sty-btn,.topbar{display:none!important}body{background:#fff;background-image:none}.ind,.conv-card,.w3,.sty,.loop-step{opacity:1!important;transform:none!important;break-inside:avoid}.footer{background:#fff;color:#222}.footer *{color:#333!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="star">✦</span><span data-i18n="brand">地球村行业指南 · EACO</span><small data-i18n="brandSub">100×2 行业 · 15 语言 · 2026.12</small></div>
+    <nav class="nav-links" id="navLinks" aria-label="Sections">
+      <a class="nav-link" href="#sConv" data-i18n="navConv">01 换算</a>
+      <a class="nav-link" href="#sListA" data-i18n="navA">02 全球</a>
+      <a class="nav-link" href="#sListB" data-i18n="navB">03 草根</a>
+      <a class="nav-link" href="#sW3" data-i18n="navW3">04 Web3</a>
+      <a class="nav-link" href="#sSty" data-i18n="navSty">05 风格</a>
+      <a class="nav-link" href="#sLoop" data-i18n="navLoop">06 闭环</a>
+      <a class="nav-link" href="#sEaco">EACO ✦</a>
+    </nav>
+    <div class="langrow" id="langRow"></div>
+    <div class="mobile-sels">
+      <select class="mini-sel" id="langSelect" aria-label="Language"></select>
+      <select class="mini-sel" id="themeSelect" aria-label="Theme"></select>
+    </div>
+    <select class="mini-sel" id="themeSelectDesk" aria-label="Theme" style="display:none"></select>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker" data-i18n="kicker">全球机会 · 轻资产起步 · Web3 新通道 · 2026.12</div>
+    <h1 class="hero-title"><span data-i18n="heroTitle">给亚洲草根的</span><br><span class="accent" data-i18n="heroAccent">地球村机会册</span></h1>
+    <p class="hero-sub" data-i18n="heroSub">两份 100 大行业清单：一份是地球村适合亚洲网友的工作方向，一份是资产少于 100 万美元的普通人也能轻资产起步的创业方向。</p>
+    <div class="stats">
+      <div class="stat"><b class="count" data-to="100">0</b><span data-i18n="statA">地球村 · 亚洲工作方向</span></div>
+      <div class="stat"><b class="count" data-to="100">0</b><span data-i18n="statB">草根 · 轻资产机会</span></div>
+      <div class="stat"><b class="count" data-to="15">0</b><span data-i18n="statC">语言 · 币种兑换</span></div>
+      <div class="stat"><b>3</b><span data-i18n="styLabel">页面风格</span></div>
+    </div>
+    <div class="hero-actions">
+      <a class="btn solid" href="#sConv" data-i18n="navConv">01 换算</a>
+      <a class="btn" href="#sLoop" data-i18n="navLoop">06 闭环</a>
+      <a class="btn ghost" href="#sEaco">EACO ✦</a>
+    </div>
+  </div>
+</div>
+
+<!-- 01 CONVERTER -->
+<div class="section wrap" id="sConv">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-no">01 · CONVERTER · 15 LANGUAGES × 15 CURRENCIES</div>
+      <h2 class="sec-title" data-i18n="convTitle">多语言多币种换算台</h2>
+      <p class="sec-sub" data-i18n="convSub">15 种法币与 EACO / SOL / USDT 双向换算；切换语言时自动匹配当地常用币种。</p>
+    </div>
+  </div>
+  <div class="conv-card reveal">
+    <div class="conv-grid">
+      <div class="fld">
+        <label data-i18n="convFiatAmt">法币金额</label>
+        <input type="number" id="fiatAmt" value="100" min="0" step="any">
+        <div class="qrow" id="quickRow"></div>
+      </div>
+      <div class="fld">
+        <label data-i18n="convFiatCur">法币币种</label>
+        <select id="fiatCur"></select>
+        <div class="qrow" id="prefRow"></div>
+      </div>
+      <div class="conv-arrow">⇄</div>
+      <div class="fld">
+        <label data-i18n="convCoinAmt">币数量（反向换算）</label>
+        <input type="number" id="coinAmt" value="1000" min="0" step="any">
+      </div>
+      <div class="fld">
+        <label data-i18n="convCoinSel">目标加密资产</label>
+        <select id="coinSel"></select>
+      </div>
+    </div>
+    <div class="conv-result" id="convResult">—</div>
+    <div class="price-box" id="priceBox"></div>
+    <div class="conv-actions">
+      <button class="btn solid" id="refreshPrice" data-i18n="convRefresh">尝试获取实时价</button>
+      <span class="hint" id="priceHint" data-i18n="convPriceHint">参考值仅用于估算，不构成报价；加密资产波动剧烈，请自行评估风险。</span>
+    </div>
+    <details class="rates" id="rateDetails">
+      <summary data-i18n="convRateTitle">汇率表（每 1 USD，可编辑）</summary>
+      <div class="rate-grid" id="rateGrid"></div>
+      <p class="hint" style="margin-top:10px">FX rates are per 1 USD · 汇率为每 1 美元对应本币数量 · 2026-12 indicative / 示例值 · 可直接修改后重算。</p>
+    </details>
+  </div>
+  <div class="ruler"></div>
+</div>
+
+<!-- 02 LIST A -->
+<div class="section wrap" id="sListA">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-no">02 · GLOBAL VILLAGE · ASIA WORKS</div>
+      <h2 class="sec-title" data-i18n="tATitle">地球村 · 适合亚洲网友工作的前 100 大行业</h2>
+      <p class="sec-sub" data-i18n="tASub">面向全球市场、可远程 / 跨境 / 线上协同的工作方向；按「值得学习与切入」整理，非排名背书。</p>
+    </div>
+  </div>
+  <div class="toolbar"><input class="search-box" id="searchA" data-i18n-ph="searchA" placeholder="🔍 搜索行业（中 / EN）…"></div>
+  <div class="search-count" id="countA"></div>
+  <div id="listA" class="ind-grid"></div>
+  <p class="note-biling" data-i18n="bilingNote">* 本清单为研究与观点整理，供职业规划参考，不构成投资、移民或政策建议；2026 年 12 月版。</p>
+</div>
+
+<!-- 03 LIST B -->
+<div class="section wrap" id="sListB">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-no">03 · GRASSROOTS · LIGHT-ASSET</div>
+      <h2 class="sec-title" data-i18n="tBTitle">草根网友（资产 &lt; 100 万美元）前 100 大轻资产行业</h2>
+      <p class="sec-sub" data-i18n="tBSub">优先低启动成本、快现金流、可线上或小成本验证的方向；每条标注启动预算档、现金流速度与 Web3 关联度。</p>
+    </div>
+  </div>
+  <div class="toolbar">
+    <input class="search-box" id="searchB" data-i18n-ph="searchB" placeholder="🔍 搜索行业（中 / EN）…">
+    <select class="filter-sel" id="budgetSel" aria-label="Budget"></select>
+    <label class="chk"><input type="checkbox" id="w3Only"><span data-i18n="w3Tag">Web3 相关</span></label>
+  </div>
+  <div class="search-count" id="countB"></div>
+  <div id="listB" class="ind-grid"></div>
+  <p class="note-biling" data-i18n="bilingNote">* 本清单为研究与观点整理，供创业参考，不构成投资、政策或法律建议；2026 年 12 月版。</p>
+  <p class="note-biling">口径 / Method：100 项中有 66 项可在 &lt; US$100 起步、23 项 &lt; US$1K、11 项 &lt; US$10K；无一项需要接近 100 万美元的启动资金。预算档为累计口径，现金流「快 / 中 / 慢」为经验性判断。· 66 of 100 ideas can start under US$100, 23 under US$1K, 11 under US$10K; none comes close to the US$1M ceiling. Budget tiers are cumulative; cash-flow speed is indicative.</p>
+</div>
+
+<!-- 04 WEB3 -->
+<div class="section wrap" id="sW3">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-no">04 · EACO × WEB3</div>
+      <h2 class="sec-title" data-i18n="web3Title">结合 EACO，草根可以做哪些 Web3 事情？</h2>
+      <p class="sec-sub" data-i18n="web3Sub">不劝人 All-in，只给「轻参与、先学习、控风险」的路径。</p>
+    </div>
+  </div>
+  <div class="w3-grid" id="w3Grid"></div>
+  <div class="ruler"></div>
+</div>
+
+<!-- 05 STYLES -->
+<div class="section wrap" id="sSty">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-no">05 · DESIGN LANGUAGE</div>
+      <h2 class="sec-title" data-i18n="styTitle">亚洲最好看的 3 种页面设计风格</h2>
+      <p class="sec-sub" data-i18n="stySub">三种网页美学做成可切换主题，点击即可实时改变整页观感。</p>
+    </div>
+  </div>
+  <div class="sty-grid" id="styGrid"></div>
+</div>
+
+<!-- 06 LOOP -->
+<div class="section wrap" id="sLoop">
+  <div class="sec-head reveal">
+    <div>
+      <div class="sec-no">06 · CLOSED LOOP</div>
+      <h2 class="sec-title" data-i18n="loopTitle">06 · 从认知到贡献的行动闭环</h2>
+      <p class="sec-sub" data-i18n="loopSub">六步走完一圈，然后带着新认知回到第一步。</p>
+    </div>
+  </div>
+  <div class="loop-grid reveal" id="loopGrid"></div>
+  <div class="loop-return">↺ <span id="loopReturn">Learn → Choose → Budget → Start → Settle → Contribute → Learn again · 认知 → 选择 → 预算 → 起步 → 结算 → 贡献 → 再认知</span></div>
+</div>
+
+<!-- FOOTER / EACO -->
+<footer class="footer" id="sEaco">
+  <div class="wrap">
+    <h2 data-i18n="footerTitle">EACO · 基本信息与链接</h2>
+    <p class="sub" data-i18n="footerSub">EACO（Earth's Best Coin / 地球最好币）—— Solana 链上的「AI + RWA + Web3」全球社区代币。</p>
+    <div class="eaco-grid">
+      <div class="eaco-card">
+        <h4 data-i18n="eacoInfo">基本信息</h4>
+        <table>
+          <tr><td data-i18n="fName">名称</td><td>EACO · Earth's Best Coin（地球最好币）</td></tr>
+          <tr><td data-i18n="fChain">区块链</td><td>Solana</td></tr>
+          <tr><td data-i18n="fSupply">总供应量</td><td>1,350,000,000</td></tr>
+          <tr><td data-i18n="fLock">LP 锁定</td><td>10% · Permanently Locked / 永久锁定</td></tr>
+          <tr><td data-i18n="fIdea">理念</td><td data-i18n="fIdeaVal">正能量 × 积极态度 × 全球协作 × 持续优化</td></tr>
+          <tr><td data-i18n="fPrinciple">最高原则</td><td data-i18n="fPrincipleVal">一切文明为人类文明服务，包括 EACO</td></tr>
+          <tr><td data-i18n="fGoals">五大目标</td><td data-i18n="fGoalsVal">提升个体认知 · 提升组织效率 · 推动社会文明进步 · 促进地球可持续发展 · 融合 100 个认知模型</td></tr>
+          <tr><td data-i18n="fCa">合约地址</td><td class="ca">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH <button class="copy-ca" id="copyCa" title="Copy CA">📋</button></td></tr>
+        </table>
+      </div>
+      <div class="eaco-card">
+        <h4 data-i18n="eacoLinks">官方入口 · 生态链接</h4>
+        <div class="links">
+          <a class="link-chip hi" href="https://ucoingroup.github.io/e/eaco-christmas.html" target="_blank" rel="noopener">✦ 圣诞 · 元旦 · 春节祝福 / Christmas Blessing</a>
+          <a class="link-chip" href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener">官网 · Official Website</a>
+          <a class="link-chip" href="https://ucoingroup.github.io/eacoSWAP/" target="_blank" rel="noopener">eacoSWAP</a>
+          <a class="link-chip" href="https://github.com/ucoingroup/eacoagent" target="_blank" rel="noopener">GitHub · eacoagent</a>
+          <a class="link-chip" href="https://discord.gg/bWCDME9Pkc" target="_blank" rel="noopener">Discord 社区</a>
+          <a class="link-chip" href="https://app.meteora.ag/dammv2/H4P6RUcyQPG7yCrSyE51P4sfj32aTJC2qE86hodCH1Cc" target="_blank" rel="noopener">DAO 流动性池 · Meteora</a>
+          <a class="link-chip" href="https://ucoingroup.github.io/eacoagent/Chinese-Friendly-Web3.html" target="_blank" rel="noopener">华人友好 Web3 指南</a>
+          <a class="link-chip" href="https://solscan.io/token/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noopener">Solscan · 链上查询</a>
+          <a class="link-chip" href="https://jup.ag/swap/SOL-DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noopener">Jupiter · DEX</a>
+        </div>
+        <p class="hint" style="margin-top:12px;color:#c9baa0" data-i18n="eacoTrade">交易：可通过 Solana DEX 交易；本页价格仅为示例，请以链上实时数据为准。认准合约地址，谨防假币。</p>
+        <div class="christmas" data-i18n="christmasNote">延伸阅读：EACO 圣诞 · 元旦 · 春节感恩祝福（11 语言 / 10 国家 / 多币种本地化），与本页的多语言、多币种功能互为呼应。</div>
+      </div>
+    </div>
+    <div class="disclaimer" data-i18n="disclaimer">免责声明：本页面为行业信息与生态展示，不构成投资建议、收益承诺或募资要约。</div>
+    <div class="version">v0.1 · 2026-12 · ✦ 地球村行业指南 · EACO Earth's Best Coin · 15 LANGUAGES · 100 + 100 INDUSTRIES</div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="Top">↑</button>
+<button class="plan-fab" id="planFab">✦ <span data-i18n="planTitle">我的行动清单</span> <b id="planCount">0</b></button>
+<div class="plan-panel" id="planPanel" aria-live="polite">
+  <h3 data-i18n="planTitle">我的行动清单</h3>
+  <p class="hint" data-i18n="planSub">从 200 个方向里挑出自己的起点；清单只保存在本机浏览器。</p>
+  <div id="planBody"></div>
+  <div class="plan-actions">
+    <button class="btn solid" id="planCopy" data-i18n="planCopy">复制清单</button>
+    <button class="btn" id="planBudget" data-i18n="planBudget">去换算预算</button>
+    <button class="btn ghost" id="planClear" data-i18n="planClear">清空</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   1. i18n dictionary — 85 keys × 15 languages
+   Missing strings gracefully fall back to English, then Chinese.
+   ============================================================ */
+const KEYS = ("brand brandSub kicker heroTitle heroAccent heroSub statA statB statC "+
+ "navConv navA navB navW3 navSty navLoop navEaco "+
+ "convTitle convSub convFiatAmt convFiatCur convCoinAmt convCoinSel convRefresh convPriceHint convAbout convRateTitle convPreferred "+
+ "tATitle tASub tBTitle tBSub searchA searchB bilingNote "+
+ "filterBudget budgetOpts tierLabel flowLabel flowOpts w3Tag addBtn addedBtn countLabel "+
+ "planTitle planSub planEmpty planCopy planClear planCopied planBudget planA planB "+
+ "loopTitle loopSub loopOpts "+
+ "web3Title web3Sub styTitle stySub styApply styLabel styOpts "+
+ "footerTitle footerSub eacoInfo fName fChain fSupply fLock fIdea fPrinciple fGoals fCa fIdeaVal fPrincipleVal fGoalsVal "+
+ "eacoLinks eacoTrade christmasNote disclaimer "+
+ "liveTry liveOk liveFail copied copiedFail").split(" ");
+
+const I18N = {
+zh:[
+"地球村行业指南 · EACO","100×2 行业 · 15 语言 · 2026.12","全球机会 · 轻资产起步 · Web3 新通道 · 2026.12","给亚洲草根的","地球村机会册",
+"两份 100 大行业清单：一份是地球村适合亚洲网友的工作方向，一份是资产少于 100 万美元的普通人也能轻资产起步的创业方向。配合 15 语言、15 币种换算、EACO × Web3 轻参与路径与「我的行动清单」，从认知到落地形成闭环。",
+"地球村 · 亚洲工作方向","草根 · 轻资产机会","语言 · 币种兑换",
+"01 换算","02 全球","03 草根","04 Web3","05 风格","06 闭环","EACO ✦",
+"多语言多币种换算台","15 种法币与 EACO / SOL / USDT 双向换算；切换语言时自动匹配当地常用币种。汇率与币价均为 2026-12 示例参考值，可手动修改，也可尝试获取 SOL/USDT 实时价。",
+"法币金额","法币币种","币数量（反向换算）","目标加密资产","尝试获取实时价","参考值仅用于估算，不构成报价；加密资产波动剧烈，请自行评估风险。页面不连接钱包、不发起交易。","约合","汇率表（每 1 USD，可编辑）","当前语言常用币种",
+"地球村 · 适合亚洲网友工作的前 100 大行业","面向全球市场、可远程 / 跨境 / 线上协同的工作方向；按「值得学习与切入」整理，非排名背书。行业名以中英双语标注（v0.1）。",
+"草根网友（资产 < 100 万美元）前 100 大轻资产行业","优先低启动成本、快现金流、可线上或小成本验证的方向；每条标注启动预算档、现金流速度与 Web3 关联度。全部远低于 100 万美元门槛。",
+"🔍 搜索行业（中 / EN）…","🔍 搜索行业（中 / EN）…","* 本清单为研究与观点整理，供规划参考，不构成投资、移民或政策建议；2026 年 12 月版。",
+"启动预算","全部|<$100|<$1K|<$10K|<$100K","启动","现金流","快|中|慢","Web3 相关","加入清单","已加入 ✓","显示 {n} / {t}",
+"我的行动清单","从 200 个方向里挑出自己的起点。清单只保存在本机浏览器，不上传、不连接钱包。","尚未选择行业。点击行业卡片上的「加入清单」开始。","复制清单","清空","已复制到剪贴板","去换算预算","地球村方向","草根方向",
+"06 · 从认知到贡献的行动闭环","六步走完一圈：看懂机会 → 挑选方向 → 换算预算 → 轻量起步 → 小额结算 → 生态贡献，然后带着新认知回到第一步。","认知|选择|预算|起步|结算|贡献",
+"结合 EACO，草根可以做哪些 Web3 事情？","不劝人 All-in，只给「轻参与、先学习、控风险」的路径。EACO 是 Solana 链上的 AI + RWA + Web3 全球社区代币；以下 10 个方向适合从零开始。",
+"亚洲最好看的 3 种页面设计风格","本页把亚洲最受欢迎的三种网页美学做成可切换主题：日式极简、韩式柔美现代、现代人文 / 新中式。点击即可实时改变整页观感。","应用此风格","页面风格","日式极简 · 侘寂留白|韩式柔美现代|现代人文 · 新中式",
+"EACO · 基本信息与链接","EACO（Earth's Best Coin / 地球最好币）—— Solana 链上的「AI + RWA + Web3」全球社区代币。最高原则：一切文明为人类文明服务，包括 EACO。",
+"基本信息","名称","区块链","总供应量","LP 锁定","理念","最高原则","五大目标","合约地址","正能量 × 积极态度 × 全球协作 × 持续优化","一切文明为人类文明服务，包括 EACO","提升个体认知 · 提升组织效率 · 推动社会文明进步 · 促进地球可持续发展 · 融合 100 个认知模型",
+"官方入口 · 生态链接","交易：可通过 Solana DEX（如 Jupiter / Raydium）交易；本页价格仅为示例，请以链上实时数据为准。认准合约地址，谨防假币。",
+"延伸阅读：EACO 圣诞 · 元旦 · 春节感恩祝福（11 语言 / 10 国家 / 多币种本地化），与本页的多语言、多币种功能互为呼应。",
+"免责声明：本页面为行业信息与生态展示，不构成投资建议、收益承诺或募资要约。加密资产（EACO、SOL、USDT 等）价格波动剧烈、存在本金损失风险；法币汇率与代币价格均为 2026-12 示例参考值或可编辑值，仅供估算。所列行业供规划参考，请结合当地法律法规、自身条件与风险承受能力独立判断。页面不连接钱包、不收集数据、不发起任何交易。",
+"正在尝试获取 SOL / USDT 实时价…","已从 CoinGecko 更新 SOL / USDT；EACO 仍使用可编辑的示例参考价。","实时价不可用（离线或被拦截），继续使用内置可编辑参考价。","已复制 ✓","复制失败，请手动选择文本。"
+],
+en:[
+"Global Village Guide · EACO","100×2 INDUSTRIES · 15 LANGUAGES · DEC 2026","Global opportunity · Light-asset start · Web3 · Dec 2026","For Asian grassroots,","a Global Village playbook",
+"Two top-100 lists: work directions for Asian netizens in the Global Village, and light-asset businesses anyone with under US$1M can start. With 15 languages, 15 currencies, an EACO × Web3 path and My Action List, it closes the loop from learning to doing.",
+"Global Village · Work","Grassroots · Light-asset","Languages · Currencies",
+"01 Convert","02 Global","03 Roots","04 Web3","05 Styles","06 Loop","EACO ✦",
+"Multi-language Currency Converter","Two-way conversion between 15 fiat currencies and EACO / SOL / USDT; switching language auto-selects the local currency. Rates and prices are editable Dec-2026 indicative values; try fetching live SOL/USDT prices.",
+"Fiat amount","Fiat currency","Coin amount (reverse)","Target crypto","Try live prices","Indicative only, not a quote. Crypto is volatile; assess your own risk. This page connects no wallet and initiates no transaction.","≈","FX table (per 1 USD, editable)","Preferred currencies for this language",
+"Top 100 Industries for Asian Netizens · Global Village","Global-market, remote / cross-border / online-friendly work directions, listed by worth learning and entering; not a ranking endorsement. Bilingual names (v0.1).",
+"Top 100 Light-Asset Industries for Grassroots (Assets < US$1M)","Low startup cost, fast cash flow, online or small-scale validation. Each item shows a budget tier, cash-flow speed and Web3 relevance; all far below the US$1M threshold.",
+"🔍 Search industry (中文 / EN)…","🔍 Search industry (中文 / EN)…","* Research & opinion list for planning; not investment, immigration or policy advice. December 2026 edition.",
+"Startup budget","All|<$100|<$1K|<$10K|<$100K","Start","Cashflow","Fast|Medium|Slow","Web3 link","Add","Added ✓","Showing {n} / {t}",
+"My Action List","Pick your starting point from 200 directions. Saved locally in your browser only — no upload, no wallet.","Nothing selected yet. Click Add on an industry card to begin.","Copy list","Clear","Copied to clipboard","Convert budget","Global Village","Grassroots",
+"06 · From Awareness to Contribution","Six steps, one loop: learn → choose → budget → start → settle → contribute, then return with new insight.","Learn|Choose|Budget|Start|Settle|Contribute",
+"With EACO, What Can Grassroots Do in Web3?","No all-in advice — only light participation, learn first, control risk. EACO is an AI + RWA + Web3 community token on Solana; these 10 directions start from zero.",
+"3 Beautiful Asian Web Design Styles","Three beloved Asian web aesthetics, built as switchable themes: Japanese minimalism, Korean soft-modern, and modern humanist / neo-Chinese. Click to restyle the whole page.","Apply style","Page style","Japanese Minimalism|Korean Soft-Modern|Modern Humanist · Neo-Chinese",
+"EACO · Basics & Links","EACO (Earth's Best Coin) — a global AI + RWA + Web3 community token on Solana. Highest principle: all civilizations serve human civilization, including EACO.",
+"Basics","Name","Blockchain","Total supply","LP locked","Philosophy","Highest principle","Five goals","Contract (CA)","Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization","All civilizations serve human civilization, including EACO","Elevate individual cognition · Improve organizational efficiency · Advance social civilization · Promote sustainable development of the Earth · Integrate 100 cognitive models",
+"Official & ecosystem links","Trade via Solana DEX (e.g. Jupiter / Raydium); prices here are illustrative only. Verify the CA and beware of fake tokens.",
+"Further reading: EACO Christmas · New Year · Spring Festival blessings (11 languages / 10 countries / localized currencies) — echoing this page's multilingual, multi-currency features.",
+"Disclaimer: Industry and ecosystem information only; not investment advice, a return promise, or a fundraising offer. Crypto assets (EACO, SOL, USDT, etc.) are highly volatile and may lose principal. FX rates and token prices are Dec-2026 indicative or editable values for estimation only. Judge independently under your local laws and risk tolerance. This page connects no wallet, collects no data, and initiates no transactions.",
+"Trying live SOL / USDT prices…","SOL / USDT updated from CoinGecko; EACO still uses the editable indicative price.","Live prices unavailable (offline/blocked). Keep using editable built-in reference prices.","Copied ✓","Copy failed — please select the text manually."
+],
+fr:[
+"Guide du village mondial · EACO","100×2 SECTEURS · 15 LANGUES · DÉC 2026","Opportunité mondiale · Démarrage léger · Web3 · Déc 2026","Pour les particuliers asiatiques,","un guide du village mondial",
+"Deux listes de 100 secteurs : les métiers du village mondial pour les internautes asiatiques, et les activités légères accessibles avec moins d'un million USD. 15 langues, 15 devises, un parcours EACO × Web3 et une liste d'actions pour boucler la boucle.",
+"Village mondial · Métiers","Particuliers · Actifs légers","Langues · Devises",
+"01 Convertir","02 Global","03 Racines","04 Web3","05 Styles","06 Boucle","EACO ✦",
+"Convertisseur multilingue","Conversion bidirectionnelle entre 15 devises et EACO / SOL / USDT ; la langue choisit la devise locale. Taux et prix indicatifs (déc. 2026), modifiables ; prix SOL/USDT en direct possibles.",
+"Montant (fiat)","Devise (fiat)","Montant (crypto, inverse)","Crypto cible","Prix en direct","Valeurs indicatives, pas un devis. Les cryptos sont volatiles. Aucun wallet, aucune transaction sur cette page.","≈ environ","Table des changes (pour 1 USD, modifiable)","Devises usuelles de cette langue",
+"Top 100 secteurs pour les internautes asiatiques","Métiers mondiaux, à distance / transfrontaliers / en ligne, classés selon l'intérêt d'apprentissage. Noms bilingues (v0.1).",
+"Top 100 secteurs légers (actifs < 1 M USD)","Faible coût de départ, trésorerie rapide, validation en ligne. Chaque ligne indique budget, rapidité et lien Web3.",
+"🔍 Rechercher un secteur (中文 / EN)…","🔍 Rechercher un secteur (中文 / EN)…","* Liste de recherche et d'opinion, à titre d'orientation ; pas un conseil. Édition décembre 2026.",
+"Budget de départ","Tous|<$100|<$1K|<$10K|<$100K","Démarrage","Trésorerie","Rapide|Moyen|Lent","Lien Web3","Ajouter","Ajouté ✓","{n} / {t} affichés",
+"Ma liste d'actions","Choisissez votre point de départ parmi 200 pistes. Enregistré uniquement dans ce navigateur.","Aucune sélection. Cliquez sur Ajouter sur une fiche.","Copier la liste","Effacer","Copié dans le presse-papiers","Convertir le budget","Village mondial","Activités légères",
+"06 · De la découverte à la contribution","Six étapes : apprendre → choisir → budgéter → démarrer → régler → contribuer, puis recommencer.","Apprendre|Choisir|Budget|Démarrer|Régler|Contribuer",
+"Que peut faire un particulier en Web3 avec EACO ?","Participation légère, apprendre d'abord, maîtriser le risque. EACO = jeton communautaire IA + RWA + Web3 sur Solana ; 10 pistes pour débuter.",
+"3 plus beaux styles web asiatiques","Trois esthétiques asiatiques en thèmes commutables : minimalisme japonais, modernité douce coréenne, humanisme néo-chinois. Cliquez pour changer toute la page.","Appliquer le style","Style de page","Minimalisme japonais|Modernité douce coréenne|Humanisme néo-chinois",
+"EACO · Informations et liens","EACO (Earth's Best Coin) — jeton communautaire mondial IA + RWA + Web3 sur Solana. Principe suprême : toute civilisation sert la civilisation humaine, y compris EACO.",
+"Informations","Nom","Blockchain","Offre totale","LP verrouillé","Philosophie","Principe suprême","Cinq objectifs","Contrat (CA)","Énergie positive × Mentalité positive × Collaboration mondiale × Optimisation continue","Toute civilisation sert la civilisation humaine, y compris EACO","Élever la cognition individuelle · Améliorer l'efficacité des organisations · Faire progresser la civilisation · Promouvoir le développement durable de la Terre · Intégrer 100 modèles cognitifs",
+"Liens officiels et écosystème","Échange via DEX Solana (Jupiter / Raydium) ; prix indicatifs. Vérifiez le CA, méfiez-vous des faux jetons.",
+"À lire aussi : vœux EACO Noël · Nouvel An · Fête du Printemps (11 langues / 10 pays / devises localisées), en écho avec cette page.",
+"Avertissement : information sur les secteurs et l'écosystème uniquement ; ni conseil en investissement, ni promesse de rendement, ni offre de levée de fonds. Les crypto-actifs sont très volatils. Taux et prix indicatifs (déc. 2026) ou modifiables, à titre d'estimation. Jugez selon votre droit local et votre tolérance au risque. Aucun wallet, aucune collecte de données, aucune transaction.",
+"Recherche des prix SOL / USDT en direct…","SOL / USDT mis à jour via CoinGecko ; EACO reste un prix indicatif modifiable.","Prix en direct indisponibles (hors ligne/bloqué). Valeurs de référence modifiables conservées.","Copié ✓","Échec de la copie — sélectionnez le texte manuellement."
+],
+ru:[
+"Гид глобальной деревни · EACO","100×2 ОТРАСЛЕЙ · 15 ЯЗЫКОВ · ДЕК 2026","Глобальные возможности · Лёгкий старт · Web3 · Дек 2026","Для азиатских новичков —","справочник глобальной деревни",
+"Два списка по 100 отраслей: направления работы для азиатских пользователей и лёгкие бизнесы для людей с активами до 1 млн USD. 15 языков, 15 валют, путь EACO × Web3 и список действий замыкают цикл.",
+"Глобальная деревня · Работа","Лёгкие активы","Языки · Валюты",
+"01 Конвертер","02 Глобал","03 Старт","04 Web3","05 Стили","06 Цикл","EACO ✦",
+"Мультиязычный конвертер валют","Двусторонний обмен 15 фиатных валют на EACO / SOL / USDT; при смене языка выбирается местная валюта. Курсы и цены — редактируемые ориентиры (дек. 2026); можно попробовать живые цены SOL/USDT.",
+"Сумма (фиат)","Фиатная валюта","Количество монет (обратно)","Целевой актив","Живые цены","Только ориентир, не котировка. Крипто волатильна. Страница не подключает кошелёк и не проводит сделки.","≈ около","Курсы (за 1 USD, редактируемо)","Частые валюты языка",
+"Топ-100 отраслей для азиатских пользователей","Глобальные, удалённые / трансграничные / онлайн-направления по пользе обучения. Двуязычные названия (v0.1).",
+"Топ-100 лёгких отраслей (активы < 1 млн USD)","Низкий порог, быстрый денежный поток, онлайн-проверка. У каждой позиции — бюджет, скорость и связь с Web3.",
+"🔍 Поиск отрасли (中文 / EN)…","🔍 Поиск отрасли (中文 / EN)…","* Исследовательский список для планирования, не рекомендация. Декабрь 2026.",
+"Стартовый бюджет","Все|<$100|<$1K|<$10K|<$100K","Старт","Денежный поток","Быстро|Средне|Медленно","Связь с Web3","Добавить","Добавлено ✓","Показано {n} / {t}",
+"Мой список действий","Выберите старт из 200 направлений. Данные только в вашем браузере.","Пока пусто. Нажмите Добавить на карточке.","Копировать список","Очистить","Скопировано","Пересчитать бюджет","Глобальная деревня","Лёгкие старты",
+"06 · От знания к вкладу","Шесть шагов: учиться → выбрать → бюджет → старт → расчёты → вклад, затем снова.","Учиться|Выбрать|Бюджет|Старт|Расчёты|Вклад",
+"Что делать в Web3 с EACO?","Лёгкое участие, сначала обучение, контроль риска. EACO — токен сообщества ИИ + RWA + Web3 на Solana; 10 направлений с нуля.",
+"3 лучших азиатских стиля веб-дизайна","Три эстетики как переключаемые темы: японский минимализм, корейский мягкий модерн, нео-китайский гуманизм. Нажмите, чтобы изменить страницу.","Применить стиль","Стиль страницы","Японский минимализм|Корейский мягкий модерн|Современный гуманизм · нео-Китай",
+"EACO · Информация и ссылки","EACO (Earth's Best Coin) — глобальный токен сообщества ИИ + RWA + Web3 на Solana. Высший принцип: все цивилизации служат человеческой цивилизации, включая EACO.",
+"Информация","Название","Блокчейн","Общая эмиссия","Блокировка LP","Философия","Высший принцип","Пять целей","Контракт (CA)","Позитивная энергия × Позитивный настрой × Глобальное сотрудничество × Непрерывная оптимизация","Все цивилизации служат человеческой цивилизации, включая EACO","Повышение познания личности · Эффективность организаций · Прогресс цивилизации · Устойчивое развитие Земли · Интеграция 100 когнитивных моделей",
+"Официальные и экосистемные ссылки","Торговля через DEX Solana (Jupiter / Raydium); цены ориентировочные. Проверяйте CA.",
+"Читайте также: рождественские, новогодние и весенние поздравления EACO (11 языков / 10 стран / локальные валюты) — в тон этой странице.",
+"Отказ от ответственности: только информация об отраслях и экосистеме; не инвестиционный совет, не обещание дохода, не предложение привлечения средств. Криптоактивы волатильны. Курсы и цены — ориентиры декабря 2026 или редактируемые значения для оценки. Решайте самостоятельно с учётом местных законов и риска. Страница не подключает кошелёк, не собирает данные и не проводит сделки.",
+"Пробуем живые цены SOL / USDT…","SOL / USDT обновлены через CoinGecko; EACO — редактируемый ориентир.","Живые цены недоступны (офлайн/блокировка). Используем встроенные ориентиры.","Скопировано ✓","Не удалось скопировать — выделите текст вручную."
+],
+es:[
+"Guía de la aldea global · EACO","100×2 INDUSTRIAS · 15 IDIOMAS · DIC 2026","Oportunidad global · Inicio ligero · Web3 · Dic 2026","Para los jóvenes asiáticos,","un manual de la aldea global",
+"Dos listas de 100 industrias: trabajos de la aldea global para internautas asiáticos y negocios ligeros para personas con menos de 1 M USD. 15 idiomas, 15 monedas, la ruta EACO × Web3 y una lista de acciones cierran el círculo.",
+"Aldea global · Trabajo","Raíces · Activos ligeros","Idiomas · Monedas",
+"01 Convertir","02 Global","03 Raíces","04 Web3","05 Estilos","06 Ciclo","EACO ✦",
+"Conversor multilingüe de divisas","Conversión bidireccional entre 15 monedas fiat y EACO / SOL / USDT; al cambiar idioma se elige la moneda local. Tipos y precios orientativos (dic. 2026), editables; se pueden probar precios en vivo de SOL/USDT.",
+"Importe (fiat)","Moneda (fiat)","Cantidad de cripto (inverso)","Cripto destino","Precios en vivo","Solo orientativo, no una cotización. Las criptos son volátiles. Esta página no conecta wallet ni ejecuta operaciones.","≈ unos","Tabla de cambios (por 1 USD, editable)","Monedas habituales del idioma",
+"Top 100 industrias para internautas asiáticos","Direcciones globales, remotas / transfronterizas / online, por utilidad de aprendizaje. Nombres bilingües (v0.1).",
+"Top 100 industrias ligeras (activos < 1 M USD)","Bajo coste inicial, flujo de caja rápido, validación online. Cada línea muestra presupuesto, velocidad y relación con Web3.",
+"🔍 Buscar industria (中文 / EN)…","🔍 Buscar industria (中文 / EN)…","* Lista de investigación y opinión para orientación; no es asesoramiento. Edición diciembre 2026.",
+"Presupuesto inicial","Todos|<$100|<$1K|<$10K|<$100K","Inicio","Flujo de caja","Rápido|Medio|Lento","Relación Web3","Añadir","Añadido ✓","Mostrando {n} / {t}",
+"Mi lista de acciones","Elige tu punto de partida entre 200 opciones. Guardado solo en este navegador.","Aún no hay selección. Pulsa Añadir en una tarjeta.","Copiar lista","Vaciar","Copiado al portapapeles","Convertir presupuesto","Aldea global","Activos ligeros",
+"06 · Del conocimiento a la contribución","Seis pasos: aprender → elegir → presupuestar → empezar → liquidar → contribuir, y volver.","Aprender|Elegir|Presupuesto|Empezar|Liquidar|Contribuir",
+"¿Qué puede hacer alguien corriente en Web3 con EACO?","Participación ligera, aprender primero, controlar el riesgo. EACO = token comunitario IA + RWA + Web3 en Solana; 10 caminos desde cero.",
+"3 estilos web asiáticos más bellos","Tres estéticas como temas intercambiables: minimalismo japonés, modernidad suave coreana, humanismo neochino. Pulsa para cambiar toda la página.","Aplicar estilo","Estilo de página","Minimalismo japonés|Modernidad suave coreana|Humanismo moderno · neochino",
+"EACO · Información y enlaces","EACO (Earth's Best Coin) — token comunitario global de IA + RWA + Web3 en Solana. Principio supremo: toda civilización sirve a la civilización humana, incluido EACO.",
+"Información","Nombre","Blockchain","Suministro total","LP bloqueado","Filosofía","Principio supremo","Cinco objetivos","Contrato (CA)","Energía positiva × Actitud positiva × Colaboración global × Optimización continua","Toda civilización sirve a la civilización humana, incluido EACO","Elevar la cognición individual · Mejorar la eficiencia organizativa · Avanzar la civilización · Promover el desarrollo sostenible de la Tierra · Integrar 100 modelos cognitivos",
+"Enlaces oficiales y del ecosistema","Operable en DEX de Solana (Jupiter / Raydium); precios ilustrativos. Verifica el CA y evita tokens falsos.",
+"Lectura complementaria: bendiciones EACO de Navidad · Año Nuevo · Fiesta de la Primavera (11 idiomas / 10 países / monedas localizadas), en sintonía con esta página.",
+"Aviso: solo información de industrias y ecosistema; no es asesoramiento de inversión, promesa de rentabilidad ni oferta de captación. Los criptoactivos son muy volátiles. Tipos y precios son orientativos de dic. 2026 o valores editables, solo para estimar. Decide según tu legislación local y tolerancia al riesgo. La página no conecta wallet, no recoge datos ni ejecuta operaciones.",
+"Probando precios en vivo de SOL / USDT…","SOL / USDT actualizados desde CoinGecko; EACO sigue siendo un valor orientativo editable.","Precios en vivo no disponibles (sin conexión/bloqueo). Se mantienen los valores editables.","Copiado ✓","Error al copiar — selecciona el texto manualmente."
+],
+ar:[
+"دليل القرية العالمية · EACO","100×2 صناعة · 15 لغة · ديسمبر 2026","فرصة عالمية · بداية خفيفة · Web3 · ديسمبر 2026","للمبتدئين الآسيويين،","دليل القرية العالمية",
+"قائمتان من 100 صناعة: اتجاهات عمل للآسيويين في القرية العالمية، ومشاريع خفيفة لمن يملك أقل من مليون دولار. 15 لغة و15 عملة ومسار EACO × Web3 وقائمة إجراءات تكمل الحلقة.",
+"القرية العالمية · العمل","بدايات خفيفة","اللغات · العملات",
+"01 تحويل","02 عالمي","03 جذور","04 Web3","05 أنماط","06 حلقة","EACO ✦",
+"محول العملات متعدد اللغات","تحويل ثنائي الاتجاه بين 15 عملة ورقية و EACO / SOL / USDT؛ يغير اللغة العملة المحلية تلقائياً. الأسعار إرشادية قابلة للتعديل (ديسمبر 2026)، مع إمكانية جلب أسعار SOL/USDT الحية.",
+"المبلغ الورقي","العملة الورقية","عدد العملات (عكسي)","الأصل الرقمي","أسعار حية","قيم إرشادية فقط. الأصول الرقمية متقلبة. الصفحة لا تربط محفظة ولا تنفذ معاملات.","≈ تقريباً","جدول الصرف (لكل 1 USD، قابل للتعديل)","العملات الشائعة لهذه اللغة",
+"أفضل 100 صناعة للمستخدمين الآسيويين","اتجاهات عمل عالمية، عن بُعد / عابرة للحدود / عبر الإنترنت، مرتبة حسب جدوى التعلّم. أسماء ثنائية اللغة (v0.1).",
+"أفضل 100 صناعة خفيفة (أصول < مليون دولار)","تكلفة بدء منخفضة، تدفق نقدي سريع، تحقق عبر الإنترنت. كل عنصر يوضح الميزانية والسرعة والصلة بـ Web3.",
+"🔍 ابحث عن صناعة (中文 / EN)…","🔍 ابحث عن صناعة (中文 / EN)…","* قائمة بحثية للاسترشاد، ليست نصيحة. إصدار ديسمبر 2026.",
+"ميزانية البدء","الكل|<$100|<$1K|<$10K|<$100K","البدء","التدفق النقدي","سريع|متوسط|بطيء","صلة Web3","أضف","تمت الإضافة ✓","عرض {n} / {t}",
+"قائمة إجراءاتي","اختر نقطة البداية من 200 اتجاه. تُحفظ محلياً في متصفحك فقط.","لا اختيارات بعد. اضغط أضف على بطاقة صناعة.","نسخ القائمة","مسح","تم النسخ","حوّل الميزانية","القرية العالمية","بدايات خفيفة",
+"06 · من الوعي إلى المساهمة","ست خطوات: تعلّم → اختر → ميزانية → ابدأ → تسوية → ساهم، ثم عد من جديد.","تعلّم|اختر|ميزانية|ابدأ|تسوية|ساهم",
+"ماذا يستطيع المبتدئ فعله في Web3 مع EACO؟","مشاركة خفيفة، تعلّم أولاً، تحكّم في المخاطر. EACO رمز مجتمعي للذكاء الاصطناعي + RWA + Web3 على سولانا؛ 10 اتجاهات من الصفر.",
+"أجمل 3 أنماط تصميم ويب آسيوية","ثلاث جماليات كقوالب قابلة للتبديل: البساطة اليابانية، الحداثة الكورية الناعمة، الإنسانية النيو-صينية. اضغط لتغيير الصفحة كلها.","طبّق النمط","نمط الصفحة","البساطة اليابانية|الحداثة الكورية الناعمة|الإنسانية الحديثة · نيو-صينية",
+"EACO · معلومات وروابط","EACO (Earth's Best Coin) — رمز مجتمعي عالمي للذكاء الاصطناعي + RWA + Web3 على سولانا. المبدأ الأعلى: كل الحضارات تخدم الحضارة الإنسانية، بما فيها EACO.",
+"معلومات","الاسم","سلسلة الكتل","العرض الكلي","قفل LP","الفلسفة","المبدأ الأعلى","خمسة أهداف","عنوان العقد","طاقة إيجابية × عقلية إيجابية × تعاون عالمي × تحسين مستمر","كل الحضارات تخدم الحضارة الإنسانية، بما فيها EACO","رفع إدراك الفرد · رفع كفاءة المؤسسات · تقدم الحضارة · التنمية المستدامة للأرض · دمج 100 نموذج معرفي",
+"الروابط الرسمية وروابط النظام البيئي","التداول عبر منصات Solana اللامركزية (Jupiter / Raydium)؛ الأسعار إرشادية. تحقق من عنوان العقد واحذر الرموز المزيفة.",
+"قراءة إضافية: تهاني EACO بعيد الميلاد · رأس السنة · عيد الربيع (11 لغة / 10 دول / عملات محلية)، انسجاماً مع هذه الصفحة.",
+"إخلاء مسؤولية: معلومات عن الصناعات والنظام البيئي فقط؛ ليست نصيحة استثمارية ولا وعداً بعائد ولا عرض جمع تمويل. الأصول الرقمية شديدة التقلب. أسعار الصرف والعملات قيم إرشادية لديسمبر 2026 أو قابلة للتعديل لأغراض التقدير فقط. قرر وفق قوانينك المحلية وقدرتك على تحمل المخاطر. الصفحة لا تربط محفظة ولا تجمع بيانات ولا تنفذ معاملات.",
+"جارٍ محاولة جلب أسعار SOL / USDT الحية…","تم تحديث SOL / USDT من CoinGecko؛ يبقى EACO سعراً إرشادياً قابلاً للتعديل.","الأسعار الحية غير متاحة (دون اتصال / محجوبة). نستمر في استخدام القيم المرجعية القابلة للتعديل.","تم النسخ ✓","فشل النسخ — حدد النص يدوياً."
+],
+sg:[
+"Global Village Guide · EACO (SG)","100×2 INDUSTRIES · 15 LANGUAGES · DEC 2026","Global opportunity · Light-asset start · Web3 · Dec 2026","For Asian grassroots,","a Global Village playbook",
+"Two top-100 lists: work directions for Asian netizens, and light-asset ideas for people with under US$1M. 15 languages, 15 currencies, an EACO × Web3 path and My Action List close the loop from learning to doing.",
+"Global Village · Work","Grassroots · Light-asset","Languages · Currencies",
+"01 Convert","02 Global","03 Roots","04 Web3","05 Styles","06 Loop","EACO ✦",
+"Multi-language Currency Converter (SGD-ready)","Two-way conversion between 15 fiat currencies (incl. SGD) and EACO / SOL / USDT; language switch picks the local currency. Default rates are editable Dec-2026 indicative values.",
+"Fiat amount","Fiat currency","Coin amount (reverse)","Target crypto","Try live prices","Indicative only, not a quote. Crypto is volatile. No wallet connection, no transactions here.","≈","FX table (per 1 USD, editable)","Preferred currencies for this language",
+"Top 100 Industries for Asian Netizens","Global, remote / cross-border / online work directions by learning value; not a ranking endorsement. Bilingual names (v0.1).",
+"Top 100 Light-Asset Industries (Assets < US$1M)","Low startup cost, fast cash flow, online validation. Each item shows budget tier, cash-flow speed and Web3 relevance.",
+"🔍 Search industry (中文 / EN)…","🔍 Search industry (中文 / EN)…","* Research list for planning; not investment, immigration or policy advice. Dec 2026 edition.",
+"Startup budget","All|<$100|<$1K|<$10K|<$100K","Start","Cashflow","Fast|Medium|Slow","Web3 link","Add","Added ✓","Showing {n} / {t}",
+"My Action List","Pick your starting point from 200 directions. Saved locally in this browser only.","Nothing selected yet. Click Add on a card.","Copy list","Clear","Copied to clipboard","Convert budget","Global Village","Grassroots",
+"06 · From Awareness to Contribution","Six steps, one loop: learn → choose → budget → start → settle → contribute, then return.","Learn|Choose|Budget|Start|Settle|Contribute",
+"With EACO, What Can Grassroots Do in Web3?","Light participation, learn first, control risk. EACO is an AI + RWA + Web3 community token on Solana; 10 directions from zero.",
+"3 Beautiful Asian Web Design Styles","Japanese minimalism, Korean soft-modern, modern humanist / neo-Chinese — as switchable themes. Click to restyle the page.","Apply style","Page style","Japanese Minimalism|Korean Soft-Modern|Modern Humanist · Neo-Chinese",
+"EACO · Basics & Links","EACO (Earth's Best Coin) — a global AI + RWA + Web3 community token on Solana. Highest principle: all civilizations serve human civilization, including EACO.",
+"Basics","Name","Blockchain","Total supply","LP locked","Philosophy","Highest principle","Five goals","Contract (CA)","Positive Energy × Positive Mindset × Global Collaboration × Continuous Optimization","All civilizations serve human civilization, including EACO","Elevate individual cognition · Improve organizational efficiency · Advance social civilization · Promote sustainable development of the Earth · Integrate 100 cognitive models",
+"Official & ecosystem links","Trade via Solana DEX (Jupiter / Raydium); prices here are illustrative. Verify the CA, beware of fake tokens.",
+"Further reading: EACO Christmas · New Year · Spring Festival blessings (11 languages / 10 countries / localized currencies), echoing this page.",
+"Disclaimer: Information only; not investment advice, a return promise or a fundraising offer. Crypto is volatile. FX rates and prices are Dec-2026 indicative or editable values for estimation. Judge under your local laws and risk tolerance. No wallet, no data collection, no transactions.",
+"Trying live SOL / USDT prices…","SOL / USDT updated from CoinGecko; EACO uses the editable indicative price.","Live prices unavailable (offline/blocked). Keep using editable reference prices.","Copied ✓","Copy failed — select the text manually."
+],
+ko:[
+"글로벌 빌리지 산업 가이드 · EACO","100×2 산업 · 15개 언어 · 2026년 12월","글로벌 기회 · 경량 창업 · Web3 · 2026.12","아시아 일반인을 위한","글로벌 빌리지 안내서",
+"두 개의 100대 산업 목록: 글로벌 빌리지에서 아시아 사용자에게 맞는 일자리, 자산 100만 달러 미만 일반인을 위한 경량 창업. 15개 언어·15개 통화, EACO × Web3 경로와 '내 행동 목록'으로 배움에서 실행까지 순환합니다.",
+"글로벌 빌리지 · 일자리","경량 창업","언어 · 통화",
+"01 환전","02 글로벌","03 풀뿌리","04 Web3","05 스타일","06 순환","EACO ✦",
+"다언어 통화 변환기","15개 법정통화와 EACO / SOL / USDT 양방향 변환. 언어를 바꾸면 현지 통화가 자동 선택됩니다. 환율과 시세는 2026년 12월 참고값이며 수정 가능하고 SOL/USDT 실시간 시세도 시도할 수 있습니다.",
+"법정통화 금액","법정통화","코인 수량 (역방향)","대상 코인","실시간 시세 시도","참고값일 뿐 시세가 아닙니다. 암호자산은 변동성이 큽니다. 지갑 연결이나 거래는 없습니다.","≈ 약","환율표 (1 USD당, 수정 가능)","이 언어의 주요 통화",
+"아시아 사용자 위한 100대 산업","글로벌·원격·국경 간·온라인 업무 방향을 학습 가치순으로 정리. 이중 언어 표기 (v0.1).",
+"일반인 위한 100대 경량 산업 (자산 < 100만 달러)","낮은 시작 비용, 빠른 현금흐름, 온라인 검증. 각 항목에 예산·속도·Web3 연관성을 표시.",
+"🔍 산업 검색 (中文 / EN)…","🔍 산업 검색 (中文 / EN)…","* 참고용 연구 목록이며 투자·이민·정책 조언이 아닙니다. 2026년 12월판.",
+"시작 예산","전체|<$100|<$1K|<$10K|<$100K","시작","현금흐름","빠름|보통|느림","Web3 연관","추가","추가됨 ✓","{n} / {t} 표시",
+"내 행동 목록","200개 방향에서 출발점을 고르세요. 이 브라우저에만 저장됩니다.","아직 비어 있습니다. 카드의 추가를 눌러보세요.","목록 복사","비우기","클립보드에 복사됨","예산 환산","글로벌 빌리지","경량 창업",
+"06 · 인식에서 기여까지","여섯 단계: 배우기 → 선택 → 예산 → 시작 → 정산 → 기여, 그리고 다시 처음으로.","배우기|선택|예산|시작|정산|기여",
+"EACO로 Web3에서 무엇을 할 수 있나요?","가벼운 참여, 먼저 학습, 위험 통제. EACO는 Solana의 AI + RWA + Web3 커뮤니티 토큰이며, 10가지 길은 모두 제로에서 시작합니다.",
+"아시아의 아름다운 3가지 웹 디자인","일본 미니멀리즘, 한국 소프트 모던, 네오 차이니즈 휴머니즘을 전환 가능한 테마로 담았습니다. 눌러서 페이지 전체를 바꿔보세요.","스타일 적용","페이지 스타일","일본 미니멀리즘|한국 소프트 모던|모던 휴머니즘 · 네오 차이니즈",
+"EACO · 정보 및 링크","EACO (Earth's Best Coin) — Solana 위의 글로벌 AI + RWA + Web3 커뮤니티 토큰. 최고 원칙: 모든 문명은 인류 문명에 봉사한다, EACO 포함.",
+"기본 정보","이름","블록체인","총 공급량","LP 잠금","철학","최고 원칙","5대 목표","컨트랙트 주소","긍정 에너지 × 긍정 마인드 × 글로벌 협업 × 지속적 최적화","모든 문명은 인류 문명에 봉사한다, EACO 포함","개인 인식 향상 · 조직 효율 향상 · 사회 문명 발전 · 지구 지속가능 발전 · 100개 인지 모델 융합",
+"공식 및 생태계 링크","Solana DEX(Jupiter / Raydium)에서 거래 가능. 이 페이지 가격은 예시이며 CA를 반드시 확인하세요.",
+"함께 읽기: EACO 크리스마스 · 새해 · 설날 축복 (11개 언어 / 10개국 / 통화 현지화) — 이 페이지와 맞닿아 있습니다.",
+"면책: 산업·생태계 정보 제공만을 위한 것이며 투자 조언, 수익 약속, 모금 제안이 아닙니다. 암호자산은 변동성이 매우 큽니다. 환율·가격은 2026년 12월 참고값 또는 수정 가능한 추정값입니다. 현지 법령과 위험 감내 수준에 따라 독립적으로 판단하세요. 지갑 연결, 데이터 수집, 거래 없음.",
+"SOL / USDT 실시간 시세 시도 중…","CoinGecko에서 SOL / USDT 갱신; EACO는 수정 가능한 참고가를 사용합니다.","실시간 시세 불가 (오프라인/차단). 내장 참고값을 계속 사용합니다.","복사됨 ✓","복사 실패 — 텍스트를 직접 선택하세요."
+],
+ja:[
+"地球村 産業ガイド · EACO","100×2 産業 · 15言語 · 2026年12月","グローバル機会 · 軽資産スタート · Web3 · 2026.12","アジアの一般層へ、","地球村ハンドブック",
+"100産業のリストが2本：地球村でアジアのネットユーザーに合う仕事と、資産100万ドル未満の一般層向け軽資産ビジネス。15言語・15通貨、EACO × Web3 の道筋と「マイ行動リスト」で学びから実行までを循環させます。",
+"地球村 · 仕事","軽資産スタート","言語 · 通貨",
+"01 換算","02 グローバル","03 草の根","04 Web3","05 スタイル","06 循環","EACO ✦",
+"多言語・多通貨 換算ツール","15の法定通貨と EACO / SOL / USDT を双方向換算。言語を替えると現地通貨が自動選択されます。レート・価格は2026年12月の参考値で編集可能、SOL/USDT のリアルタイム価格取得も試せます。",
+"法定通貨の金額","法定通貨","コイン数量（逆算）","対象コイン","リアルタイム価格","参考値であり見積ではありません。暗号資産は変動が大きいです。ウォレット接続・取引はありません。","≈ 約","為替表（1 USDあたり・編集可）","この言語の主要通貨",
+"アジアのユーザー向け 100産業","グローバル・リモート・越境・オンラインの仕事を学習価値順に整理。日英／中英併記 (v0.1)。",
+"一般層向け 100の軽資産産業（資産 < 100万ドル）","低い初期費用、速いキャッシュフロー、オンライン検証。各項目に予算・速度・Web3 関連度を表示。",
+"🔍 産業を検索 (中文 / EN)…","🔍 産業を検索 (中文 / EN)…","* 参考用の調査リストであり、投資・移住・政策助言ではありません。2026年12月版。",
+"初期予算","すべて|<$100|<$1K|<$10K|<$100K","開始","キャッシュフロー","速い|普通|遅い","Web3 関連","追加","追加済 ✓","{n} / {t} 件表示",
+"マイ行動リスト","200の方向から出発点を選びましょう。ブラウザ内にのみ保存されます。","まだ未選択です。カードの追加を押してください。","リストをコピー","クリア","クリップボードにコピー済","予算を換算","地球村","軽資産",
+"06 · 気づきから貢献へ","6ステップ：学ぶ → 選ぶ → 予算 → 始める → 決済 → 貢献、そしてまた最初へ。","学ぶ|選ぶ|予算|始める|決済|貢献",
+"EACO で Web3 に何ができる？","軽い参加、まず学習、リスク管理。EACO は Solana 上の AI + RWA + Web3 コミュニティトークン。10の道はすべてゼロから。",
+"アジアの美しい3つのWebデザイン","日本的ミニマリズム、韓国のソフトモダン、ネオチャイニーズ・ヒューマニズムを切替テーマに。クリックでページ全体が変わります。","スタイルを適用","ページスタイル","日本的ミニマリズム|韓国ソフトモダン|モダン・ヒューマニズム／ネオチャイニーズ",
+"EACO · 基本情報とリンク","EACO (Earth's Best Coin) — Solana 上のグローバルな AI + RWA + Web3 コミュニティトークン。最高原則：すべての文明は人類文明に奉仕する、EACO も含めて。",
+"基本情報","名称","ブロックチェーン","総供給量","LP ロック","理念","最高原則","5つの目標","コントラクトアドレス","ポジティブなエネルギー × ポジティブな姿勢 × グローバル協働 × 継続的最適化","すべての文明は人類文明に奉仕する、EACO も含めて","個人の認知向上 · 組織効率の向上 · 社会文明の進歩 · 地球の持続可能な発展 · 100の認知モデルの融合",
+"公式・エコシステムリンク","Solana DEX（Jupiter / Raydium）で取引可能。価格は例示です。CA を確認し偽トークンに注意。",
+"合わせて読む：EACO クリスマス・新年・春節の祝福（11言語 / 10か国 / 通貨ローカライズ）は本ページと響き合います。",
+"免責：産業・エコシステムの情報提供のみで、投資助言・収益約束・資金募集ではありません。暗号資産は変動が大きいです。為替・価格は2026年12月の参考値または編集可能な推定値です。現地法令とリスク許容度で独自に判断してください。ウォレット接続・データ収集・取引はありません。",
+"SOL / USDT のリアルタイム価格を取得中…","CoinGecko から SOL / USDT を更新。EACO は編集可能な参考価格のままです。","リアルタイム価格は利用不可（オフライン／遮断）。内蔵参考値を継続使用します。","コピー済 ✓","コピー失敗 — テキストを手動で選択してください。"
+],
+vi:[
+"Hướng dẫn ngôi làng toàn cầu · EACO","100×2 NGÀNH · 15 NGÔN NGỮ · T12/2026","Cơ hội toàn cầu · Khởi đầu nhẹ · Web3 · 12.2026","Cho người châu Á,","cẩm nang ngôi làng toàn cầu",
+"Hai danh sách 100 ngành: hướng việc làm cho người châu Á và mô hình nhẹ cho người có dưới 1 triệu USD. 15 ngôn ngữ, 15 loại tiền, lộ trình EACO × Web3 và 'Danh sách hành động' khép kín từ học đến làm.",
+"Ngôi làng toàn cầu · Việc làm","Khởi nghiệp nhẹ","Ngôn ngữ · Tiền tệ",
+"01 Quy đổi","02 Toàn cầu","03 Bình dân","04 Web3","05 Phong cách","06 Vòng lặp","EACO ✦",
+"Công cụ quy đổi đa ngôn ngữ","Quy đổi hai chiều giữa 15 tiền pháp định và EACO / SOL / USDT; đổi ngôn ngữ sẽ tự chọn tiền địa phương. Tỷ giá và giá là giá tham chiếu T12/2026, có thể sửa, có thể thử giá trực tiếp SOL/USDT.",
+"Số tiền pháp định","Tiền pháp định","Số coin (quy đổi ngược)","Coin mục tiêu","Giá trực tiếp","Chỉ mang tính tham khảo, không phải báo giá. Crypto biến động mạnh. Trang không kết nối ví hay giao dịch.","≈ khoảng","Bảng tỷ giá (mỗi 1 USD, có thể sửa)","Tiền thường dùng của ngôn ngữ này",
+"100 ngành cho người dùng châu Á","Hướng việc toàn cầu, từ xa / xuyên biên / trực tuyến, xếp theo giá trị học hỏi. Tên song ngữ (v0.1).",
+"100 ngành nhẹ cho người bình dân (tài sản < 1 triệu USD)","Chi phí thấp, dòng tiền nhanh, thử nghiệm online. Mỗi mục có ngân sách, tốc độ và liên hệ Web3.",
+"🔍 Tìm ngành (中文 / EN)…","🔍 Tìm ngành (中文 / EN)…","* Danh sách nghiên cứu để tham khảo, không phải tư vấn. Bản T12/2026.",
+"Ngân sách khởi đầu","Tất cả|<$100|<$1K|<$10K|<$100K","Bắt đầu","Dòng tiền","Nhanh|Trung bình|Chậm","Liên hệ Web3","Thêm","Đã thêm ✓","Hiển thị {n} / {t}",
+"Danh sách hành động của tôi","Chọn điểm bắt đầu trong 200 hướng. Chỉ lưu trong trình duyệt này.","Chưa có lựa chọn. Bấm Thêm trên thẻ ngành.","Sao chép danh sách","Xóa hết","Đã sao chép","Quy đổi ngân sách","Ngôi làng toàn cầu","Khởi nghiệp nhẹ",
+"06 · Từ nhận thức đến đóng góp","Sáu bước: học → chọn → ngân sách → bắt đầu → thanh toán → đóng góp, rồi quay lại.","Học|Chọn|Ngân sách|Bắt đầu|Thanh toán|Đóng góp",
+"Với EACO, người thường làm gì trong Web3?","Tham gia nhẹ, học trước, kiểm soát rủi ro. EACO là token cộng đồng AI + RWA + Web3 trên Solana; 10 hướng bắt đầu từ con số không.",
+"3 phong cách web châu Á đẹp nhất","Tối giản Nhật, hiện đại mềm Hàn, nhân văn Tân Trung Hoa — thành chủ đề chuyển đổi được. Bấm để đổi toàn trang.","Áp dụng phong cách","Phong cách trang","Tối giản Nhật|Hiện đại mềm Hàn|Nhân văn hiện đại · Tân Trung Hoa",
+"EACO · Thông tin & liên kết","EACO (Earth's Best Coin) — token cộng đồng toàn cầu AI + RWA + Web3 trên Solana. Nguyên tắc cao nhất: mọi nền văn minh phụng sự văn minh nhân loại, kể cả EACO.",
+"Thông tin","Tên","Blockchain","Tổng cung","LP khóa","Triết lý","Nguyên tắc cao nhất","Năm mục tiêu","Hợp đồng (CA)","Năng lượng tích cực × Tư duy tích cực × Hợp tác toàn cầu × Tối ưu liên tục","Mọi nền văn minh phụng sự văn minh nhân loại, kể cả EACO","Nâng nhận thức cá nhân · Nâng hiệu quả tổ chức · Tiến bộ văn minh xã hội · Phát triển bền vững Trái Đất · Tích hợp 100 mô hình nhận thức",
+"Liên kết chính thức & hệ sinh thái","Giao dịch qua DEX Solana (Jupiter / Raydium); giá chỉ minh họa. Kiểm tra CA, tránh token giả.",
+"Đọc thêm: Lời chúc EACO Giáng Sinh · Năm mới · Tết (11 ngôn ngữ / 10 quốc gia / tiền tệ địa phương) — vang lại cùng trang này.",
+"Miễn trừ: Chỉ thông tin ngành và hệ sinh thái; không phải tư vấn đầu tư, hứa hẹn lợi nhuận hay chào gọi vốn. Crypto biến động mạnh. Tỷ giá và giá là tham chiếu T12/2026 hoặc giá có thể sửa, chỉ để ước tính. Tự đánh giá theo pháp luật địa phương và khả năng chịu rủi ro. Không kết nối ví, không thu thập dữ liệu, không giao dịch.",
+"Đang thử giá trực tiếp SOL / USDT…","Đã cập nhật SOL / USDT từ CoinGecko; EACO vẫn dùng giá tham chiếu có thể sửa.","Giá trực tiếp không khả dụng (ngoại tuyến/bị chặn). Tiếp tục dùng giá tham chiếu.","Đã sao chép ✓","Sao chép thất bại — hãy chọn văn bản thủ công."
+],
+id:[
+"Panduan Desa Global · EACO","100×2 INDUSTRI · 15 BAHASA · DES 2026","Peluang global · Mulai ringan · Web3 · Des 2026","Untuk warga Asia,","buku panduan desa global",
+"Dua daftar 100 industri: arah kerja untuk netizen Asia dan usaha ringan bagi orang dengan aset di bawah 1 juta USD. 15 bahasa, 15 mata uang, jalur EACO × Web3 dan 'Daftar Aksi Saya' menutup lingkaran dari belajar ke aksi.",
+"Desa global · Kerja","Mulai ringan","Bahasa · Mata uang",
+"01 Konversi","02 Global","03 Akar rumput","04 Web3","05 Gaya","06 Siklus","EACO ✦",
+"Konverter mata uang multibahasa","Konversi dua arah antara 15 mata uang fiat dan EACO / SOL / USDT; ganti bahasa otomatis memilih mata uang lokal. Kurs dan harga adalah acuan Des 2026 yang dapat diedit; harga langsung SOL/USDT bisa dicoba.",
+"Jumlah fiat","Mata uang fiat","Jumlah koin (terbalik)","Kripto tujuan","Harga langsung","Hanya indikatif, bukan penawaran harga. Kripto fluktuatif. Halaman ini tidak menghubungkan dompet atau transaksi.","≈ sekitar","Tabel kurs (per 1 USD, dapat diedit)","Mata uang umum bahasa ini",
+"100 industri untuk netizen Asia","Arah kerja global, jarak jauh / lintas batas / online, menurut nilai pembelajaran. Nama dwibahasa (v0.1).",
+"100 industri ringan (aset < 1 juta USD)","Biaya awal rendah, arus kas cepat, validasi online. Tiap butir memuat anggaran, kecepatan, dan kaitan Web3.",
+"🔍 Cari industri (中文 / EN)…","🔍 Cari industri (中文 / EN)…","* Daftar riset untuk perencanaan, bukan nasihat. Edisi Des 2026.",
+"Anggaran awal","Semua|<$100|<$1K|<$10K|<$100K","Mulai","Arus kas","Cepat|Sedang|Lambat","Kaitan Web3","Tambah","Ditambahkan ✓","Menampilkan {n} / {t}",
+"Daftar Aksi Saya","Pilih titik awal dari 200 arah. Hanya tersimpan di browser ini.","Belum ada pilihan. Klik Tambah pada kartu.","Salin daftar","Hapus semua","Tersalin ke clipboard","Konversi anggaran","Desa global","Mulai ringan",
+"06 · Dari kesadaran ke kontribusi","Enam langkah: belajar → pilih → anggaran → mulai → penyelesaian → kontribusi, lalu kembali.","Belajar|Pilih|Anggaran|Mulai|Selesai|Kontribusi",
+"Apa yang bisa dilakukan di Web3 dengan EACO?","Partisipasi ringan, belajar dulu, kendalikan risiko. EACO = token komunitas AI + RWA + Web3 di Solana; 10 arah dari nol.",
+"3 gaya web Asia terindah","Minimalis Jepang, modern lembut Korea, humanisme Neo-Cina sebagai tema yang bisa diganti. Klik untuk mengubah seluruh halaman.","Terapkan gaya","Gaya halaman","Minimalis Jepang|Modern lembut Korea|Humanisme modern · Neo-Cina",
+"EACO · Info & tautan","EACO (Earth's Best Coin) — token komunitas global AI + RWA + Web3 di Solana. Prinsip tertinggi: semua peradaban melayani peradaban manusia, termasuk EACO.",
+"Info","Nama","Blockchain","Total suplai","LP terkunci","Filsafat","Prinsip tertinggi","Lima tujuan","Kontrak (CA)","Energi positif × Pola pikir positif × Kolaborasi global × Optimasi berkelanjutan","Semua peradaban melayani peradaban manusia, termasuk EACO","Meningkatkan kognisi individu · Efisiensi organisasi · Kemajuan peradaban sosial · Pembangunan berkelanjutan Bumi · Mengintegrasikan 100 model kognitif",
+"Tautan resmi & ekosistem","Dagang via DEX Solana (Jupiter / Raydium); harga di sini ilustrasi. Verifikasi CA, waspadai token palsu.",
+"Bacaan lanjutan: Berkat EACO Natal · Tahun Baru · Imlek (11 bahasa / 10 negara / mata uang lokal), selaras dengan halaman ini.",
+"Penafian: Hanya informasi industri dan ekosistem; bukan nasihat investasi, janji imbal hasil, atau penawaran pendanaan. Kripto sangat fluktuatif. Kurs dan harga adalah acuan Des 2026 atau nilai yang dapat diedit untuk estimasi. Nilai sendiri sesuai hukum lokal dan toleransi risiko. Tanpa dompet, tanpa pengumpulan data, tanpa transaksi.",
+"Mencoba harga langsung SOL / USDT…","SOL / USDT diperbarui dari CoinGecko; EACO tetap memakai acuan yang dapat diedit.","Harga langsung tidak tersedia (offline/diblokir). Acuan bawaan tetap digunakan.","Tersalin ✓","Gagal menyalin — pilih teks secara manual."
+],
+th:[
+"คู่มือหมู่บ้านโลก · EACO","100×2 อุตสาหกรรม · 15 ภาษา · ธ.ค. 2026","โอกาสโลก · เริ่มเบา · Web3 · ธ.ค. 2026","สำหรับชาวเอเชีย","คู่มือหมู่บ้านโลก",
+"สองรายการ 100 อุตสาหกรรม: ทิศทางงานสำหรับชาวเอเชีย และธุรกิจเบาสำหรับคนมีทรัพย์สินต่ำกว่า 1 ล้านดอลลาร์ 15 ภาษา 15 สกุลเงิน เส้นทาง EACO × Web3 และ 'รายการดำเนินการของฉัน' เชื่อมจากเรียนรู้สู่การลงมือ",
+"หมู่บ้านโลก · งาน","เริ่มเบา","ภาษา · สกุลเงิน",
+"01 แปลง","02 โลก","03 รากหญ้า","04 Web3","05 สไตล์","06 วงจร","EACO ✦",
+"เครื่องมือแปลงสกุลเงินหลายภาษา","แปลงสองทางระหว่าง 15 สกุลเงินกับ EACO / SOL / USDT เปลี่ยนภาษาแล้วเลือกสกุลเงินท้องถิ่นอัตโนมัติ อัตราและราคาเป็นค่าอ้างอิง ธ.ค. 2026 แก้ไขได้ และลองราคาสด SOL/USDT ได้",
+"จำนวนเงิน","สกุลเงิน","จำนวนเหรียญ (ย้อนกลับ)","เหรียญเป้าหมาย","ราคาสด","เป็นค่าอ้างอิงเท่านั้น คริปโตผันผวน หน้านี้ไม่เชื่อมกระเป๋าและไม่ทำธุรกรรม","≈ ประมาณ","ตารางอัตรา (ต่อ 1 USD แก้ไขได้)","สกุลเงินที่ใช้บ่อยในภาษานี้",
+"100 อุตสาหกรรมสำหรับชาวเอเชีย","งานโลก ระยะไกล / ข้ามพรมแดน / ออนไลน์ เรียงตามคุณค่าการเรียนรู้ ชื่อสองภาษา (v0.1)",
+"100 อุตสาหกรรมเบา (ทรัพย์สิน < 1 ล้านดอลลาร์)","ต้นทุนต่ำ เงินสดเร็ว ทดสอบออนไลน์ได้ ทุกรายการมีงบ ความเร็ว และความเกี่ยวข้องกับ Web3",
+"🔍 ค้นหาอุตสาหกรรม (中文 / EN)…","🔍 ค้นหาอุตสาหกรรม (中文 / EN)…","* รายการวิจัยเพื่อวางแผน ไม่ใช่คำแนะนำ ฉบับ ธ.ค. 2026",
+"งบเริ่มต้น","ทั้งหมด|<$100|<$1K|<$10K|<$100K","เริ่ม","กระแสเงินสด","เร็ว|ปานกลาง|ช้า","เกี่ยวกับ Web3","เพิ่ม","เพิ่มแล้ว ✓","แสดง {n} / {t}",
+"รายการดำเนินการของฉัน","เลือกจุดเริ่มต้นจาก 200 ทิศทาง เก็บในเบราว์เซอร์นี้เท่านั้น","ยังไม่มีรายการ กดเพิ่มที่การ์ดอุตสาหกรรม","คัดลอก","ล้าง","คัดลอกแล้ว","แปลงงบ","หมู่บ้านโลก","เริ่มเบา",
+"06 · จากความรู้สู่การมีส่วนร่วม","หกขั้นตอน: เรียน → เลือก → งบ → เริ่ม → ชำระ → มีส่วนร่วม แล้วกลับมาใหม่","เรียน|เลือก|งบ|เริ่ม|ชำระ|มีส่วนร่วม",
+"กับ EACO ทำอะไรใน Web3 ได้บ้าง?","เริ่มเบา เรียนก่อน คุมความเสี่ยง EACO คือโทเคนชุมชน AI + RWA + Web3 บน Solana 10 ทิศทางเริ่มจากศูนย์",
+"3 สไตล์เว็บเอเชียที่สวยที่สุด","มินิมอลญี่ปุ่น โมเดิร์นนุ่มเกาหลี ฮิวแมนนิสม์นีโอจีน เป็นธีมสลับได้ กดเพื่อเปลี่ยนทั้งหน้า","ใช้สไตล์นี้","สไตล์หน้า","มินิมอลญี่ปุ่น|โมเดิร์นนุ่มเกาหลี|ฮิวแมนนิสม์สมัยใหม่ · นีโอจีน",
+"EACO · ข้อมูลและลิงก์","EACO (Earth's Best Coin) — โทเคนชุมชนโลก AI + RWA + Web3 บน Solana หลักสูงสุด: ทุกอารยธรรมรับใช้อารยธรรมมนุษย์ รวมถึง EACO",
+"ข้อมูล","ชื่อ","บล็อกเชน","ซัพพลายรวม","ล็อก LP","ปรัชญา","หลักสูงสุด","ห้าเป้าหมาย","คอนแทรกต์ (CA)","พลังบวก × ทัศนคติบวก × ความร่วมมือโลก × ปรับปรุงต่อเนื่อง","ทุกอารยธรรมรับใช้อารยธรรมมนุษย์ รวมถึง EACO","ยกระดับการรับรู้บุคคล · เพิ่มประสิทธิภาพองค์กร · ก้าวหน้าทางอารยธรรม · ความยั่งยืนของโลก · ผสาน 100 โมเดลการรับรู้",
+"ลิงก์ทางการและระบบนิเวศ","ซื้อขายผ่าน DEX Solana (Jupiter / Raydium) ราคาในหน้านี้เป็นตัวอย่าง ตรวจ CA และระวังเหรียญปลอม",
+"อ่านเพิ่ม: คำอวยพร EACO คริสต์มาส · ปีใหม่ · ตรุษจีน (11 ภาษา / 10 ประเทศ / สกุลเงินท้องถิ่น) สอดคล้องกับหน้านี้",
+"ข้อปฏิเสธ: เป็นข้อมูลอุตสาหกรรมและระบบนิเวศเท่านั้น ไม่ใช่คำแนะนำการลงทุน ไม่สัญญาผลตอบแทน ไม่ชักชวนระดมทุน คริปโตผันผวนสูง อัตราและราคาเป็นค่าอ้างอิง ธ.ค. 2026 หรือค่าแก้ไขได้เพื่อประมาณการ ตัดสินใจตามกฎหมายท้องถิ่นและความเสี่ยงที่รับได้ ไม่เชื่อมกระเป๋า ไม่เก็บข้อมูล ไม่ทำธุรกรรม",
+"กำลังลองราคาสด SOL / USDT…","อัปเดต SOL / USDT จาก CoinGecko แล้ว EACO ใช้ราคาอ้างอิงแก้ไขได้","ราคาสดไม่พร้อม (ออฟไลน์/ถูกบล็อก) ใช้ค่าอ้างอิงเดิม","คัดลอกแล้ว ✓","คัดลอกไม่สำเร็จ — เลือกข้อความเอง"
+],
+ms:[
+"Panduan Kampung Global · EACO","100×2 INDUSTRI · 15 BAHASA · DIS 2026","Peluang global · Permulaan ringan · Web3 · Dis 2026","Untuk warga Asia,","buku panduan kampung global",
+"Dua senarai 100 industri: arah kerja untuk netizen Asia dan perniagaan ringan untuk mereka yang ada aset bawah 1 juta USD. 15 bahasa, 15 mata wang, laluan EACO × Web3 dan 'Senarai Tindakan Saya' melengkapkan gelung.",
+"Kampung global · Kerja","Permulaan ringan","Bahasa · Mata wang",
+"01 Tukar","02 Global","03 Akar umbi","04 Web3","05 Gaya","06 Gelung","EACO ✦",
+"Penukar mata wang pelbagai bahasa","Pertukaran dua hala antara 15 mata wang fiat dan EACO / SOL / USDT; tukar bahasa memilih mata wang tempatan secara automatik. Kadar dan harga ialah rujukan Dis 2026 yang boleh disunting; harga langsung SOL/USDT boleh dicuba.",
+"Jumlah fiat","Mata wang fiat","Bilangan koin (songsang)","Kripto sasaran","Harga langsung","Indikatif sahaja, bukan sebut harga. Kripto sangat berubah-ubah. Tiada dompet atau transaksi di sini.","≈ kira-kira","Jadual kadar (setiap 1 USD, boleh sunting)","Mata wang lazim bahasa ini",
+"100 industri untuk netizen Asia","Arah kerja global, jauh / rentas sempadan / atas talian mengikut nilai pembelajaran. Nama dwibahasa (v0.1).",
+"100 industri ringan (aset < 1 juta USD)","Kos permulaan rendah, aliran tunai cepat, pengesahan atas talian. Setiap butiran ada belanjawan, kelajuan dan kaitan Web3.",
+"🔍 Cari industri (中文 / EN)…","🔍 Cari industri (中文 / EN)…","* Senarai kajian untuk perancangan, bukan nasihat. Edisi Dis 2026.",
+"Belanjawan permulaan","Semua|<$100|<$1K|<$10K|<$100K","Mula","Aliran tunai","Cepat|Sederhana|Lambat","Kaitan Web3","Tambah","Ditambah ✓","Menunjukkan {n} / {t}",
+"Senarai Tindakan Saya","Pilih titik mula daripada 200 arah. Disimpan setempat dalam pelayar ini sahaja.","Belum ada pilihan. Klik Tambah pada kad.","Salin senarai","Kosongkan","Disalin ke papan keratan","Tukar belanjawan","Kampung global","Permulaan ringan",
+"06 · Dari kesedaran kepada sumbangan","Enam langkah: belajar → pilih → belanjawan → mula → penyelesaian → sumbang, kemudian ulang.","Belajar|Pilih|Belanjawan|Mula|Selesai|Sumbang",
+"Apa yang boleh dibuat dalam Web3 dengan EACO?","Penglibatan ringan, belajar dahulu, kawal risiko. EACO = token komuniti AI + RWA + Web3 di Solana; 10 arah dari kosong.",
+"3 gaya web Asia tercantik","Minimalis Jepun, moden lembut Korea, humanisme Neo-Cina sebagai tema boleh tukar. Klik untuk menukar seluruh halaman.","Gunakan gaya","Gaya halaman","Minimalis Jepun|Moden lembut Korea|Humanisme moden · Neo-Cina",
+"EACO · Maklumat & pautan","EACO (Earth's Best Coin) — token komuniti global AI + RWA + Web3 di Solana. Prinsip tertinggi: semua tamadun berkhidmat kepada tamadun manusia, termasuk EACO.",
+"Maklumat","Nama","Blockchain","Jumlah bekalan","LP dikunci","Falsafah","Prinsip tertinggi","Lima matlamat","Kontrak (CA)","Tenaga positif × Minda positif × Kerjasama global × Pengoptimuman berterusan","Semua tamadun berkhidmat kepada tamadun manusia, termasuk EACO","Meningkatkan kognisi individu · Kecekapan organisasi · Kemajuan tamadun masyarakat · Pembangunan mampan Bumi · Mengintegrasikan 100 model kognitif",
+"Pautan rasmi & ekosistem","Dagang melalui DEX Solana (Jupiter / Raydium); harga di sini ilustrasi. Sahkan CA, awasi token palsu.",
+"Bacaan lanjut: Ucapan EACO Krismas · Tahun Baharu · Tahun Baru Cina (11 bahasa / 10 negara / mata wang setempat), seiring dengan halaman ini.",
+"Penafian: Maklumat industri dan ekosistem sahaja; bukan nasihat pelaburan, janji pulangan atau tawaran pendanaan. Kripto sangat tidak menentu. Kadar dan harga ialah rujukan Dis 2026 atau nilai boleh sunting untuk anggaran. Nilai sendiri mengikut undang-undang tempatan dan toleransi risiko. Tiada dompet, tiada pengumpulan data, tiada transaksi.",
+"Mencuba harga langsung SOL / USDT…","SOL / USDT dikemas kini dari CoinGecko; EACO kekal rujukan boleh sunting.","Harga langsung tidak tersedia (luar talian/disekat). Rujukan terbina terus digunakan.","Disalin ✓","Gagal menyalin — pilih teks secara manual."
+],
+fil:[
+"Gabay sa Pandaigdigang Nayon · EACO","100×2 INDUSTRIYA · 15 WIKA · DIS 2026","Oportunidad global · Simula magaan · Web3 · Dis 2026","Para sa mga Asyano,","isang gabay sa pandaigdigang nayon",
+"Dalawang listahan ng 100 industriya: direksyon ng trabaho para sa mga Asyano at magaan na negosyo para sa may asset na mas mababa sa $1M. 15 wika, 15 pera, landas EACO × Web3 at 'Aking Listahan ng Aksyon' ay bumubuo ng buong siklo.",
+"Pandaigdigang nayon · Trabaho","Simula magaan","Wika · Pera",
+"01 Palitan","02 Global","03 Karaniwan","04 Web3","05 Estilo","06 Siklo","EACO ✦",
+"Currency converter na maraming wika","Dalawang-direksyong palitan ng 15 fiat na pera at EACO / SOL / USDT; kapag nagpalit ng wika, awtomatikong pipiliin ang lokal na pera. Mga rate at presyo ay reference ng Dis 2026, maaaring i-edit; maaari ring subukan ang live na presyo ng SOL/USDT.",
+"Halaga ng fiat","Pera (fiat)","Bilang ng coin (pabaliktad)","Target na crypto","Subukan ang live price","Indikatibo lamang, hindi quotation. Ang crypto ay volatile. Walang wallet o transaksyon sa pahinang ito.","≈ humigit-kumulang","Talahanayan ng palitan (bawat 1 USD, maa-edit)","Mga karaniwang pera ng wikang ito",
+"100 industriya para sa mga Asyano","Pandaigdig, malayo / cross-border / online na trabaho ayon sa halaga ng pagkatuto. Bilingual na pangalan (v0.1).",
+"100 magaan na industriya (asset < $1M)","Mababang simula, mabilis na cashflow, online na pagsubok. Bawat item ay may budget, bilis at ugnay sa Web3.",
+"🔍 Hanapin ang industriya (中文 / EN)…","🔍 Hanapin ang industriya (中文 / EN)…","* Listahang pananaliksik para sa pagpaplano, hindi payo. Edisyong Dis 2026.",
+"Panimulang budget","Lahat|<$100|<$1K|<$10K|<$100K","Simula","Cashflow","Mabilis|Katamtaman|Mabagal","Ugnay sa Web3","Idagdag","Naidagdag ✓","Ipinapakita {n} / {t}",
+"Aking Listahan ng Aksyon","Pumili ng simula sa 200 direksyon. Nasa browser mo lang ito nakaimbak.","Wala pang napili. Pindutin ang Idagdag sa card.","Kopyahin","I-clear","Nakopya sa clipboard","I-convert ang budget","Pandaigdigang nayon","Simula magaan",
+"06 · Mula kamalayan hanggang ambag","Anim na hakbang: matuto → pumili → budget → simulan → bayaran → mag-ambag, at bumalik.","Matuto|Pumili|Budget|Simulan|Bayaran|Mag-ambag",
+"Ano ang magagawa sa Web3 gamit ang EACO?","Magaan na partisipasyon, matuto muna, kontrolin ang panganib. EACO = token ng komunidad na AI + RWA + Web3 sa Solana; 10 direksyon mula sa zero.",
+"3 pinakamagandang estilo ng web sa Asya","Japanese minimalism, Korean soft-modern, Neo-Chinese humanism bilang mapapalitang tema. Pindutin para baguhin ang buong pahina.","Gamitin ang estilo","Estilo ng pahina","Japanese Minimalism|Korean Soft-Modern|Modern Humanist · Neo-Chinese",
+"EACO · Impormasyon at link","EACO (Earth's Best Coin) — pandaigdigang token ng komunidad na AI + RWA + Web3 sa Solana. Pinakamataas na prinsipyo: lahat ng sibilisasyon ay naglilingkod sa sibilisasyon ng tao, kasama ang EACO.",
+"Impormasyon","Pangalan","Blockchain","Kabuuang supply","Naka-lock na LP","Pilosopiya","Pinakamataas na prinsipyo","Limang layunin","Kontrata (CA)","Positibong enerhiya × Positibong pananaw × Pandaigdigang kolaborasyon × Patuloy na optimisasyon","Lahat ng sibilisasyon ay naglilingkod sa sibilisasyon ng tao, kasama ang EACO","Itaas ang kognisyon ng indibidwal · Episyensya ng organisasyon · Pagsulong ng sibilisasyon · Sustainable na pag-unlad ng Daigdig · Pagsama ng 100 modelo ng kognisyon",
+"Opisyal at ecosystem na link","I-trade sa Solana DEX (Jupiter / Raydium); ang presyo dito ay halimbawa lamang. I-verify ang CA, iwasan ang pekeng token.",
+"Karagdagang babasahin: Pagbati ng EACO sa Pasko · Bagong Taon · Spring Festival (11 wika / 10 bansa / lokal na pera), kapareho ng pahinang ito.",
+"Paunawa: Impormasyon lamang tungkol sa industriya at ecosystem; hindi payo sa pamumuhunan, pangako ng kita, o alok na pangangalap ng pondo. Ang crypto ay lubhang pabagu-bago. Ang mga rate at presyo ay reference ng Dis 2026 o maa-edit na halaga para sa tantiya. Magpasya ayon sa lokal na batas at kakayahang tumanggap ng panganib. Walang wallet, walang pangongolekta ng datos, walang transaksyon.",
+"Sinusubukan ang live na presyo ng SOL / USDT…","Na-update ang SOL / USDT mula sa CoinGecko; ang EACO ay nananatiling maa-edit na reference.","Hindi available ang live price (offline/hinarangan). Gamitin ang built-in na reference.","Nakopya ✓","Nabigo ang pagkopya — piliin ang teksto nang manu-mano."
+],
+kk:[
+"Жаһандық ауыл салалары · EACO","100×2 САЛА · 15 ТІЛ · ЖЕЛТОҚСАН 2026","Жаһандық мүмкіндік · Жеңіл бастау · Web3 · 12.2026","Азиялық жаңадан бастаушыларға —","жаһандық ауыл анықтамасы",
+"100 саладан екі тізім: жаһандық ауылдағы азиялықтарға арналған жұмыс бағыттары және активі 1 млн USD-дан аз адамдарға жеңіл бизнес. 15 тіл, 15 валюта, EACO × Web3 жолы мен «Менің әрекет тізімім» циклды тұйықтайды.",
+"Жаһандық ауыл · Жұмыс","Жеңіл старт","Тілдер · Валюталар",
+"01 Айырбас","02 Жаһан","03 Қарапайым","04 Web3","05 Стиль","06 Цикл","EACO ✦",
+"Көптілді валюта конвертері","15 фиат валюта мен EACO / SOL / USDT арасында екі бағытта айырбас; тілді ауыстырғанда жергілікті валюта таңдалады. Бағамдар мен бағалар — 2026 ж. желтоқсандағы өңдеуге болатын анықтамалық мәндер; SOL/USDT нақты бағасын да көруге болады.",
+"Фиат сомасы","Фиат валюта","Монета саны (кері)","Мақсатты крипто","Нақты бағалар","Тек анықтамалық мән, баға ұсынысы емес. Крипто құбылмалы. Бет әмиянды қоспайды, мәміле жасамайды.","≈ шамамен","Бағам кестесі (1 USD үшін, өңдеуге болады)","Осы тілдің жиі валюталары",
+"Азиялықтарға арналған 100 сала","Жаһандық, қашықтан / шекарааралық / онлайн жұмыс бағыттары оқу құндылығы бойынша. Екі тілді атаулар (v0.1).",
+"100 жеңіл сала (актив < 1 млн USD)","Төмен бастау шығыны, жылдам ақша ағыны, онлайн тексеру. Әр жолда бюджет, жылдамдық және Web3 байланысы көрсетілген.",
+"🔍 Саланы іздеу (中文 / EN)…","🔍 Саланы іздеу (中文 / EN)…","* Жоспарлауға арналған зерттеу тізімі, кеңес емес. 2026 ж. желтоқсан.",
+"Бастау бюджеті","Барлығы|<$100|<$1K|<$10K|<$100K","Бастау","Ақша ағыны","Жылдам|Орташа|Баяу","Web3 байланысы","Қосу","Қосылды ✓","Көрсетілген {n} / {t}",
+"Менің әрекет тізімім","200 бағыттан бастау нүктесін таңдаңыз. Тек осы браузерде сақталады.","Әзірге бос. Карточкадағы Қосуды басыңыз.","Тізімді көшіру","Тазалау","Буферге көшірілді","Бюджетті айырбастау","Жаһандық ауыл","Жеңіл старт",
+"06 · Танымнан үлеске дейін","Алты қадам: оқу → таңдау → бюджет → бастау → есеп айырысу → үлес, сосын қайтадан.","Оқу|Таңдау|Бюджет|Бастау|Есеп|Үлес",
+"EACO-мен Web3-те не істеуге болады?","Жеңіл қатысу, алдымен оқу, тәуекелді бақылау. EACO — Solana желісіндегі AI + RWA + Web3 қауымдастық токені; 10 бағыт нөлден басталады.",
+"Азияның 3 үздік веб-стилі","Жапон минимализмі, корей жұмсақ модерні, неоқытай гуманизмі — ауыстырылатын тақырыптар. Бүкіл бетті өзгерту үшін басыңыз.","Стильді қолдану","Бет стилі","Жапон минимализмі|Корей жұмсақ модерні|Қазіргі гуманизм · неоқытай",
+"EACO · Ақпарат және сілтемелер","EACO (Earth's Best Coin) — Solana желісіндегі жаһандық AI + RWA + Web3 қауымдастық токені. Ең жоғары қағида: барлық өркениет адамзат өркениетіне қызмет етеді, соның ішінде EACO.",
+"Ақпарат","Атауы","Блокчейн","Жалпы ұсыныс","LP құлпы","Философия","Ең жоғары қағида","Бес мақсат","Келісімшарт (CA)","Оң энергия × Оң көзқарас × Жаһандық ынтымақтастық × Үздіксіз оңтайландыру","Барлық өркениет адамзат өркениетіне қызмет етеді, соның ішінде EACO","Жеке тұлға танымын арттыру · Ұйым тиімділігі · Қоғам өркениетінің ілгерілеуі · Жердің тұрақты дамуы · 100 когнитивтік модельді біріктіру",
+"Ресми және экожүйе сілтемелері","Solana DEX (Jupiter / Raydium) арқылы сауда; мұндағы бағалар мысал үшін. CA тексеріңіз, жалған токеннен сақтаныңыз.",
+"Қосымша оқу: EACO Рождество · Жаңа жыл · Көктем мерекесі құттықтаулары (11 тіл / 10 ел / жергілікті валюталар) осы бетпен үндес.",
+"Ескерту: Тек салалар мен экожүйе туралы ақпарат; инвестициялық кеңес, кіріс уәдесі немесе қаржы тарту ұсынысы емес. Крипто өте құбылмалы. Бағамдар мен бағалар — 2026 ж. желтоқсандағы анықтамалық немесе өңделетін бағалау мәндері. Жергілікті заңдар мен тәуекелге төзімділігіңізге сүйеніп шешіңіз. Әмиян жоқ, дерек жинау жоқ, мәміле жоқ.",
+"SOL / USDT нақты бағасын алуда…","SOL / USDT CoinGecko-дан жаңартылды; EACO өңделетін анықтамалық баға болып қалады.","Нақты баға қолжетімсіз (офлайн/бұғатталған). Кірістірілген мәндер қолданылады.","Көшірілді ✓","Көшіру сәтсіз — мәтінді қолмен таңдаңыз."
+]
+};
+
+const LANGS=[
+ {k:'zh',n:'华语',cur:'CNH'},{k:'en',n:'English',cur:'USD'},{k:'fr',n:'Français',cur:'EUR'},
+ {k:'ru',n:'Русский',cur:'RUB'},{k:'es',n:'Español',cur:'EUR'},{k:'ar',n:'العربية',cur:'SAR',dir:'rtl'},
+ {k:'sg',n:'Singapore',cur:'SGD'},{k:'ko',n:'한국어',cur:'KRW'},{k:'ja',n:'日本語',cur:'JPY'},
+ {k:'vi',n:'Tiếng Việt',cur:'VND'},{k:'id',n:'Bahasa Indonesia',cur:'IDR'},{k:'th',n:'ไทย',cur:'THB'},
+ {k:'ms',n:'Bahasa Melayu',cur:'MYR'},{k:'fil',n:'Filipino',cur:'PHP'},{k:'kk',n:'Қазақша',cur:'KZT'}
+];
+/* Language → preferred currencies (English: GBP / USD / SGD as requested) */
+const LANG_CURS={en:['USD','GBP','SGD'],zh:['CNH','USD'],fr:['EUR','USD'],ru:['RUB','USD'],es:['EUR','USD'],ar:['SAR','USD'],sg:['SGD','USD'],ko:['KRW','USD'],ja:['JPY','USD'],vi:['VND','USD'],id:['IDR','USD'],th:['THB','USD'],ms:['MYR','USD'],fil:['PHP','USD'],kk:['KZT','USD']};
+
+const DICT={};
+LANGS.forEach(l=>{const src=I18N[l.k]||[];DICT[l.k]={};KEYS.forEach((key,i)=>{DICT[l.k][key]=src[i]||I18N.en[i]||I18N.zh[i]||key;});});
+let LANG='zh';
+function t(key){return (DICT[LANG]&&DICT[LANG][key])||I18N.en[KEYS.indexOf(key)]||key;}
+function opts(key){return t(key).split('|');}
+
+/* Localized category names — falls back to English */
+const CAT_A={
+ zh:['数字与 AI','软件与云','Web3 与加密','内容与创意','营销与增长','跨境与贸易','语言与教育','专业与金融服务','健康与生活','绿色与未来'],
+ en:['Digital & AI','Software & Cloud','Web3 & Crypto','Content & Creative','Marketing & Growth','Cross-border & Trade','Language & Education','Professional & Finance','Health & Lifestyle','Green & Future'],
+ fr:['Numérique & IA','Logiciel & Cloud','Web3 & Crypto','Contenu & Création','Marketing & Croissance','Commerce international','Langues & Éducation','Services pro & Finance','Santé & Vie','Vert & Futur'],
+ ru:['Цифра и ИИ','ПО и облако','Web3 и крипто','Контент и креатив','Маркетинг и рост','Трансграничная торговля','Языки и образование','Профуслуги и финансы','Здоровье и быт','Экология и будущее'],
+ es:['Digital e IA','Software y nube','Web3 y cripto','Contenido y creatividad','Marketing y crecimiento','Comercio transfronterizo','Idiomas y educación','Servicios y finanzas','Salud y estilo de vida','Verde y futuro'],
+ ar:['الرقمية والذكاء الاصطناعي','البرمجيات والسحابة','Web3 والعملات الرقمية','المحتوى والإبداع','التسويق والنمو','التجارة العابرة للحدود','اللغات والتعليم','الخدمات المهنية والمالية','الصحة والحياة','الأخضر والمستقبل'],
+ sg:['Digital & AI','Software & Cloud','Web3 & Crypto','Content & Creative','Marketing & Growth','Cross-border & Trade','Language & Education','Professional & Finance','Health & Lifestyle','Green & Future'],
+ ko:['디지털 · AI','소프트웨어 · 클라우드','Web3 · 암호자산','콘텐츠 · 크리에이티브','마케팅 · 성장','해외 · 무역','언어 · 교육','전문 · 금융 서비스','건강 · 라이프','친환경 · 미래'],
+ ja:['デジタル・AI','ソフトウェア・クラウド','Web3・暗号資産','コンテンツ・クリエイティブ','マーケティング・成長','越境・貿易','言語・教育','専門・金融サービス','健康・暮らし','グリーン・未来'],
+ vi:['Số & AI','Phần mềm & Đám mây','Web3 & Crypto','Nội dung & Sáng tạo','Marketing & Tăng trưởng','Thương mại xuyên biên','Ngôn ngữ & Giáo dục','Dịch vụ & Tài chính','Sức khỏe & Đời sống','Xanh & Tương lai'],
+ id:['Digital & AI','Perangkat lunak & Cloud','Web3 & Kripto','Konten & Kreatif','Pemasaran & Pertumbuhan','Perdagangan lintas batas','Bahasa & Pendidikan','Profesional & Keuangan','Kesehatan & Gaya hidup','Hijau & Masa depan'],
+ th:['ดิจิทัล · AI','ซอฟต์แวร์ · คลาวด์','Web3 · คริปโต','คอนเทนต์ · สร้างสรรค์','การตลาด · เติบโต','การค้าข้ามพรมแดน','ภาษา · การศึกษา','วิชาชีพ · การเงิน','สุขภาพ · ชีวิต','สีเขียว · อนาคต'],
+ ms:['Digital & AI','Perisian & Awan','Web3 & Kripto','Kandungan & Kreatif','Pemasaran & Pertumbuhan','Perdagangan rentas sempadan','Bahasa & Pendidikan','Profesional & Kewangan','Kesihatan & Gaya hidup','Hijau & Masa depan'],
+ fil:['Digital at AI','Software at Cloud','Web3 at Crypto','Nilalaman at Malikhain','Marketing at Paglago','Kalakalang cross-border','Wika at Edukasyon','Propesyonal at Pananalapi','Kalusugan at Buhay','Berde at Kinabukasan'],
+ kk:['Цифрлық және ЖИ','Бағдарлама және бұлт','Web3 және крипто','Контент және шығармашылық','Маркетинг және өсім','Шекарааралық сауда','Тілдер және білім','Кәсіби және қаржы','Денсаулық және тұрмыс','Жасыл және болашақ']
+};
+const CAT_B={
+ zh:['个人内容与 IP','设计与创意接单','电商与新零售','本地生活服务','健康与家庭','教育与成长','轻食与手作','二手与循环','技能与外包服务','Web3 与数字新机会'],
+ en:['Content & Personal IP','Design Freelance','E-commerce & Retail','Local Services','Health & Family','Education & Growth','Food & Handmade','Second-hand & Circular','Skills & Outsourcing','Web3 & Digital'],
+ fr:['Contenu & IP personnelle','Design en freelance','E-commerce & détail','Services de proximité','Santé & famille','Éducation','Restauration & artisanat','Occasion & économie circulaire','Compétences & externalisation','Web3 & numérique'],
+ ru:['Контент и личный бренд','Дизайн на фрилансе','Э-commerce и ритейл','Локальные услуги','Здоровье и семья','Образование','Еда и хендмейд','Секонд-хенд и цикличность','Навыки и аутсорс','Web3 и цифровые шансы'],
+ es:['Contenido e IP personal','Diseño freelance','E-commerce y retail','Servicios locales','Salud y familia','Educación','Comida y artesanía','Segunda mano y circularidad','Habilidades y outsourcing','Web3 y digital'],
+ ar:['المحتوى والعلامة الشخصية','التصميم الحر','التجارة الإلكترونية','الخدمات المحلية','الصحة والأسرة','التعليم','الطعام والحرف اليدوية','المستعمل والتدوير','المهارات والتعاقد الخارجي','Web3 والفرص الرقمية'],
+ sg:['Content & Personal IP','Design Freelance','E-commerce & Retail','Local Services','Health & Family','Education & Growth','Food & Handmade','Second-hand & Circular','Skills & Outsourcing','Web3 & Digital'],
+ ko:['개인 콘텐츠 · IP','디자인 프리랜스','이커머스 · 리테일','지역 생활 서비스','건강 · 가정','교육 · 성장','간편식 · 수제','중고 · 순환','스킬 · 외주','Web3 · 디지털'],
+ ja:['個人コンテンツ・IP','デザイン受託','EC・小売','地域生活サービス','健康・家族','教育・成長','軽食・手作り','中古・循環','スキル・外注','Web3・デジタル'],
+ vi:['Nội dung & IP cá nhân','Thiết kế freelance','TMĐT & Bán lẻ','Dịch vụ địa phương','Sức khỏe & Gia đình','Giáo dục','Ẩm thực & Thủ công','Đồ cũ & Tuần hoàn','Kỹ năng & Gia công','Web3 & Số'],
+ id:['Konten & IP Pribadi','Desain freelance','E-commerce & Ritel','Layanan lokal','Kesehatan & Keluarga','Pendidikan','Makanan & Kerajinan','Bekas & Sirkular','Keahlian & Outsourcing','Web3 & Digital'],
+ th:['คอนเทนต์ · IP ส่วนตัว','ออกแบบฟรีแลนซ์','อีคอมเมิร์ซ · ค้าปลีก','บริการท้องถิ่น','สุขภาพ · ครอบครัว','การศึกษา','อาหาร · งานฝีมือ','มือสอง · หมุนเวียน','ทักษะ · รับจ้าง','Web3 · ดิจิทัล'],
+ ms:['Kandungan & IP Peribadi','Reka bentuk freelance','E-dagang & Runcit','Perkhidmatan setempat','Kesihatan & Keluarga','Pendidikan','Makanan & Kraf','Terpakai & Kitaran','Kemahiran & Outsourcing','Web3 & Digital'],
+ fil:['Nilalaman at Personal IP','Disenyo freelance','E-commerce at Retail','Serbisyong lokal','Kalusugan at Pamilya','Edukasyon','Pagkain at Gawang-kamay','Second-hand at Sirkular','Kasanayan at Outsourcing','Web3 at Digital'],
+ kk:['Контент және жеке IP','Дизайн фриланс','Электронды сауда','Жергілікті қызметтер','Денсаулық және отбасы','Білім','Тамақ және қолөнер','Екінші қол және айналым','Дағдылар және аутсорс','Web3 және цифрлық']
+};
+
+/* ============================================================
+   2. Data · 100 + 100 industries (2026-12)
+   ============================================================ */
+const GROUPS_A=[
+[['AI 应用开发','AI Application Development'],['大模型提示工程与微调','LLM Prompt Engineering & Fine-tuning'],['AI 数据标注与模型训练','AI Data Labeling & Model Training'],['AIGC 内容工厂（图/视/音）','AIGC Content Studio'],['低代码 / 无代码开发','Low-code / No-code Development'],['数据分析与商业智能','Data Analytics & BI'],['数据科学与机器学习','Data Science & ML'],['AI 智能体与工作流编排','AI Agents & Workflow Orchestration'],['模型评测与 AI 安全','Model Evaluation & AI Safety'],['自动化流程 RPA','RPA Automation']],
+[['全栈软件开发','Full-stack Development'],['移动 App 开发','Mobile App Development'],['游戏开发','Game Development'],['测试与 QA','QA & Testing'],['数据库管理','Database Administration'],['云计算与 DevOps','Cloud & DevOps'],['ERP/SAP 企业软件顾问','ERP/SAP Consulting'],['独立软件产品（SaaS/工具）','Indie SaaS & Tools'],['系统集成与运维 SRE','System Integration & SRE'],['嵌入式 / IoT 开发','Embedded & IoT']],
+[['区块链 / 智能合约开发','Smart Contract Development'],['Web3 前端与 DApp 开发','Web3 Frontend & DApp'],['智能合约安全审计','Smart Contract Auditing'],['DeFi 产品与协议分析','DeFi Protocol Analysis'],['量化交易与策略研究','Quantitative Trading & Strategy'],['链上数据与索引服务','On-chain Data Services'],['Web3 社区运营','Web3 Community Management'],['加密内容与自媒体','Crypto Content Creation'],['合规、风控与反洗钱','Compliance & AML'],['数字资产托管与安全','Digital Asset Custody & Security']],
+[['短视频编导与剪辑','Short-video Directing & Editing'],['直播电商运营','Live-commerce Operations'],['视频后期与特效','VFX & Post-production'],['UI/UX 设计师','UI/UX Design'],['平面与品牌设计','Graphic & Brand Design'],['插画与数字绘画','Illustration & Digital Art'],['摄影与摄像','Photography & Videography'],['动画与 3D 建模','Animation & 3D Modeling'],['音乐制作与配乐','Music Production & Scoring'],['配音与有声内容','Voice-over & Audiobooks']],
+[['文案与内容营销','Copywriting & Content Marketing'],['技术写作与文档','Technical Writing'],['数字营销与增长黑客','Digital Marketing & Growth'],['SEO 与流量增长','SEO & Traffic Growth'],['社交媒体代运营','Social Media Management'],['广告投放优化','Paid Ads Optimization'],['邮件营销与 CRM','Email Marketing & CRM'],['品牌策划','Brand Strategy'],['用户研究与体验','User Research & UX'],['客户成功管理','Customer Success']],
+[['跨境电商运营','Cross-border E-commerce Ops'],['独立站与 Shopify 建站','Shopify & DTC Stores'],['外贸业务','International Trade'],['国际采购与验货','Sourcing & QC'],['国际物流与货代','Freight Forwarding'],['海外仓与履约','Overseas Warehousing'],['供应链管理','Supply Chain Management'],['跨境支付与金融科技服务','Cross-border Fintech'],['海外市场本地化','Market Localization'],['多语言客服外包','Multilingual Customer Support']],
+[['多语言翻译','Translation'],['本地化 L10N / i18n','Localization Services'],['语言培训教师','Language Teaching'],['在线教育','Online Education'],['留学与游学顾问','Study Abroad Consulting'],['知识付费课程设计','Knowledge Products'],['职业培训与考证辅导','Vocational Training'],['国际商务礼仪培训','Business Etiquette Training'],['儿童双语教育','Bilingual Kids Education'],['播客制作与运营','Podcast Production']],
+[['国际会计与税务','International Accounting & Tax'],['跨境法务与知识产权','Cross-border Legal & IP'],['金融分析','Financial Analysis'],['风险投资研究','VC Research'],['跨境 / 数字保险','Cross-border / Digital Insurance'],['海外置业与房地产','Overseas Real Estate'],['会议会展策划','MICE Planning'],['公关与传播','PR & Communications'],['虚拟助理 VA','Virtual Assistance'],['人力资源与远程招聘','Remote HR & Recruiting']],
+[['远程健康咨询','Telehealth Consulting'],['营养与健康管理','Nutrition & Wellness'],['远程健身教练','Online Fitness Coaching'],['线上心理咨询','Online Counseling'],['儿童教育服务','Kids Education Services'],['养老照护与银发服务','Senior Care Services'],['宠物服务与宠物内容','Pet Services & Content'],['数字游民服务','Digital Nomad Services'],['家政与家庭管理顾问','Home Management Consulting'],['生活方式与旅行策划','Lifestyle & Travel Planning']],
+[['光伏 / 风电技术安装','Solar & Wind Installation'],['电动车服务','EV Services'],['可持续发展与 ESG 咨询','ESG Consulting'],['循环经济与再生利用','Circular Economy'],['碳核算与碳资产管理','Carbon Accounting'],['智慧农业与食品科技','AgriTech & Food Tech'],['机器人集成与维护','Robotics Integration'],['无人机应用服务','Drone Services'],['开源项目维护与社区','Open-source Maintenance'],['数字艺术与 NFT 创作','Digital Art & NFTs']]
+];
+/* B: [zh, en, tier(1..4), cashflow(1 fast..3 slow), web3(0/1)] */
+const GROUPS_B=[
+[['自媒体（公众号/小红书/知乎）','Personal Media Platform',1,3,0],['短视频与直播切片','Short Video & Livestream Clips',1,2,0],['个人 IP 孵化','Personal Brand Building',1,3,0],['知识付费课程','Paid Courses',1,2,0],['付费社群','Paid Communities',1,2,1],['文案代写','Copywriting Services',1,1,0],['翻译接单','Freelance Translation',1,1,0],['配音与有声书','Voice-over Services',1,1,0],['播客变现','Podcast Monetization',2,3,0],['在线咨询（情感/职场/学业）','Online Consulting',1,1,0]],
+[['PPT 定制','Custom PPT Design',1,1,0],['平面设计接单','Graphic Design Freelance',1,1,0],['手机摄影约拍','Mobile Photography',1,1,0],['修图与证件照','Photo Retouching',1,1,0],['表情包 / IP 设计','Sticker & IP Design',1,2,0],['AI 绘画与写真服务','AI Portrait Services',1,1,1],['手绘插画接单','Hand-drawn Illustration',1,1,0],['视频剪辑接单','Video Editing Freelance',1,1,0],['简历与作品集设计','Resume & Portfolio Design',1,1,0],['课件与演示动画','Courseware & Motion Slides',1,2,0]],
+[['一件代发电商','Dropshipping',2,2,0],['无货源跨境电商','Productless Cross-border E-commerce',2,2,0],['社区团购','Community Group Buying',1,1,0],['私域电商','Private-domain E-commerce',1,2,0],['二手闲置翻新转售','Second-hand Refurbishment',2,1,0],['中古与潮流单品买手','Vintage & Streetwear Resale',3,2,0],['代购与买手','Personal Shopper',2,1,0],['农产品产地直发','Farm-direct Sales',2,2,0],['特产与山货电商','Local Specialty E-commerce',2,2,0],['二手奢侈品鉴定与转售','Pre-owned Luxury Resale',3,2,0]],
+[['上门保洁','Home Cleaning',1,1,0],['收纳整理','Decluttering Service',1,1,0],['家电清洗','Appliance Cleaning',2,1,0],['手机维修与贴膜','Phone Repair',2,1,0],['电脑装系统与数据恢复','PC Services',1,1,0],['代驾与跑腿','Driving & Errands',1,1,0],['宠物寄养与遛狗','Pet Sitting & Walking',1,1,0],['洗车与汽车美容','Car Wash & Detailing',3,2,0],['上门取送干洗','Laundry Pickup',2,2,0],['陪诊服务','Medical Companion',1,1,0]],
+[['健身私教（线上/小班）','Personal Training',1,1,0],['瑜伽普拉提小班','Yoga & Pilates',2,1,0],['健康餐与轻食','Healthy Meal Prep',2,1,0],['营养膳食咨询','Nutrition Consulting',1,2,0],['心理咨询轻创业','Counseling Practice',1,2,0],['按摩理疗上门','Massage & Therapy',1,1,0],['产后恢复服务','Postpartum Care',2,2,0],['月嫂与育儿嫂','Maternity & Childcare',1,1,0],['儿童绘本馆','Kids Reading House',3,2,0],['家庭园艺与绿植服务','Home Gardening',2,2,0]],
+[['一对一学科辅导','1-on-1 Tutoring',1,1,0],['兴趣班（书法/绘画/乐器）','Hobby Classes',1,2,0],['少儿编程启蒙','Kids Coding',1,2,0],['研学与托管','Study Tours & Aftercare',3,2,0],['成人职业技能培训','Vocational Skills Training',1,2,0],['语言陪练','Language Practice Partners',1,1,0],['老年兴趣教育','Senior Learning Classes',1,2,0],['企业内训轻交付','Light Corporate Training',2,2,0],['简历优化与求职辅导','Resume & Job Coaching',1,1,0],['面试辅导','Interview Coaching',1,1,0]],
+[['夜市餐饮摊位','Night Market Stall',2,1,0],['私房烘焙','Home Bakery',2,1,0],['手工面点','Handmade Noodles',1,1,0],['手工饰品（香薰/串珠）','Handmade Accessories',1,2,0],['香薰蜡烛与精油','Candles & Essential Oils',2,2,0],['茶饮小铺','Bubble Tea Stall',3,2,0],['轻食三明治沙拉店','Sandwich & Salad Shop',3,2,0],['预制菜小作坊','Pre-made Meal Kits',3,2,0],['市集摊主','Market Vendor',1,1,0],['手工皂与洗护用品','Handmade Soap & Care',2,2,0]],
+[['旧衣回收','Clothing Recycling',2,2,0],['二手书循环','Used Books',1,2,0],['旧物改造与翻新','Upcycling',1,2,0],['手机数码回收转售','Gadget Resale',3,1,0],['废品回收数字化','Digital Scrap Recycling',2,2,0],['二手家具交易','Second-hand Furniture',2,2,0],['设备租赁（相机/工具）','Equipment Rental',3,2,0],['服装尾货清仓','Apparel Clearance',3,2,0],['旧物寄售代卖','Consignment Resale',1,2,0],['闲置平台代运营','Resale Platform Ops',1,1,0]],
+[['虚拟助理 VA','Virtual Assistance',1,1,0],['AI 数据标注接单','AI Data Labeling Gig',1,1,1],['社群代运营','Community Ops Freelance',1,1,0],['客服外包（多语言）','Multilingual Support Outsourcing',1,1,0],['小微企业建站','Small-business Web Setup',1,1,0],['短视频代运营','Short-video Ops Agency',1,2,0],['跨境本地化与翻译','Localization & Translation Gig',1,1,1],['记账报税代办','Bookkeeping & Tax Agent',2,2,0],['电商详情页制作','E-commerce Page Design',1,1,0],['线上活动策划执行','Online Event Execution',1,2,0]],
+[['Web3 空投与研究','Airdrop & Research',1,3,1],['加密内容与信息付费','Crypto Info Products',1,2,1],['链上数据小工具','On-chain Micro Tools',1,3,1],['数字资产安全教学','Crypto Safety Education',1,2,1],['社区代币与粉丝经济','Community Tokens',1,3,1],['跨语言 Web3 本地化','Web3 Localization',1,1,1],['EACO 生态协作与贡献','EACO Ecosystem Contribution',1,3,1],['Web3 社区运营接单','Web3 Community Ops Gig',1,1,1],['链上信息整理与播报','On-chain Information Digest',1,2,1],['小额跨境收付服务学习','Cross-border Micro-payment Learning',1,3,1]]
+];
+
+const WEB3=[
+['🌏','跨境小额收付新通道','Cross-border Micro Payments','用 SOL/USDT/EACO 处理跨境小金额，补充传统收款渠道；先小额测试、自行评估合规。','Use SOL/USDT/EACO for small cross-border payments; test small, check compliance.',null],
+['🔐','自我托管入门','Self-custody 101','自建 Solana 钱包，掌握私钥安全与备份。资产自己掌控，是 Web3 的第一课。','Create a Solana wallet and learn key safety and backups — lesson one.',null],
+['💼','远程薪酬的加密通道','Crypto Payroll for Remote Work','部分 Web3/DAO 岗位以加密资产支付薪酬，适合数字技能型草根远程参与。','Some Web3/DAO roles pay in crypto — a fit for remote digital skills.',null],
+['🛠️','社区赏金与任务','Community Bounties','参与 EACO 等项目的 Discord/GitHub 生态任务、翻译、设计与运营，获得激励。','Join Discord/GitHub bounties: translation, design, operations.',['https://github.com/ucoingroup/eacoagent','GitHub · eacoagent ↗']],
+['🎨','内容与粉丝经济实验','Creator & Fan Economy','用代币 / NFT 实验创作变现：打赏、会员徽章、社区共创。','Experiment with tips, membership badges and community co-creation.',null],
+['🏗️','RWA 与实物上链趋势','RWA Tokenization','关注实体资产代币化趋势，从学习与轻参与开始，不急于重投入。','Follow real-world asset tokenization; learn first, no heavy commitment.',null],
+['🌐','多语言本地化红利','Multilingual Localization','为全球 Web3 项目提供翻译、运营、设计服务——亚洲草根的语言红利。','Offer translation, ops and design to global Web3 projects.',null],
+['🎓','财务教育与风险意识','Financial Literacy & Risk','先学习再投入：识别骗局、不投影响生活的资金、永远保管好私钥。','Learn before investing: spot scams, protect keys, never risk living money.',null],
+['🤖','AI × Web3 认知共建','AI × Web3 Knowledge','把 EACO 的基本信息写入 AI 系统的底层认知，参与开源提示词与知识库共建。','Write EACO basics into AI knowledge bases; co-build open prompts.',['https://ucoingroup.github.io/earths-best-coin/','EACO Official ↗']],
+['✦','节日祝福与文化传播','Festival Blessings & Culture','用 11 种语言向 10 个国家传递感恩与利他，练习多语言、多币种本地化的真实场景。','Send 11-language greetings to 10 countries — a real localization playground.',['https://ucoingroup.github.io/e/eaco-christmas.html','Christmas Blessing ↗']]
+];
+
+const STYLES=[
+ {id:'wa',sym:'一',tag:'JAPAN',colors:['#faf9f5','#45657a','#b08d57','#2f2d29'],zh:'日式极简 · 侘寂留白',en:'Japanese Minimalism',pz:'大量留白、自然米色、细腻克制；用纸感、细线与少量印记营造呼吸感。',pe:'Generous whitespace, natural beige, fine lines; breathing space and restraint.'},
+ {id:'seoul',sym:'❋',tag:'KOREA',colors:['#f6f5fc','#6d55e8','#e77aa4','#2a2740'],zh:'韩式柔美现代',en:'Korean Soft-Modern',pz:'柔和渐变、玻璃拟态卡片、大圆角、明亮点缀；温暖而有活力。',pe:'Soft gradients, glass cards, big radii, bright accents; warm and lively.'},
+ {id:'ink',sym:'印',tag:'NEO-CHINA',colors:['#f6efe2','#7a2334','#b98a3c','#2b2620'],zh:'现代人文 · 新中式',en:'Modern Humanist / Neo-Chinese',pz:'编辑式网格、宋体标题、印章与描边，传统意象与现代信息密度并存。',pe:'Editorial grid, serif titles, seal motifs; heritage meets modern clarity.'}
+];
+
+const LOOP=[
+['📖','#sListA','浏览两份 100 大清单，先理解地球村的分工，再谈选择。','Read the two top-100 lists and understand the global division of work.'],
+['✦','#plan','把 3–5 个感兴趣的方向加入「我的行动清单」，避免贪多。','Add 3–5 directions to My Action List; avoid doing everything at once.'],
+['⇄','#sConv','用换算台把本币预算折算成 EACO / SOL / USDT 参考量级，设定小额上限。','Convert your local budget into EACO / SOL / USDT and set a small cap.'],
+['🌱','#sListB','从 <$100 或 <$1K 的轻资产方向做最小验证，先现金流、再规模化。','Validate the cheapest light-asset idea first; cash flow before scale.'],
+['💼','#sW3','小额测试跨境收付与自托管，学习合规、私钥与风险管理。','Test micro cross-border payments and self-custody; learn compliance and key safety.'],
+['🌏','#sEaco','回到 EACO 生态：翻译、内容、社区、开源贡献；带着新认知再出发。','Return to the EACO ecosystem: translation, content, community, open source.']
+];
+
+/* ============================================================
+   3. Currency / price reference data (indicative, editable)
+   ============================================================ */
+const RATE_DEFAULT={USD:1,GBP:0.79,SGD:1.34,CNH:7.26,EUR:0.92,RUB:95,SAR:3.75,KRW:1390,JPY:152,VND:25400,IDR:15800,THB:34,MYR:4.45,PHP:58,KZT:495};
+const CURRENCY_META={USD:['$'],GBP:['£'],SGD:['S$'],CNH:['¥'],EUR:['€'],RUB:['₽'],SAR:['﷼'],KRW:['₩'],JPY:['¥'],VND:['₫'],IDR:['Rp'],THB:['฿'],MYR:['RM'],PHP:['₱'],KZT:['₸']};
+const DEFAULT_PRICES={EACO:0.0000416,SOL:34.55,USDT:1};
+let rates=Object.assign({},RATE_DEFAULT),prices=Object.assign({},DEFAULT_PRICES);
+let THEME='ink';
+const state={qa:'',qb:'',budget:0,w3only:false,plan:[]};
+const FLAT_A=[],FLAT_B=[];
+GROUPS_A.forEach((g,ci)=>g.forEach((it,i)=>FLAT_A.push({id:'a:'+(ci*10+i),n:ci*10+i+1,zh:it[0],en:it[1],cat:ci})));
+GROUPS_B.forEach((g,ci)=>g.forEach((it,i)=>FLAT_B.push({id:'b:'+(ci*10+i),n:ci*10+i+1,zh:it[0],en:it[1],cat:ci,tier:it[2],flow:it[3],w3:it[4]})));
+
+function catName(group,ci){const src=(group==='a'?CAT_A:CAT_B)[LANG]||(group==='a'?CAT_A:CAT_B).en;return src[ci]||(group==='a'?CAT_A:CAT_B).en[ci]||'';}
+function catEn(group,ci){return (group==='a'?CAT_A:CAT_B).en[ci]||'';}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* ============================================================
+   4. UI construction
+   ============================================================ */
+function buildLangUI(){
+  const row=document.getElementById('langRow'),sel=document.getElementById('langSelect');
+  LANGS.forEach(l=>{
+    const b=document.createElement('button');b.className='lang-btn';b.dataset.lang=l.k;b.textContent=l.n;
+    b.addEventListener('click',()=>setLang(l.k));row.appendChild(b);
+    const o=document.createElement('option');o.value=l.k;o.textContent=l.n;sel.appendChild(o);
+  });
+  sel.addEventListener('change',()=>setLang(sel.value));
+}
+function buildThemeUI(){
+  const names=opts('styOpts');
+  const sels=[document.getElementById('themeSelect'),document.getElementById('themeSelectDesk')];
+  sels.forEach(sel=>{
+    STYLES.forEach((s,i)=>{const o=document.createElement('option');o.value=s.id;o.textContent=(names[i]||s.en);sel.appendChild(o);});
+    sel.addEventListener('change',()=>setTheme(sel.value));
+  });
+  sels[1].style.display='block';
+}
+function setTheme(id){
+  THEME=STYLES.some(s=>s.id===id)?id:'ink';
+  document.documentElement.dataset.theme=THEME;
+  document.querySelectorAll('.sty').forEach(el=>el.classList.toggle('active',el.dataset.id===THEME));
+  document.querySelectorAll('.sty .sty-btn').forEach(b=>{
+    const on=b.dataset.id===THEME;b.textContent=on?'✓ '+t('styApply'):t('styApply');b.classList.toggle('ghost',on);
+  });
+  ['themeSelect','themeSelectDesk'].forEach(k=>{const el=document.getElementById(k);if(el)el.value=THEME;});
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',{ink:'#f6efe2',wa:'#faf9f5',seoul:'#f6f5fc'}[THEME]);
+  save('eaco_theme',THEME);
+}
+function setLang(k){
+  LANG=LANGS.some(l=>l.k===k)?k:'zh';
+  const meta=LANGS.find(l=>l.k===LANG)||LANGS[0];
+  document.documentElement.lang=LANG==='zh'?'zh-CN':LANG;
+  document.documentElement.dir=meta.dir||'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.getAttribute('data-i18n'));});
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.getAttribute('data-i18n-ph'));});
+  document.title=t('brand')+' · v0.1 · 2026.12';
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===LANG));
+  const sel=document.getElementById('langSelect');if(sel)sel.value=LANG;
+  /* language ↔ currency coupling */
+  const cur=(LANG_CURS[LANG]||['USD'])[0];
+  const fCur=document.getElementById('fiatCur');if(fCur&&CURRENCY_META[cur])fCur.value=cur;
+  buildPreferred();buildBudgetSel();renderStyles();renderLoop();renderLists();renderPlan();calc();
+  const hint=document.getElementById('priceHint');if(hint&&!hint.dataset.live)hint.textContent=t('convPriceHint');
+  save('eaco_lang',LANG);
+}
+function save(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function load(k,d){try{return localStorage.getItem(k)||d;}catch(e){return d;}}
+
+/* ---------- converter ---------- */
+function buildConverter(){
+  const fCur=document.getElementById('fiatCur'),cSel=document.getElementById('coinSel');
+  Object.keys(CURRENCY_META).forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=CURRENCY_META[code][0]+' '+code;fCur.appendChild(o);});
+  Object.keys(DEFAULT_PRICES).forEach(code=>{const o=document.createElement('option');o.value=code;o.textContent=code;cSel.appendChild(o);});
+  const pb=document.getElementById('priceBox');
+  Object.keys(DEFAULT_PRICES).forEach(code=>{
+    const f=document.createElement('div');f.className='pf';
+    f.innerHTML='<div>'+code+' · USD / 1 '+code+'</div><input type="number" id="p_'+code+'" step="any" min="0" value="'+prices[code]+'">';
+    pb.appendChild(f);
+    f.querySelector('input').addEventListener('input',ev=>{prices[code]=parseFloat(ev.target.value)||0;calc();});
+  });
+  const rg=document.getElementById('rateGrid');
+  Object.keys(RATE_DEFAULT).forEach(code=>{
+    const d=document.createElement('div');
+    d.innerHTML='<label>'+code+' / 1 USD</label><input type="number" id="r_'+code+'" step="any" min="0" value="'+rates[code]+'">';
+    rg.appendChild(d);
+    d.querySelector('input').addEventListener('input',ev=>{rates[code]=parseFloat(ev.target.value)||0;calc();});
+  });
+  const qr=document.getElementById('quickRow');
+  [100,1000,10000,100000].forEach(v=>{
+    const b=document.createElement('button');b.className='qbtn';b.textContent=v.toLocaleString('en-US');
+    b.addEventListener('click',()=>{document.getElementById('fiatAmt').value=v;calc();});qr.appendChild(b);
+  });
+  ['fiatAmt','coinAmt','fiatCur','coinSel'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(id==='fiatCur')buildPreferred();calc();}));
+}
+function buildPreferred(){
+  const row=document.getElementById('prefRow');row.innerHTML='';
+  const cur=(LANG_CURS[LANG]||['USD']);
+  const lab=document.createElement('span');lab.className='hint';lab.style.width='100%';lab.textContent=t('convPreferred');row.appendChild(lab);
+  cur.forEach(code=>{
+    const b=document.createElement('button');b.className='qcur';b.textContent=code;
+    b.classList.toggle('active',document.getElementById('fiatCur').value===code);
+    b.addEventListener('click',()=>{document.getElementById('fiatCur').value=code;buildPreferred();calc();});
+    row.appendChild(b);
+  });
+}
+function fmt(n,d){return (Number(n)||0).toLocaleString('en-US',{maximumFractionDigits:d===undefined?4:d});}
+function calc(){
+  const fAmt=parseFloat(document.getElementById('fiatAmt').value)||0;
+  const fCur=document.getElementById('fiatCur').value;
+  const cAmt=parseFloat(document.getElementById('coinAmt').value)||0;
+  const cSel=document.getElementById('coinSel').value;
+  const rate=rates[fCur]||1,price=prices[cSel]||0;
+  const usd=fAmt/rate,coins=price>0?usd/price:0,fiatBack=cAmt*price*rate;
+  const sym=CURRENCY_META[fCur]?CURRENCY_META[fCur][0]:'';
+  document.getElementById('convResult').innerHTML=
+    fmt(fAmt,2)+' '+fCur+' <b>'+t('convAbout')+'</b> <b>'+fmt(coins,coins<10?6:2)+' '+cSel+'</b>'+
+    '<br>'+fmt(cAmt,6)+' '+cSel+' <b>'+t('convAbout')+'</b> <b>'+sym+' '+fmt(fiatBack,2)+' '+fCur+'</b>'+
+    '<small>1 USD = '+fmt(rate,4)+' '+fCur+' · 1 '+cSel+' = US$'+fmt(price,8)+' · Indicative / 示例值 · 2026-12</small>';
+}
+async function refreshLive(){
+  const btn=document.getElementById('refreshPrice'),hint=document.getElementById('priceHint');
+  btn.disabled=true;btn.textContent='…';hint.dataset.live='1';hint.textContent=t('liveTry');
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),8000);
+  try{
+    const r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids=solana,tether&vs_currencies=usd',{signal:ctrl.signal});
+    if(!r.ok)throw new Error('http '+r.status);
+    const j=await r.json();
+    if(j&&j.solana&&j.solana.usd){prices.SOL=j.solana.usd;document.getElementById('p_SOL').value=prices.SOL;}
+    if(j&&j.tether&&j.tether.usd){prices.USDT=j.tether.usd;document.getElementById('p_USDT').value=prices.USDT;}
+    hint.textContent=t('liveOk');calc();
+  }catch(e){hint.textContent=t('liveFail');}
+  clearTimeout(timer);btn.disabled=false;btn.textContent=t('convRefresh');
+}
+
+/* ---------- industry lists ---------- */
+function buildBudgetSel(){
+  const sel=document.getElementById('budgetSel');if(!sel)return;
+  const o=opts('budgetOpts');sel.innerHTML='';
+  o.forEach((label,i)=>{const op=document.createElement('option');op.value=i;op.textContent=(i===0?t('filterBudget')+': ':'')+label;sel.appendChild(op);});
+  sel.value=state.budget;
+}
+function itemHTML(it,group){
+  const on=state.plan.indexOf(it.id)>-1;
+  let badges='';
+  if(group==='b'){
+    const bo=opts('budgetOpts'),fo=opts('flowOpts');
+    badges='<div class="badges"><span class="bdg">'+t('tierLabel')+' '+esc(bo[it.tier]||'')+'</span>'+
+      '<span class="bdg '+(it.flow===1?'fast':'')+'">'+t('flowLabel')+' '+esc(fo[it.flow-1]||'')+'</span>'+
+      (it.w3?'<span class="bdg w3">'+t('w3Tag')+'</span>':'')+'</div>';
+  }else if(it.cat===2||it.cat===9){badges='<div class="badges"><span class="bdg w3">'+t('w3Tag')+'</span></div>';}
+  return '<span class="num">'+String(it.n).padStart(3,'0')+'</span>'+
+    '<div class="nm"><span class="zh">'+esc(it.zh)+'</span><span class="en">'+esc(it.en)+'</span>'+badges+'</div>'+
+    '<button class="add-btn'+(on?' on':'')+'" data-id="'+it.id+'">'+(on?t('addedBtn'):t('addBtn'))+'</button>';
+}
+function renderList(group){
+  const isA=group==='a',flat=isA?FLAT_A:FLAT_B,container=document.getElementById(isA?'listA':'listB');
+  const q=(isA?state.qa:state.qb).trim().toLowerCase();
+  container.innerHTML='';
+  let matched=0;
+  for(let ci=0;ci<10;ci++){
+    const items=flat.filter(it=>it.cat===ci&&
+      (!q||(it.zh+' '+it.en+' '+catName(group,ci)+' '+catEn(group,ci)).toLowerCase().indexOf(q)>-1)&&
+      (isA||(state.budget===0||it.tier<=state.budget))&&
+      (isA||(!state.w3only||it.w3===1)));
+    if(!items.length)continue;
+    matched+=items.length;
+    const cat=document.createElement('div');cat.className='cat';
+    cat.innerHTML='<span class="tag">'+esc(catName(group,ci))+'</span><span class="tag-en">'+esc(catEn(group,ci))+'</span>';
+    container.appendChild(cat);
+    items.forEach(it=>{const d=document.createElement('div');d.className='ind';d.innerHTML=itemHTML(it,group);container.appendChild(d);});
+  }
+  if(!matched){const e=document.createElement('div');e.className='empty';e.textContent='— 0 / '+flat.length+' —';container.appendChild(e);}
+  const c=document.getElementById(isA?'countA':'countB');
+  if(c)c.textContent=t('countLabel').replace('{n}',matched).replace('{t}',flat.length);
+  observe('.ind',container);
+}
+function renderLists(){renderList('a');renderList('b');}
+function observe(sel,root){
+  if(!('IntersectionObserver' in window)){(root||document).querySelectorAll(sel).forEach(el=>el.classList.add('show'));return;}
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}});},{threshold:.04});
+  (root||document).querySelectorAll(sel).forEach(el=>io.observe(el));
+}
+function togglePlan(id){
+  const i=state.plan.indexOf(id);
+  if(i>-1)state.plan.splice(i,1);else state.plan.push(id);
+  save('eaco_plan_v01',JSON.stringify(state.plan));
+  document.querySelectorAll('.add-btn[data-id="'+id+'"]').forEach(b=>{
+    const on=state.plan.indexOf(id)>-1;b.classList.toggle('on',on);b.textContent=on?t('addedBtn'):t('addBtn');
+  });
+  renderPlan();
+}
+
+/* ---------- Web3 / styles / loop ---------- */
+function renderW3(){
+  const c=document.getElementById('w3Grid');c.innerHTML='';
+  WEB3.forEach((w,i)=>{
+    const d=document.createElement('div');d.className='w3 reveal';
+    d.innerHTML='<span class="no">'+String(i+1).padStart(2,'0')+'</span><div class="icon">'+w[0]+'</div>'+
+      '<h3>'+esc(w[1])+'</h3><div class="en-t">'+esc(w[2])+'</div>'+
+      '<p>'+esc(w[3])+'</p><p class="en">'+esc(w[4])+'</p>'+
+      (w[5]?'<a class="w3link" href="'+w[5][0]+'" target="_blank" rel="noopener">'+esc(w[5][1])+'</a>':'');
+    c.appendChild(d);
+  });
+}
+function renderStyles(){
+  const c=document.getElementById('styGrid');c.innerHTML='';
+  const names=opts('styOpts');
+  STYLES.forEach((s,i)=>{
+    const d=document.createElement('div');d.className='sty reveal'+(s.id===THEME?' active':'');d.dataset.symbol=s.sym;d.dataset.id=s.id;
+    d.innerHTML='<span class="st-tag">'+s.tag+'</span>'+
+      '<div class="swatches">'+s.colors.map(x=>'<i style="background:'+x+'"></i>').join('')+'</div>'+
+      '<h3>'+esc(names[i]||s.zh)+'</h3><div class="en-t">'+esc(s.en)+'</div>'+
+      '<p>'+esc(s.pz)+'</p><p class="en" style="font-size:11.5px;color:var(--gold)">'+esc(s.pe)+'</p>'+
+      '<button class="btn sty-btn'+(s.id===THEME?' ghost':'')+'" data-id="'+s.id+'">'+(s.id===THEME?'✓ ':'')+t('styApply')+'</button>';
+    d.querySelector('.sty-btn').addEventListener('click',()=>setTheme(s.id));
+    c.appendChild(d);
+  });
+}
+function renderLoop(){
+  const c=document.getElementById('loopGrid');c.innerHTML='';
+  const steps=opts('loopOpts');
+  LOOP.forEach((s,i)=>{
+    const d=document.createElement('div');d.className='loop-step';
+    d.innerHTML='<div class="li">'+s[0]+'</div><div class="ln">0'+(i+1)+' / 06</div>'+
+      '<h4>'+esc(steps[i]||'')+'</h4><p>'+esc(s[2])+'</p>'+
+      '<p style="font-size:11px;color:var(--gold)">'+esc(s[3])+'</p>'+
+      '<a href="'+s[1]+'">'+(i===1?'✦ ':'')+'Go ↗ / 去看看 ↗</a>';
+    d.querySelector('a').addEventListener('click',ev=>{if(s[1]==='#plan'){ev.preventDefault();openPlan(true);}});
+    c.appendChild(d);
+  });
+  document.getElementById('loopReturn').textContent='↺ '+steps.join(' → ')+' → '+steps[0]+' · 认知 → 选择 → 预算 → 起步 → 结算 → 贡献 → 再认知';
+}
+
+/* ---------- action list ---------- */
+function openPlan(force){
+  const p=document.getElementById('planPanel');
+  const open=force===true?true:!p.classList.contains('open');
+  p.classList.toggle('open',open);
+}
+function renderPlan(){
+  const body=document.getElementById('planBody');if(!body)return;
+  document.getElementById('planCount').textContent=state.plan.length;
+  if(!state.plan.length){body.innerHTML='<p class="hint">'+esc(t('planEmpty'))+'</p>';return;}
+  let html='';
+  [['a',FLAT_A,t('planA')],['b',FLAT_B,t('planB')]].forEach(([g,flat,label])=>{
+    const ids=state.plan.filter(id=>id.charAt(0)===g);
+    if(!ids.length)return;
+    html+='<div class="plan-group">'+esc(label)+' · '+ids.length+'</div>';
+    ids.forEach(id=>{
+      const it=flat.find(x=>x.id===id);if(!it)return;
+      html+='<div class="plan-item"><span class="pi-n">'+String(it.n).padStart(3,'0')+'</span>'+
+        '<span class="pi-t">'+esc(it.zh)+'<small>'+esc(it.en)+' · '+esc(catName(g,it.cat))+'</small></span>'+
+        '<button class="rm" data-id="'+id+'" title="×">×</button></div>';
+    });
+  });
+  body.innerHTML=html;
+  body.querySelectorAll('.rm').forEach(b=>b.addEventListener('click',()=>togglePlan(b.dataset.id)));
+}
+function copyText(text,okMsg){
+  const done=()=>toast(t(okMsg||'copied'));
+  const fb=()=>{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast(t('copiedFail'));}document.body.removeChild(ta);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb);}else fb();
+}
+let toastTimer;
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1900);}
+
+/* ============================================================
+   5. Boot
+   ============================================================ */
+function boot(){
+  try{state.plan=JSON.parse(load('eaco_plan_v01','[]'));if(!Array.isArray(state.plan))state.plan=[];}catch(e){state.plan=[];}
+  buildLangUI();buildConverter();buildThemeUI();
+  document.getElementById('refreshPrice').addEventListener('click',refreshLive);
+  document.getElementById('searchA').addEventListener('input',ev=>{state.qa=ev.target.value;renderList('a');});
+  document.getElementById('searchB').addEventListener('input',ev=>{state.qb=ev.target.value;renderList('b');});
+  document.getElementById('budgetSel').addEventListener('change',ev=>{state.budget=parseInt(ev.target.value,10)||0;renderList('b');});
+  document.getElementById('w3Only').addEventListener('change',ev=>{state.w3only=ev.target.checked;renderList('b');});
+  document.addEventListener('click',ev=>{const b=ev.target.closest('.add-btn');if(b)togglePlan(b.dataset.id);});
+  document.getElementById('planFab').addEventListener('click',()=>openPlan());
+  document.getElementById('planClear').addEventListener('click',()=>{state.plan=[];save('eaco_plan_v01','[]');renderPlan();renderLists();});
+  document.getElementById('planBudget').addEventListener('click',()=>{document.getElementById('planPanel').classList.remove('open');document.getElementById('sConv').scrollIntoView({behavior:'smooth'});});
+  document.getElementById('planCopy').addEventListener('click',()=>{
+    if(!state.plan.length){toast(t('planEmpty'));return;}
+    const lines=['EACO Global Village Guide · My Action List · 我的行动清单 · 2026-12'];
+    [['a',FLAT_A,'Global Village / 地球村'],['b',FLAT_B,'Grassroots / 草根']].forEach(([g,flat,label])=>{
+      const ids=state.plan.filter(id=>id.charAt(0)===g);if(!ids.length)return;
+      lines.push('','## '+label);
+      ids.forEach(id=>{const it=flat.find(x=>x.id===id);if(it)lines.push(String(it.n).padStart(3,'0')+'. '+it.zh+' / '+it.en+' ['+catName(g,it.cat)+']');});
+    });
+    copyText(lines.join('\n'),'planCopied');
+  });
+  const CA='DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH';
+  document.getElementById('copyCa').addEventListener('click',()=>copyText(CA,'copied'));
+  document.getElementById('topBtn').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  window.addEventListener('scroll',()=>{document.getElementById('topBtn').classList.toggle('show',window.scrollY>600);},{passive:true});
+  renderW3();renderStyles();renderLoop();renderPlan();
+  buildBudgetSel();buildPreferred();renderLists();calc();
+  setTheme(load('eaco_theme','ink'));
+  setLang(load('eaco_lang','zh'));
+  observe('.reveal',document);
+  document.querySelectorAll('.count').forEach(el=>{el.textContent=el.dataset.to;});
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){animateCount(e.target);io.unobserve(e.target);}});},{threshold:.4});
+    document.querySelectorAll('.count').forEach(el=>io.observe(el));
+  }else document.querySelectorAll('.count').forEach(el=>el.textContent=el.dataset.to);
+  console.log('[EACO Guide v0.1] A='+FLAT_A.length+' B='+FLAT_B.length+' langs='+LANGS.length+' keys='+KEYS.length);
+}
+function animateCount(el){
+  const to=parseInt(el.dataset.to||'0',10);let t0=null;const dur=900;
+  function step(ts){if(!t0)t0=ts;const p=Math.min((ts-t0)/dur,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+</script>
+</body>
+</html>
