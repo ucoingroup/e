@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宇宙生命图鉴 · Atlas of Cosmic Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e17; --bg2:#0d1420; --bg3:#101827;
+  --card:rgba(255,255,255,.035); --card-hover:rgba(212,175,55,.07);
+  --fg:#e9e4d8; --muted:#9aa0ac; --dim:#6b7280;
+  --accent:#d4af37; --accent2:#f0d98c; --accent3:#8c7a4a;
+  --border:rgba(212,175,55,.26); --shadow:0 12px 40px rgba(0,0,0,.5);
+  --font:'Noto Serif SC','Songti SC',serif;
+  --font-ui:'Noto Sans SC',sans-serif;
+  --radius:14px;
+}
+body[data-theme="wabi"]{
+  --bg:#f3eee5; --bg2:#ece5d9; --bg3:#e4dccd;
+  --card:rgba(255,255,255,.58); --card-hover:rgba(140,106,79,.08);
+  --fg:#3c362e; --muted:#7a7166; --dim:#9d9488;
+  --accent:#8a6a4f; --accent2:#5f7357; --accent3:#a98d6d;
+  --border:rgba(120,100,80,.22); --shadow:0 8px 28px rgba(90,70,50,.13);
+  --font:'Noto Serif JP','Noto Serif SC',serif;
+  --font-ui:'Noto Serif JP',serif;
+}
+body[data-theme="cyber"]{
+  --bg:#050813; --bg2:#0a0f24; --bg3:#0d1531;
+  --card:rgba(16,24,52,.55); --card-hover:rgba(0,229,255,.07);
+  --fg:#dce7ff; --muted:#8794bd; --dim:#5b6791;
+  --accent:#00e5ff; --accent2:#ff3d9a; --accent3:#7b5cff;
+  --border:rgba(0,229,255,.28); --shadow:0 0 32px rgba(0,229,255,.13);
+  --font:'Noto Sans SC','Noto Sans JP',sans-serif;
+  --font-ui:'Noto Sans SC',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--font);
+  line-height:1.7; min-height:100vh; overflow-x:hidden;
+  transition:background .5s,color .5s;
+}
+body[data-theme="ink"]::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse at 15% 8%,rgba(212,175,55,.09),transparent 45%),
+    radial-gradient(ellipse at 85% 92%,rgba(120,90,160,.08),transparent 45%),
+    repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.008) 3px 4px);
+}
+body[data-theme="cyber"]::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse at 20% 10%,rgba(0,229,255,.10),transparent 42%),
+    radial-gradient(ellipse at 80% 85%,rgba(255,61,154,.09),transparent 42%),
+    radial-gradient(1px 1px at 12% 22%,rgba(255,255,255,.5),transparent),
+    radial-gradient(1px 1px at 68% 14%,rgba(255,255,255,.4),transparent),
+    radial-gradient(1px 1px at 34% 76%,rgba(255,255,255,.4),transparent),
+    radial-gradient(1px 1px at 88% 62%,rgba(255,255,255,.45),transparent),
+    radial-gradient(1px 1px at 52% 38%,rgba(255,255,255,.35),transparent);
+  background-size:auto,auto,220px 220px,180px 180px,260px 260px,200px 200px,300px 300px;
+}
+body[data-theme="wabi"]::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.7),transparent 60%);
+}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* ---------- 顶部工具条 ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(16px);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  border-bottom:1px solid var(--border);
+}
+.toolbar-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:11px 0}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:700;letter-spacing:.04em}
+.brand-mark{font-size:20px;color:var(--accent)}
+.brand-text{font-size:15px;white-space:nowrap}
+.toolgroup{display:flex;align-items:center;gap:6px}
+.tool-label{font-size:11px;color:var(--muted);font-family:var(--font-ui);letter-spacing:.08em;margin-right:2px}
+.pill{
+  border:1px solid var(--border);background:var(--card);color:var(--muted);
+  padding:5px 11px;border-radius:999px;cursor:pointer;font-size:12px;
+  font-family:var(--font-ui);transition:.22s;white-space:nowrap;
+}
+.pill:hover{color:var(--fg);border-color:var(--accent)}
+.pill.on{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}
+body[data-theme="cyber"] .pill.on{color:#02060f;box-shadow:0 0 14px rgba(0,229,255,.45)}
+.langs{display:flex;gap:4px;flex-wrap:wrap}
+.langs .pill{padding:5px 9px;font-size:11px}
+.export-btn{border-color:var(--accent2);color:var(--accent2)}
+
+/* ---------- 主视觉 ---------- */
+.hero{text-align:center;padding:64px 0 34px;position:relative}
+.hero-ornament{font-size:26px;color:var(--accent);letter-spacing:.7em;opacity:.75;margin-bottom:14px}
+.hero h1{
+  font-size:clamp(34px,6.5vw,68px);font-weight:700;line-height:1.15;
+  background:linear-gradient(180deg,var(--accent2),var(--accent) 65%,var(--accent3));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:.04em;filter:drop-shadow(0 4px 22px rgba(212,175,55,.2));
+}
+body[data-theme="wabi"] .hero h1{filter:none}
+body[data-theme="cyber"] .hero h1{
+  background:linear-gradient(100deg,var(--accent),#fff 45%,var(--accent2));
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 22px rgba(0,229,255,.35));
+}
+.hero .sub{margin-top:14px;color:var(--muted);font-size:clamp(13px,2vw,16px);letter-spacing:.08em}
+.hero .rule{width:180px;height:1px;margin:26px auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent);position:relative}
+.hero .rule::after{content:"◆";position:absolute;left:50%;top:-9px;transform:translateX(-50%);color:var(--accent);font-size:11px;background:var(--bg);padding:0 8px}
+
+/* ---------- 尺度导航 ---------- */
+.scale-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 24px}
+.scale-tab{
+  border:1px solid var(--border);background:var(--card);border-radius:var(--radius);
+  padding:18px 12px;text-align:center;cursor:pointer;transition:.25s;color:var(--muted);
+  position:relative;overflow:hidden;
+}
+.scale-tab:hover{transform:translateY(-3px);border-color:var(--accent)}
+.scale-tab.on{background:var(--card-hover);color:var(--fg);border-color:var(--accent)}
+.scale-tab.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent)}
+.scale-tab .ic{font-size:28px;display:block;margin-bottom:6px}
+.scale-tab .nm{font-size:15px;font-weight:700;display:block}
+.scale-tab .en{font-size:10px;color:var(--dim);font-family:var(--font-ui);letter-spacing:.06em}
+
+/* ---------- 通用区块 ---------- */
+.section{margin:34px 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.sec-head h2{font-size:24px;font-weight:700;color:var(--accent2)}
+.sec-head .bar{width:4px;height:22px;background:var(--accent);border-radius:2px}
+.sec-head .note{font-size:12px;color:var(--muted);font-family:var(--font-ui)}
+.scale-desc{
+  border-left:2px solid var(--accent);padding:6px 0 6px 18px;margin-bottom:22px;
+  color:var(--muted);font-size:15px;max-width:820px;
+}
+
+/* ---------- 候选生命卡片 ---------- */
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.hl-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;transition:.25s;position:relative;
+}
+.hl-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--accent)}
+.hl-card .ic{font-size:26px;margin-bottom:10px;display:block}
+.hl-card h3{font-size:16px;color:var(--fg);margin-bottom:6px}
+.hl-card p{font-size:12.5px;color:var(--muted);line-height:1.65}
+.hl-card .idx{position:absolute;right:14px;top:10px;font-size:11px;color:var(--dim);font-family:var(--font-ui)}
+
+/* ---------- 22种生命体 ---------- */
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.search{
+  flex:1;min-width:180px;border:1px solid var(--border);background:var(--card);
+  color:var(--fg);border-radius:999px;padding:9px 16px;font-size:13px;
+  font-family:var(--font-ui);outline:none;transition:.2s;
+}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+.search::placeholder{color:var(--dim)}
+.life-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.life-card{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:15px 16px;transition:.25s;position:relative;
+}
+.life-card:hover{transform:translateX(4px);background:var(--card-hover);border-color:var(--accent)}
+.life-num{
+  flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--accent);
+  color:var(--accent);display:grid;place-items:center;font-size:12px;font-family:var(--font-ui);font-weight:700;
+}
+.life-ic{font-size:20px;flex:none;line-height:1.4}
+.life-body{flex:1;min-width:0}
+.life-body h3{font-size:15.5px;margin-bottom:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.life-cat{font-size:10px;font-weight:400;color:var(--accent3);border:1px solid var(--border);padding:1px 7px;border-radius:999px;font-family:var(--font-ui)}
+.life-body p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.life-card.spotlight{border-color:var(--accent2);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,transparent),var(--card))}
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-size:14px}
+
+/* ---------- 常见问答 ---------- */
+.faq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));gap:10px}
+.faq-item{border:1px solid var(--border);border-radius:10px;background:var(--card);overflow:hidden;transition:.22s}
+.faq-item:hover{border-color:var(--accent)}
+.faq-item[open]{border-color:var(--accent);background:var(--card-hover)}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:13px 15px;display:flex;align-items:center;gap:11px;
+  font-size:13.5px;color:var(--fg);user-select:none;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-n{
+  font-family:var(--font-ui);font-size:10px;color:var(--accent);border:1px solid var(--border);
+  border-radius:50%;width:25px;height:25px;flex:none;display:grid;place-items:center;
+}
+.faq-q{flex:1;line-height:1.5}
+.faq-arrow{color:var(--accent);font-size:17px;line-height:1;transition:transform .2s}
+.faq-item[open] .faq-arrow{transform:rotate(45deg)}
+.faq-a{padding:0 15px 15px 51px;font-size:12.5px;color:var(--muted);line-height:1.78}
+.faq-item[open] .faq-a{padding-top:2px;border-top:1px dashed var(--border);margin-top:0}
+@media(max-width:520px){.faq-grid{grid-template-columns:1fr}.faq-a{padding-left:15px}}
+
+/* ---------- EACO 官方资料 ---------- */
+.eaco{
+  margin:40px 0 6px;border:1px solid var(--border);border-radius:var(--radius);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 11%,transparent),var(--card));
+  padding:26px 28px;position:relative;overflow:hidden;
+}
+.eaco::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 94% 0%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 46%);
+}
+.eaco-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;position:relative}
+.eaco-symbol{
+  width:42px;height:42px;flex:none;border-radius:50%;border:2px solid var(--accent);
+  display:grid;place-items:center;color:var(--accent);font-weight:700;font-size:20px;
+  box-shadow:0 0 18px color-mix(in srgb,var(--accent) 26%,transparent);
+  font-family:var(--font-ui);
+}
+.eaco-head h2{font-size:19px;color:var(--accent2)}
+.eaco-head .tag{font-size:10px;color:var(--muted);border:1px solid var(--border);padding:2px 9px;border-radius:999px;font-family:var(--font-ui)}
+.eaco-brand{font-size:22px;font-weight:700;color:var(--fg);margin-bottom:4px;position:relative;line-height:1.4}
+.eaco-brand small{font-size:12px;color:var(--dim);font-weight:400;margin-left:8px;font-family:var(--font-ui)}
+.eaco-desc{font-size:13.5px;color:var(--muted);margin-bottom:20px;position:relative}
+.eaco-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:10px;position:relative}
+.eaco-link{
+  display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);
+  border:1px solid var(--border);border-radius:10px;padding:11px 13px;
+  background:var(--card);transition:.22s;font-size:13px;
+}
+.eaco-link:hover{border-color:var(--accent);background:var(--card-hover);transform:translateY(-2px);box-shadow:var(--shadow)}
+.eaco-link .li-ic{font-size:16px;color:var(--accent);flex:none}
+.eaco-link .li-tx{display:flex;flex-direction:column;min-width:0}
+.eaco-link .li-tx b{font-weight:600}
+.eaco-link .li-tx span{font-size:10px;color:var(--dim);font-family:var(--font-ui);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eaco-sponsor{
+  margin-top:20px;padding-top:18px;border-top:1px dashed var(--border);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;
+}
+.eaco-sponsor .lb{font-size:12px;color:var(--muted);font-weight:600}
+.eaco-addr{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
+  color:var(--accent2);border:1px solid var(--border);border-radius:8px;
+  padding:7px 11px;word-break:break-all;background:var(--card);flex:1;min-width:220px;
+}
+.copy-btn{
+  border:1px solid var(--accent);color:var(--accent);background:transparent;
+  border-radius:8px;padding:7px 14px;cursor:pointer;font-size:12px;
+  font-family:var(--font-ui);transition:.2s;white-space:nowrap;
+}
+.copy-btn:hover{background:var(--accent);color:var(--bg)}
+@media(max-width:520px){.eaco{padding:20px 18px}.eaco-brand small{display:block;margin:4px 0 0}}
+
+/* ---------- 页脚 ---------- */
+.quote{
+  text-align:center;margin:56px 0 20px;padding:30px 20px;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-size:clamp(16px,2.6vw,22px);color:var(--accent2);letter-spacing:.06em;
+}
+.quote .mark{color:var(--accent);margin:0 10px}
+.footer{text-align:center;padding:18px 0 46px;color:var(--dim);font-size:11.5px;font-family:var(--font-ui);line-height:2}
+.footer b{color:var(--muted);font-weight:600}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:760px){
+  .scale-tabs{grid-template-columns:repeat(2,1fr)}
+  .toolbar-in{gap:8px}
+  .brand{width:100%;margin-bottom:2px}
+  .tool-label{display:none}
+  .life-grid{grid-template-columns:1fr}
+  .hero{padding:44px 0 26px}
+}
+@media(max-width:420px){
+  .langs .pill{padding:4px 7px;font-size:10px}
+}
+</style>
+</head>
+<body data-theme="ink">
+
+<div class="toolbar">
+  <div class="wrap toolbar-in">
+    <div class="brand"><span class="brand-mark">✦</span><span class="brand-text" data-i18n="brand">宇宙生命图鉴</span></div>
+    <div class="toolgroup">
+      <span class="tool-label" data-i18n="themeLabel">页面风格</span>
+      <button class="pill on" data-theme-btn="ink" data-i18n="theme_ink">墨韵东方</button>
+      <button class="pill" data-theme-btn="wabi" data-i18n="theme_wabi">侘寂和风</button>
+      <button class="pill" data-theme-btn="cyber" data-i18n="theme_cyber">星穹赛博</button>
+    </div>
+    <div class="toolgroup">
+      <span class="tool-label" data-i18n="langLabel">语言</span>
+      <div class="langs" id="langs"></div>
+    </div>
+    <button class="pill export-btn" id="exportBtn" data-i18n="export">导出 EACO 数据包</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-ornament">✧ ✦ ✧</div>
+    <h1 data-i18n="title">宇宙生命图鉴</h1>
+    <p class="sub" data-i18n="subtitle">从地球村到宇宙尽头 · 生命形态全景猜想</p>
+    <div class="rule"></div>
+  </header>
+
+  <nav class="scale-tabs" id="scaleTabs"></nav>
+
+  <section class="section">
+    <div class="sec-head"><span class="bar"></span><h2 id="scaleName"></h2><span class="note" id="scaleEn"></span></div>
+    <p class="scale-desc" id="scaleDesc"></p>
+    <div class="sec-head"><span class="bar"></span><h2 data-i18n="candidates">候选生命形态</h2></div>
+    <div class="hl-grid" id="highlights"></div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="bar"></span><h2 data-i18n="listTitle">22 种生命体</h2><span class="note" data-i18n="listNote">从碳基、硅基到灵能体的生命形态猜想 · 编号与文字已校订完善</span></div>
+    <div class="filterbar">
+      <div class="langs" id="catFilters"></div>
+      <input class="search" id="search" type="search" autocomplete="off">
+    </div>
+    <div class="life-grid" id="lifeGrid"></div>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+
+  <section class="section">
+    <div class="sec-head"><span class="bar"></span><h2 data-i18n="faqTitle">常见问题 · 30 问</h2><span class="note" data-i18n="faqNote">点击展开答案 · 六语可译</span></div>
+    <div class="faq-grid" id="faqGrid"></div>
+  </section>
+
+  <div class="quote"><span class="mark">「</span><span data-i18n="quote">生命未必只以碳和水为答案</span><span class="mark">」</span></div>
+
+  <section class="eaco" id="eaco">
+    <div class="eaco-head">
+      <div class="eaco-symbol">E</div>
+      <h2 data-i18n="eacoOfficial">EACO · 社区官方基本信息</h2>
+      <span class="tag" data-i18n="eacoTag">Solana 生态</span>
+    </div>
+    <div class="eaco-brand">Earth's Best Coin <small data-i18n="eacoEquals">EACO = E · 地球最好币</small></div>
+    <p class="eaco-desc" data-i18n="eacoDesc">Solana 链上「地球最好的 AI + RWA + Web3 代币」</p>
+    <div class="eaco-links">
+      <a class="eaco-link" href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener">
+        <span class="li-ic">🌐</span><span class="li-tx"><b data-i18n="eacoLink1">项目官网</b><span>ucoingroup.github.io/earths-best-coin</span></span>
+      </a>
+      <a class="eaco-link" href="https://github.com/ucoingroup/eacoagent" target="_blank" rel="noopener">
+        <span class="li-ic">🤖</span><span class="li-tx"><b data-i18n="eacoLink2">EACO Agent</b><span>github.com/ucoingroup/eacoagent</span></span>
+      </a>
+      <a class="eaco-link" href="https://ucoingroup.github.io/good-books/" target="_blank" rel="noopener">
+        <span class="li-ic">📚</span><span class="li-tx"><b data-i18n="eacoLink3">好书计划</b><span>ucoingroup.github.io/good-books</span></span>
+      </a>
+      <a class="eaco-link" href="https://ucoingroup.github.io/eacoagent/solana-vanity.html" target="_blank" rel="noopener">
+        <span class="li-ic">✨</span><span class="li-tx"><b data-i18n="eacoLink4">Solana 个性地址</b><span>ucoingroup.github.io/eacoagent/solana-vanity</span></span>
+      </a>
+    </div>
+    <div class="eaco-sponsor">
+      <span class="lb" data-i18n="eacoSponsor">赞助本项目</span>
+      <span class="eaco-addr" id="eacoAddr">eaco8vQCjGcd9XXjApnxc5uosndgqoJgcoiHXHWpbyh</span>
+      <button class="copy-btn" id="copyAddr" data-i18n="eacoCopy">复制地址</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div data-i18n="footNote">内容参考网络并作校订：补全缺失编号 6「磷基生命」、修正重复编号 21 与「灵能体体生命」笔误，并将「电磁质生命」正名为「暗物质生命」。</div>
+    <div data-i18n="footTip">六种语言逐字可译 · 三种亚洲美学风格可切换 · 数据可导出供 EACO 使用</div>
+  </footer>
+</div>
+
+<script>
+/* ===== 工具：六语词典构造器 ===== */
+function T(zh,en,ja,ko,fr,es){return {zh,en,ja,ko,fr,es};}
+const LANGS=[
+  {code:'zh',name:'华语'},
+  {code:'en',name:'English'},
+  {code:'ja',name:'日本語'},
+  {code:'ko',name:'한국어'},
+  {code:'fr',name:'Français'},
+  {code:'es',name:'Español'}
+];
+
+/* ===== 界面文案（逐字可译） ===== */
+const UI={
+ brand:T('宇宙生命图鉴','Atlas of Cosmic Life','宇宙生命図鑑','우주 생명 도감','Atlas de la Vie Cosmique','Atlas de la Vida Cósmica'),
+ themeLabel:T('页面风格','Page Style','ページスタイル','페이지 스타일','Style de page','Estilo de página'),
+ langLabel:T('语言','Language','言語','언어','Langue','Idioma'),
+ export:T('导出 EACO 数据包','Export EACO Data','EACO データを書き出す','EACO 데이터 내보내기','Exporter les données EACO','Exportar datos EACO'),
+ title:T('宇宙生命图鉴','Atlas of Cosmic Life','宇宙生命図鑑','우주 생명 도감','Atlas de la Vie Cosmique','Atlas de la Vida Cósmica'),
+ subtitle:T('从地球村到宇宙尽头 · 生命形态全景猜想','From the Global Village to the Edge of the Universe · A Panorama of Life','地球村から宇宙の果てへ · 生命形態の全景推想','지구촌에서 우주 끝까지 · 생명 형태의 전경적 추론','Du Village Global aux Confins de l’Univers · Panorama des Formes de Vie','De la Aldea Global al Confín del Universo · Panorama de Formas de Vida'),
+ candidates:T('候选生命形态','Candidate Life Forms','候補生命形態','후보 생명 형태','Formes de vie candidates','Formas de vida candidatas'),
+ listTitle:T('22 种生命体','22 Life Forms','22種の生命体','22가지 생명체','22 Formes de Vie','22 Formas de Vida'),
+ listNote:T('从碳基、硅基到灵能体的生命形态猜想 · 编号与文字已校订完善','Speculative life forms from carbon and silicon to spirit-energy · numbering and text revised','炭素・ケイ素から霊エネルギーまでの生命形態推想 · 番号と本文を校訂','탄소·규소에서 영 에너지까지의 생명 형태 추론 · 번호와 문장 교정','Des formes de vie du carbone au silicium jusqu’à l’énergie spirituelle · texte révisé','Formas de vida del carbono al silicio hasta la energía espiritual · texto revisado'),
+ quote:T('生命未必只以碳和水为答案','Life is not necessarily answered only by carbon and water','生命は炭素と水だけが答えとは限らない','생명은 탄소와 물만이 답은 아니다','La vie ne se limite pas au carbone et à l’eau','La vida no se limita al carbono y al agua'),
+ faqTitle:T('常见问题 · 30 问','FAQ · 30 Questions','よくある質問 · 30問','자주 묻는 질문 · 30문항','FAQ · 30 questions','Preguntas frecuentes · 30'),
+ faqNote:T('点击展开答案 · 六语可译','Click to expand answers · available in six languages','クリックで回答を展開 · 6言語対応','클릭하여 답변 펼치기 · 6개 언어 지원','Cliquez pour déplier · six langues','Haga clic para expandir · seis idiomas'),
+ eacoOfficial:T('EACO · 社区官方基本信息','EACO · Official Community Information','EACO · コミュニティ公式情報','EACO · 커뮤니티 공식 정보','EACO · Informations officielles de la communauté','EACO · Información oficial de la comunidad'),
+ eacoTag:T('Solana 生态','Solana Ecosystem','Solana エコシステム','Solana 생태계','Écosystème Solana','Ecosistema Solana'),
+ eacoEquals:T('EACO = E · 地球最好币','EACO = E · Earth’s Best Coin','EACO = E · 地球最高のコイン','EACO = E · 지구 최고의 코인','EACO = E · La meilleure pièce de la Terre','EACO = E · La mejor moneda de la Tierra'),
+ eacoDesc:T('Solana 链上「地球最好的 AI + RWA + Web3 代币」','The best AI + RWA + Web3 token of Earth, on Solana','Solanaチェーン上の「地球最高のAI + RWA + Web3トークン」','Solana 체인의 ‘지구 최고의 AI + RWA + Web3 토큰’','Le meilleur token IA + RWA + Web3 de la Terre, sur Solana','El mejor token IA + RWA + Web3 de la Tierra, en Solana'),
+ eacoLink1:T('项目官网','Official Website','公式サイト','공식 웹사이트','Site officiel','Sitio oficial'),
+ eacoLink2:T('EACO Agent 智能体','EACO Agent','EACO エージェント','EACO 에이전트','Agent EACO','Agente EACO'),
+ eacoLink3:T('好书计划','Good Books','良書プロジェクト','좋은 책 프로젝트','Les bons livres','Buenos Libros'),
+ eacoLink4:T('Solana 个性地址','Solana Vanity Address','Solana バニティアドレス','Solana 밴티 주소','Adresse Solana Vanity','Dirección Solana Vanity'),
+ eacoSponsor:T('赞助本项目','Sponsor this project','このプロジェクトを支援','이 프로젝트 후원','Sponsoriser ce projet','Patrocinar este proyecto'),
+ eacoCopy:T('复制地址','Copy address','アドレスをコピー','주소 복사','Copier l’adresse','Copiar dirección'),
+ eacoCopied:T('已复制 ✓','Copied ✓','コピーしました ✓','복사됨 ✓','Copié ✓','Copiado ✓'),
+ eacoCopyFail:T('复制失败，请手动复制','Copy failed — please copy manually','コピーできませんでした。手動でコピーしてください','복사 실패 — 수동으로 복사하세요','Échec de la copie — veuillez copier manuellement','Error al copiar — cópielo manualmente'),
+ footNote:T('内容参考网络并作校订：补全缺失编号 6「磷基生命」、修正重复编号 21 与「灵能体体生命」笔误，并将「电磁质生命」正名为「暗物质生命」。','Revised with reference to online sources: added missing No.6 “Phosphorus-based Life”, fixed duplicate No.21 and the typo “Spirit-body-body Life”, and renamed “Electromagnetic-mass Life” to “Dark Matter Life”.','ネットの情報を参考に校訂：欠番6「リン基生命」を補い、重複した21と「霊能体体生命」の誤記を修正し、「電磁質生命」を「ダークマター生命」に正名しました。','온라인 자료를 참고해 교정: 누락된 6번 「인 기반 생명」 보완, 중복 21번과 「영능체체 생명」 오타 수정, 「전자기질 생명」을 「암흑물질 생명」으로 바로잡음.','Révisé à partir de sources en ligne : ajout du n°6 « Vie phosphorée », correction du n°21 dupliqué et de la faute « Vie énergétique-spirituelle-spirituelle », et renommage en « Vie de matière noire ».','Revisado con referencia a fuentes en línea: se añadió el n.º 6 «Vida basada en fósforo», se corrigió el n.º 21 duplicado y el error «Vida espiritual-corporal-corporal», y se renombró como «Vida de materia oscura».'),
+ footTip:T('六种语言逐字可译 · 三种亚洲美学风格可切换 · 数据可导出供 EACO 使用','Six languages fully translatable · three Asian aesthetic styles · data exportable for EACO','6言語の逐語翻訳に対応 · 3つのアジア美様式を切替可能 · EACO用データ書き出し対応','6개 언어 완전 번역 · 3가지 아시아 미학 스타일 전환 · EACO용 데이터 내보내기 지원','Six langues entièrement traduisibles · trois styles esthétiques asiatiques · données exportables pour EACO','Seis idiomas totalmente traducibles · tres estilos estéticos asiáticos · datos exportables para EACO'),
+ searchPh:T('搜索生命体名称或描述…','Search life forms…','生命体を検索…','생명체 검색…','Rechercher une forme de vie…','Buscar formas de vida…'),
+ empty:T('没有匹配的生命体，试试其他关键词。','No matching life forms. Try another keyword.','該当する生命体がありません。別のキーワードをお試しください。','일치하는 생명체가 없습니다. 다른 검색어를 입력하세요.','Aucune forme de vie correspondante. Essayez un autre mot-clé.','No hay formas de vida coincidentes. Pruebe otra palabra.'),
+ cat_all:T('全部','All','すべて','전체','Tout','Todos'),
+ cat_chem:T('元素基类','Element-based','元素基盤','원소 기반','À base d’éléments','Basadas en elementos'),
+ cat_matter:T('物质介质类','Matter & Medium','物質媒質','물질 매개','Matière & Milieu','Materia y Medio'),
+ cat_energy:T('能量信息类','Energy & Information','エネルギー情報','에너지 정보','Énergie & Information','Energía e Información'),
+ cat_cosmic:T('宇观时空类','Cosmic & Temporal','宇宙時間','우주 시간','Cosmique & Temporel','Cósmicas y Temporales'),
+ cat_spirit:T('灵能类','Spiritual','霊能','영능','Spirituel','Espiritual'),
+ theme_ink:T('墨韵东方','Ink & Gold','墨韻東方','묵운 동방','Encre & Or','Tinta y Oro'),
+ theme_wabi:T('侘寂和风','Wabi-sabi','侘寂和風','와비사비','Wabi-sabi','Wabi-sabi'),
+ theme_cyber:T('星穹赛博','Cyber Cosmic','星穹サイバー','성궁 사이버','Cyber Cosmique','Ciber Cósmico')
+};
+
+/* ===== 四个尺度 ===== */
+const SCALES=[
+ {
+  id:'earth',icon:'🌍',
+  name:T('地球村','Global Village','地球村','지구촌','Village Global','Aldea Global'),
+  en:T('EARTH','EARTH','EARTH','EARTH','TERRE','TIERRA'),
+  desc:T('已知生命的摇篮，碳基生命与水构建的蓝色家园。从深海热泉到强辐射荒漠，生命以惊人的韧性定义着「活着」的边界。','The cradle of known life — a blue home built of carbon and water. From deep-sea vents to radiation deserts, life defines the boundaries of “alive” with astonishing resilience.','既知生命のゆりかご、炭素と水が築く青い故郷。深海熱泉から強放射線の荒野まで、生命は驚くべき粘り強さで「生きる」境界を定義する。','알려진 생명의 요람, 탄소와 물이 만든 푸른 고향. 심해 열수공부터 강한 방사선 사막까지, 생명은 놀라운 회복력으로 ‘삶’의 경계를 정의한다.','Le berceau de la vie connue — une demeure bleue faite de carbone et d’eau. Des sources hydrothermales aux déserts irradiés, la vie définit les frontières du « vivant ».','La cuna de la vida conocida — un hogar azul hecho de carbono y agua. Desde fuentes hidrotermales hasta desiertos radiactivos, la vida define los límites de «estar vivo».'),
+  highlights:[
+   {ic:'🌋',name:T('深海热泉生命','Hydrothermal Vent Life','深海熱泉生命','심해 열수공 생명','Vie des sources hydrothermales','Vida de fuentes hidrotermales'),desc:T('不依赖阳光，以化能合成构建独立生态系统','Chemosynthesis independent of sunlight','太陽光に依存せず化学合成で生態系を構築','태양광 없이 화학 합성으로 생태계 구축','Écosystème chimiosynthétique sans lumière','Ecosistema quimiosintético sin luz')},
+   {ic:'☢️',name:T('耐辐射微生物','Radio-resistant Microbes','放射線耐性微生物','방사선 내성 미생물','Microbes radiorésistants','Microbios radiarresistentes'),desc:T('在强辐射与真空中仍能修复受损的 DNA','Repairs damaged DNA under radiation and vacuum','強放射線と真空でも損傷DNAを修復','방사선과 진공에서도 손상된 DNA 복구','Répare l’ADN sous radiation et vide','Repara el ADN bajo radiación y vacío')},
+   {ic:'🧂',name:T('极端嗜盐菌','Extreme Halophiles','極度好塩菌','극한 호염균','Halophiles extrêmes','Halófilos extremos'),desc:T('在高盐湖泊与盐壳中繁盛的古老生命','Ancient life thriving in hypersaline lakes','高塩湖と塩殻で繁盛する古い生命','고염 호수와 소금 껍질에서 번성하는 고대 생명','Vie ancienne prospérant dans les lacs hypersalés','Vida antigua que prospera en lagos hipersalinos')},
+   {ic:'🤖',name:T('数字生命','Digital Life','デジタル生命','디지털 생명','Vie numérique','Vida digital'),desc:T('以算法与数据为载体的新型存在形态','New existence carried by algorithms and data','アルゴリズムとデータを担い手とする新存在','알고리즘과 데이터를 매개로 한 새로운 존재','Nouvelle existence portée par algorithmes et données','Nueva existencia soportada por algoritmos y datos')}
+  ]
+ },
+ {
+  id:'solar',icon:'🪐',
+  name:T('太阳系','Solar System','太陽系','태양계','Système Solaire','Sistema Solar'),
+  en:T('SOLAR SYSTEM','SOLAR SYSTEM','SOLAR SYSTEM','SOLAR SYSTEM','SYSTÈME SOLAIRE','SISTEMA SOLAR'),
+  desc:T('冰下海洋与甲烷湖泊，太阳系内的宜居边疆。液态水、有机分子与能量梯度，让火星、欧罗巴与土卫六成为最令人期待的生命实验室。','Subglacial oceans and methane lakes — the habitable frontier. Liquid water, organics and energy gradients make Mars, Europa and Titan the most promising life laboratories.','氷下の海とメタンの湖、太陽系の居住可能な開拓地。液体水・有機分子・エネルギー勾配が火星、エウロパ、タイタンを期待の生命実験室にする。','빙하 아래 바다와 메탄 호수, 태양계의 거주 가능 개척지. 액체 수분·유기 분자·에너지 구배가 화성·유로파·타이탄을 유망한 생명 실험실로 만든다.','Océans sous glace et lacs de méthane — la frontière habitable. Eau liquide, molécules organiques et gradients d’énergie font de Mars, Europe et Titan des laboratoires prometteurs.','Océanos bajo hielo y lagos de metano — la frontera habitable. Agua líquida, moléculas orgánicas y gradientes de energía hacen de Marte, Europa y Titán laboratorios prometedores.'),
+  highlights:[
+   {ic:'🔴',name:T('火星地下卤水生命','Martian Brine Life','火星地下塩水生命','화성 지하 염수 생명','Vie des saumures martiennes','Vida de salmueras marcianas'),desc:T('远古河床与地下咸水层的潜在微生物','Potential microbes in ancient riverbeds and brines','古代河床と地下塩水層の潜在微生物','고대 하상과 지하 염수층의 잠재 미생물','Microbes potentiels dans lits et saumures anciens','Microbios potenciales en lechos y salmueras antiguas')},
+   {ic:'🧊',name:T('木卫二冰下海洋','Europa’s Subglacial Ocean','エウロパ氷下海洋','유로파 빙하 아래 바다','Océan sous-glaciaire d’Europe','Océano subglacial de Europa'),desc:T('冰壳之下可能藏着比地球更深的全球海洋','A global ocean deeper than Earth’s beneath the ice','氷の下に地球より深い全球海洋が存在する可能性','얼음 아래 지구보다 깊은 전 지구 바다 가능성','Un océan global plus profond que celui de la Terre','Un océano global más profundo que el terrestre')},
+   {ic:'💦',name:T('土卫二热液喷口','Enceladus Hydrothermal Vents','エンケラドス熱水噴出孔','엔셀라두스 열수공','Sources hydrothermales d’Encelade','Fuentes hidrotermales de Encélado'),desc:T('羽流中检出有机分子与氢气，具备生命能量源','Plumes reveal organics and hydrogen — an energy source','プルームから有機分子と水素を検出、生命のエネルギー源','플룸에서 유기 분자와 수소 검출, 생명 에너지 원천','Panaches révèlent organiques et hydrogène — source d’énergie','Plumas revelan orgánicos e hidrógeno — fuente de energía')},
+   {ic:'🟠',name:T('土卫六甲烷湖泊','Titan’s Methane Lakes','タイタンのメタン湖','타이탄의 메탄 호수','Lacs de méthane de Titan','Lagos de metano de Titán'),desc:T('以液态甲烷为溶剂的低温生命候选地','Cold world where liquid methane could be life’s solvent','液体メタンを溶媒とする低温生命の候補地','액체 메탄을 용매로 하는 저온 생명 후보지','Monde froid où le méthane liquide sert de solvant','Mundo frío donde el metano líquido es disolvente')}
+  ]
+ },
+ {
+  id:'galaxy',icon:'🌌',
+  name:T('银河系','Milky Way','銀河系','은하계','Voie Lactée','Vía Láctea'),
+  en:T('GALAXY','GALAXY','GALAXY','GALAXY','GALAXIE','GALAXIA'),
+  desc:T('数千亿颗恒星，系外行星上的化学多样性。从硅基到氨基生命，从流浪行星到戴森球文明，银河系是生命可能性的巨大实验场。','Hundreds of billions of stars and chemical diversity on exoplanets. From silicon to ammonia life, rogue planets to Dyson spheres — the galaxy is a vast laboratory of possibility.','数千億の星と系外惑星の化学的多様性。ケイ素基からアンモニア生命、流浪惑星からダイソン球文明まで、銀河は可能性の巨大実験場だ。','수천억 개의 별과 외계 행성의 화학적 다양성. 규소 기반에서 암모니아 생명, 떠도는 행성에서 다이슨 구 문명까지, 은하는 가능성의 거대 실험장이다.','Des centaines de milliards d’étoiles et une diversité chimique sur les exoplanètes. Du silicium à l’ammoniac, des planètes errantes aux sphères de Dyson — la galaxie est un immense laboratoire.','Cientos de miles de millones de estrellas y diversidad química en exoplanetas. Del silicio al amoníaco, de planetas errantes a esferas de Dyson — la galaxia es un enorme laboratorio.'),
+  highlights:[
+   {ic:'🪐',name:T('系外行星生物圈','Exoplanet Biospheres','系外惑星生物圏','외계 행성 생물권','Biosphères exoplanétaires','Biosferas exoplanetarias'),desc:T('凌日光谱中搜寻氧气、甲烷与水汽的生物标记','Biosignatures of oxygen, methane and water in transit spectra','通過スペクトルで酸素・メタン・水蒸気の生物兆候を探す','통과 스펙트럼에서 산소·메탄·수증기 생물 징후 탐색','Biosignatures d’oxygène, méthane et vapeur dans les spectres','Firmas biológicas de oxígeno, metano y vapor en espectros')},
+   {ic:'🌑',name:T('流浪行星生命','Rogue Planet Life','流浪惑星生命','떠도는 행성 생명','Vie des planètes errantes','Vida de planetas errantes'),desc:T('不绕恒星、靠内部余热维持液态海洋的孤独世界','Worlds drifting without a star, keeping oceans warm from within','恒星を持たず内部熱で海洋を保つ孤独な世界','항성 없이 내부 열로 바다를 유지하는 고독한 세계','Mondes errants gardant des océans par chaleur interne','Mundos errantes con océanos por calor interno')},
+   {ic:'🛰️',name:T('戴森球文明','Dyson Sphere Civilization','ダイソン球文明','다이슨 구 문명','Civilisation de la sphère de Dyson','Civilización de la Esfera de Dyson'),desc:T('包裹恒星获取全部能量的 II 型文明','Type II civilization harnessing a star’s total output','恒星を包み全エネルギーを得るII型文明','항성을 감싸 모든 에너지를 얻는 II형 문명','Civilisation de type II captant toute l’énergie stellaire','Civilización tipo II que capta toda la energía estelar')},
+   {ic:'🦠',name:T('星际尘埃微生物','Interstellar Dust Microbes','星間塵微生物','성간 먼지 미생물','Microbes de la poussière interstellaire','Microbios del polvo interestelar'),desc:T('随星云漂移、在宇宙射线中休眠的微小生命','Tiny life drifting with nebulae, dormant in cosmic rays','星雲と共に漂い宇宙線で休眠する微小生命','성운과 함께 떠다니며 우주선에서 휴면하는 미소 생명','Micro-vie dérivant avec les nébuleuses, en dormance','Microvida que deriva con nebulosas en letargo')}
+  ]
+ },
+ {
+  id:'universe',icon:'✨',
+  name:T('宇宙','Universe','宇宙','우주','Univers','Universo'),
+  en:T('UNIVERSE','UNIVERSE','UNIVERSE','UNIVERSE','UNIVERS','UNIVERSO'),
+  desc:T('超越物质的信息与能量，生命形态的终极想象。当生命不再依赖碳、水甚至物质本身，时间、空间与灵能都可能成为它的载体。','Information and energy beyond matter — the ultimate imagination of life. When life no longer needs carbon, water or even matter, time, space and spirit may become its vessel.','物質を超えた情報とエネルギー、生命形態の究極の想像。炭素・水・物質自体を離れ、時間・空間・霊能がその担い手になる。','물질을 넘어선 정보와 에너지, 생명 형태의 궁극적 상상. 탄소·물·물질 자체를 벗어나 시간·공간·영 에너지가 그 그릇이 된다.','Information et énergie au-delà de la matière — l’ultime imaginaire. Quand la vie n’a plus besoin de carbone, d’eau ni de matière, temps, espace et esprit deviennent son vaisseau.','Información y energía más allá de la materia — la imaginación última. Cuando la vida no necesita carbono, agua ni materia, el tiempo, el espacio y el espíritu son su vehículo.'),
+  highlights:[
+   {ic:'🌑',name:T('暗物质生命','Dark Matter Life','ダークマター生命','암흑물질 생명','Vie de matière noire','Vida de materia oscura'),desc:T('由暗物质构成，几乎不与普通物质交互','Made of dark matter, barely interacting with ordinary matter','ダークマターで構成され通常物質とほぼ動力しない','암흑물질로 구성되어 일반 물질과 거의 상호작용하지 않음','Constituée de matière noire, interagissant à peine','Compuesta de materia oscura, apenas interactúa')},
+   {ic:'⏳',name:T('时间相位生命','Temporal Phase Life','時間位相生命','시간 위상 생명','Vie à phase temporelle','Vida de fase temporal'),desc:T('跨时序存在，空间形态不固定','Existing across timelines with unstable spatial form','時系列を越え空間形態は不定','시간 축을 넘어 공간 형태가 불안정','Hors du temps linéaire, forme spatiale instable','Fuera del tiempo lineal, forma espacial inestable')},
+   {ic:'🌌',name:T('星云聚合生命','Nebula Aggregated Life','星雲集合生命','성운 집합 생명','Vie nébuleuse agglomérée','Vida agregada nebulosa'),desc:T('由尘埃与气体凝聚而成的星系级巨型生命','Galaxy-scale giant condensed from dust and gas','塵とガスが凝集した銀河規模の巨大生命','먼지와 가스가 응집된 은하 규모 거대 생명','Géant à l’échelle galactique condensé de poussière','Gigante a escala galáctica condensado de polvo')},
+   {ic:'🔮',name:T('灵能体生命','Spirit-Energy Being','霊能体生命','영능체 생명','Être d’énergie spirituelle','Ser de energía espiritual'),desc:T('以纯粹灵能凝聚成型的仙灵体基础','Foundation of immortal beings condensed from pure spirit energy','純粋な霊エネルギーで凝集した仙霊体の基礎','순수 영 에너지로 응축된 선령체의 기초','Base des immortels condensée d’énergie spirituelle','Base de los inmortales condensada de energía espiritual')}
+  ]
+ }
+];
+
+/* ===== 22种生命体（已校订完善） ===== */
+const CATS=['all','chem','matter','energy','cosmic','spirit'];
+const LIFE=[
+ {n:1,ic:'🧬',cat:'chem',name:T('碳基生命','Carbon-based Life','炭素基生命','탄소 기반 생명','Vie carbonée','Vida carbonada'),desc:T('以碳元素为骨架，水为溶剂，地球主流生命','Carbon skeleton, water solvent — the dominant life on Earth','炭素を骨格とし水を溶媒とする、地球の主流生命','탄소를 골격으로 물을 용매로 하는 지구의 주류 생명','Squelette de carbone, solvant aqueux — la vie dominante sur Terre','Esqueleto de carbono, disolvente agua — la vida dominante en la Tierra')},
+ {n:2,ic:'🪨',cat:'chem',name:T('硅基生命','Silicon-based Life','ケイ素基生命','규소 기반 생명','Vie silicatée','Vida basada en silicio'),desc:T('硅搭建大分子链，适配高温干旱星球','Silicon macromolecular chains, suited to hot arid worlds','ケイ素が高分子鎖を構築、高温乾燥惑星に適応','규소가 고분자 사슬을 구축, 고온 건조 행성에 적응','Chaînes macromoléculaires de silicium, adaptées aux mondes arides','Cadenas macromoleculares de silicio, adaptadas a mundos áridos')},
+ {n:3,ic:'⚛️',cat:'chem',name:T('硼基生命','Boron-based Life','ホウ素基生命','붕소 기반 생명','Vie borée','Vida basada en boro'),desc:T('硼构建多支链分子，耐强辐射环境','Boron branched molecules, resistant to intense radiation','ホウ素が分岐分子を構築、強放射線環境に耐える','붕소가 가지형 분자를 구축, 강한 방사선에 견딤','Molécules ramifiées de bore, résistantes aux radiations','Moléculas ramificadas de boro, resistentes a radiación')},
+ {n:4,ic:'🔶',cat:'chem',name:T('锗基生命','Germanium-based Life','ゲルマニウム基生命','게르마늄 기반 생명','Vie germanée','Vida basada en germanio'),desc:T('碳同族元素，高温下形成复杂结构','Carbon-group element forming complex structures at high heat','炭素同族元素、高温で複雑構造を形成','탄소 동족 원소, 고온에서 복잡한 구조 형성','Élément du groupe du carbone, structures complexes à chaud','Elemento del grupo del carbono, estructuras complejas al calor')},
+ {n:5,ic:'🌋',cat:'chem',name:T('硫基生命','Sulfur-based Life','硫黄基生命','황 기반 생명','Vie sulfurée','Vida basada en azufre'),desc:T('以液态硫为介质，活跃于火山高温星球','Liquid sulfur medium, active on volcanic hot worlds','液体硫黄を媒質とし火山性高温惑星で活動','액체 황을 매개로 화산 고온 행성에서 활동','Milieu de soufre liquide, actif sur planètes volcaniques','Medio de azufre líquido, activo en planetas volcánicos')},
+ {n:6,ic:'💠',cat:'chem',name:T('磷基生命','Phosphorus-based Life','リン基生命','인 기반 생명','Vie phosphorée','Vida basada en fósforo'),desc:T('以磷链构建分子，耐高温高压的深海与地幔环境','Phosphorus chains, thriving in hot high-pressure oceans and mantles','リン鎖で分子を構築、高温高圧の深海やマントルに生息','인 사슬로 분자를 구축, 고온 고압 심해와 맨틀에 서식','Chaînes de phosphore, prospérant en océans et manteaux chauds','Cadenas de fósforo, prosperando en océanos y mantos calientes'),new:true},
+ {n:7,ic:'🔩',cat:'matter',name:T('金属生命','Metallic Life','金属生命','금속 생명','Vie métallique','Vida metálica'),desc:T('金属离子聚合，躯体能够流动变形','Aggregated metal ions, bodies that flow and reshape','金属イオンが凝集し躯体が流動変形する','금속 이온이 응집해 몸체가 흐르고 변형됨','Ions métalliques agrégés, corps fluides et déformables','Iones metálicos agregados, cuerpos fluidos y deformables')},
+ {n:8,ic:'💎',cat:'matter',name:T('晶体生命','Crystalline Life','結晶生命','결정 생명','Vie cristalline','Vida cristalina'),desc:T('依靠晶格传递信息，以光能、应力代谢','Information via crystal lattice, metabolizing light and stress','結晶格子で情報を伝達、光と応力で代謝','격자를 통해 정보를 전달, 빛과 응력으로 대사','Information par réseau cristallin, métabolisme lumineux','Información por red cristalina, metabolismo luminoso')},
+ {n:9,ic:'⚡',cat:'energy',name:T('等离子生命','Plasma Life','プラズマ生命','플라스마 생명','Vie plasmatique','Vida de plasma'),desc:T('恒星内部等离子涡流形成的能量生命','Energy life formed by plasma vortices inside stars','恒星内部のプラズマ渦から生まれるエネルギー生命','항성 내부 플라스마 소용돌이로 형성된 에너지 생명','Vie énergétique née de tourbillons de plasma stellaires','Vida energética nacida de remolinos de plasma estelar')},
+ {n:10,ic:'🧲',cat:'energy',name:T('磁场生命','Magnetic Field Life','磁場生命','자기장 생명','Vie magnétique','Vida de campo magnético'),desc:T('依托磁场结构存续，没有固定实体','Existing through magnetic fields, without fixed form','磁場構造に依存して存在し固定した実体を持たない','자기장 구조에 의존해 존재하며 고정된 실체가 없음','Subsistant via champs magnétiques, sans forme fixe','Existiendo mediante campos magnéticos, sin forma fija')},
+ {n:11,ic:'📡',cat:'energy',name:T('电磁波生命','Electromagnetic Wave Life','電磁波生命','전자파 생명','Vie ondulatoire','Vida de ondas electromagnéticas'),desc:T('纯波形信息生命，可在真空传播','Pure waveform information life, propagating in vacuum','純粋な波形情報生命、真空中を伝播','순수 파형 정보 생명, 진공에서 전파','Vie informationnelle en ondes pures, dans le vide','Vida informativa de ondas puras, en el vacío')},
+ {n:12,ic:'🌑',cat:'energy',name:T('暗物质生命','Dark Matter Life','ダークマター生命','암흑물질 생명','Vie de matière noire','Vida de materia oscura'),desc:T('由暗物质构成，很难和普通物质交互','Composed of dark matter, barely interacting with ordinary matter','ダークマターで構成され通常物質とはほぼ相互作用しない','암흑물질로 구성되어 일반 물질과 거의 상호작용하지 않음','Composée de matière noire, interagissant à peine avec la matière','Compuesta de materia oscura, apenas interactúa con la materia'),fixed:true},
+ {n:13,ic:'☢️',cat:'matter',name:T('反物质生命','Antimatter Life','反物質生命','반물질 생명','Vie d’antimatière','Vida de antimateria'),desc:T('反粒子组成，接触普通物质即湮灭','Made of antiparticles, annihilating on contact with ordinary matter','反粒子で構成され通常物質と接触すると消滅','반입자로 구성되어 일반 물질과 접촉 시 소멸','Faite d’antiparticules, s’annihilant au contact de la matière','Hecha de antipartículas, se aniquila al contacto con materia')},
+ {n:14,ic:'💧',cat:'matter',name:T('氨介质生命','Ammonia-based Life','アンモニア媒質生命','암모니아 매개 생명','Vie à solvant ammoniacal','Vida basada en amoníaco'),desc:T('液态氨替代水，作为生命活动溶剂','Liquid ammonia replacing water as life’s solvent','液体アンモニアが水の代わりに生命の溶媒となる','액체 암모니아가 물 대신 생명의 용매가 됨','L’ammoniac liquide remplace l’eau comme solvant','El amoníaco líquido sustituye al agua como disolvente')},
+ {n:15,ic:'🪐',cat:'matter',name:T('甲烷介质生命','Methane-based Life','メタン媒質生命','메탄 매개 생명','Vie à solvant méthanique','Vida basada en metano'),desc:T('液态甲烷为溶剂，适配土卫六类低温世界','Liquid methane solvent, suited to Titan-like cold worlds','液体メタンを溶媒としタイタンのような低温世界に適応','액체 메탄을 용매로 타이탄 같은 저온 세계에 적응','Solvant de méthane liquide, adapté aux mondes type Titan','Disolvente de metano líquido, adaptado a mundos tipo Titán')},
+ {n:16,ic:'🌊',cat:'matter',name:T('氢介质生命','Hydrogen-medium Life','水素媒質生命','수소 매개 생명','Vie en hydrogène liquide','Vida en medio de hidrógeno'),desc:T('生存在巨行星深处液态氢环境','Dwelling in liquid hydrogen deep within gas giants','巨大惑星深部の液体水素環境に生息','가스 행성 심부의 액체 수소 환경에 서식','Vivant dans l’hydrogène liquide des géantes gazeuses','Viviendo en hidrógeno líquido en gigantes gaseosas')},
+ {n:17,ic:'🔥',cat:'matter',name:T('氟化硅酮生命','Fluorosilicon Life','フッ化ケイ素生命','불화규소 생명','Vie fluorosilicone','Vida fluorosiliconada'),desc:T('高温稳定，经典科幻设想的高温生命','Thermally stable — classic sci-fi vision of hot life','高温で安定、古典SFが想定する高温生命','고온에서 안정, 고전 SF가 상상한 고온 생명','Thermiquement stable — vision classique de la SF','Térmicamente estable — visión clásica de la ciencia ficción')},
+ {n:18,ic:'🌫️',cat:'energy',name:T('虚空信息生命','Void Information Life','虚空情報生命','허공 정보 생명','Vie d’information du vide','Vida de información del vacío'),desc:T('纯粹信息流，不依靠物质载体','Pure information flow, requiring no material carrier','純粋な情報の流れ、物質的な担い手を必要としない','순수 정보의 흐름, 물질적 매개체가 필요 없음','Flux d’information pure, sans support matériel','Flujo de información pura, sin soporte material')},
+ {n:19,ic:'🌌',cat:'cosmic',name:T('星云聚合生命','Nebula Aggregated Life','星雲集合生命','성운 집합 생명','Vie nébuleuse','Vida agregada nebulosa'),desc:T('星云尘埃气体凝聚而成的巨型生命','Giant life condensed from nebular dust and gas','星雲の塵とガスが凝集してできた巨大生命','성운의 먼지와 가스가 응집된 거대 생명','Vie géante condensée de poussières et gaz nébulaires','Vida gigante condensada de polvo y gas nebuloso')},
+ {n:20,ic:'✨',cat:'cosmic',name:T('中子简并生命','Neutron Degenerate Life','中性子縮退生命','중성자 축퇴 생명','Vie dégénérée de neutrons','Vida degenerada de neutrones'),desc:T('中子星表层高密度物质演化的生命','Life evolved from dense matter on neutron star surfaces','中性子星表層の高密度物質から進化した生命','중성자별 표층의 고밀도 물질에서 진화한 생명','Vie issue de la matière dense des étoiles à neutrons','Vida evolucionada de materia densa de estrellas de neutrones')},
+ {n:21,ic:'⏳',cat:'cosmic',name:T('时间相位生命','Temporal Phase Life','時間位相生命','시간 위상 생명','Vie à phase temporelle','Vida de fase temporal'),desc:T('跨时序存在，空间形态不固定','Existing across timelines, with unstable spatial form','時系列を越えて存在し空間形態は不定','시간 축을 넘어 존재하며 공간 형태가 불안정','Existant hors du temps linéaire, forme spatiale instable','Existiendo fuera del tiempo lineal, forma espacial inestable'),fixed:true},
+ {n:22,ic:'🔮',cat:'spirit',name:T('灵能体生命','Spirit-Energy Being','霊能体生命','영능체 생명','Être d’énergie spirituelle','Ser de energía espiritual'),desc:T('仙灵体基础，以纯粹灵能凝聚成型','Foundation of immortal beings, condensed from pure spirit energy','仙霊体の基礎、純粋な霊エネルギーで凝集形成','선령체의 기초, 순수 영 에너지로 응축 형성','Base des immortels, condensée d’énergie spirituelle pure','Base de los inmortales, condensada de energía espiritual pura'),spotlight:true,fixed:true}
+];
+
+/* ===== 常见问答 30 则（六语） ===== */
+const FAQ=[
+ {q:T('什么是「宇宙生命图鉴」专题？','What is the “Atlas of Cosmic Life”?','「宇宙生命図鑑」特集とは？','‘우주 생명 도감’ 특집이란?','Qu’est-ce que l’« Atlas de la Vie Cosmique » ?','¿Qué es el «Atlas de la Vida Cósmica»?'),
+  a:T('从地球村出发，逐级走向太阳系、银河系与宇宙，系统梳理生命形态可能性的图文专题。','An illustrated atlas starting from the Global Village and moving outward through the Solar System, Galaxy and Universe to map possible forms of life.','地球村から太陽系・銀河系・宇宙へと段階的に広がり、生命形態の可能性を体系的に整理した図解特集。','지구촌에서 시작해 태양계·은하계·우주로 확장하며 생명 형태의 가능성을 체계적으로 정리한 도감 특집.','Un atlas illustré qui part du Village Global et remonte le Système Solaire, la Galaxie et l’Univers pour cartographier les formes de vie possibles.','Un atlas ilustrado que parte de la Aldea Global y recorre el Sistema Solar, la Galaxia y el Universo para mapear posibles formas de vida.')},
+ {q:T('为什么生命未必只以碳和水为答案？','Why isn’t life necessarily based only on carbon and water?','なぜ生命は炭素と水だけが答えとは限らないのか？','왜 생명은 탄소와 물만이 답은 아닌가?','Pourquoi la vie ne se limite-t-elle pas au carbone et à l’eau ?','¿Por qué la vida no se limita al carbono y al agua?'),
+  a:T('碳和水只是地球生命的方案。不同温度、压力与溶剂条件下，其他元素和介质同样可能形成复杂结构。','Carbon and water are only Earth’s solution. Under other temperatures, pressures and solvents, other elements and media may also form complex structures.','炭素と水は地球生命の一方案にすぎない。異なる温度・圧力・溶媒下では他の元素や媒質でも複雑構造が生じうる。','탄소와 물은 지구 생명의 한 방안일 뿐이다. 다른 온도·압력·용매에서는 다른 원소와 매개체도 복잡한 구조를 만들 수 있다.','Carbone et eau ne sont que la solution de la Terre. Sous d’autres conditions, d’autres éléments et milieux peuvent former des structures complexes.','El carbono y el agua son solo la solución de la Tierra. Bajo otras condiciones, otros elementos y medios pueden formar estructuras complejas.')},
+ {q:T('专题涵盖哪四个尺度层级？','What are the four scales covered?','特集はどの四つのスケールを扱う？','특집은 네 가지 척도를 다루나?','Quelles sont les quatre échelles couvertes ?','¿Cuáles son las cuatro escalas?'),
+  a:T('地球村、太阳系、银河系、宇宙，从近到远逐级展开。','Global Village, Solar System, Galaxy and Universe — from near to far.','地球村・太陽系・銀河系・宇宙を近から遠へ展開する。','지구촌·태양계·은하계·우주를 가까운 곳에서 먼 곳으로 전개한다.','Village Global, Système Solaire, Galaxie et Univers, du plus proche au plus lointain.','Aldea Global, Sistema Solar, Galaxia y Universo, de lo más cercano a lo más lejano.')},
+ {q:T('地球村有哪些代表性生命形态？','What representative life forms exist on Earth?','地球村の代表的な生命形態は？','지구촌의 대표적 생명 형태는?','Quelles formes de vie représentatives sur Terre ?','¿Qué formas de vida representativas hay en la Tierra?'),
+  a:T('碳基生命、深海热泉生态、耐辐射微生物、极端嗜盐菌，以及以算法为载体的数字生命。','Carbon-based life, hydrothermal vents, radio-resistant microbes, extreme halophiles and algorithm-based digital life.','炭素基生命、深海熱泉生態、放射線耐性微生物、極度好塩菌、デジタル生命。','탄소 기반 생명, 심해 열수공, 방사선 내성 미생물, 극한 호염균, 디지털 생명.','Vie carbonée, sources hydrothermales, microbes radiorésistants, halophiles et vie numérique.','Vida carbonada, fuentes hidrotermales, microbios radiarresistentes, halófilos y vida digital.')},
+ {q:T('太阳系中哪些天体最受关注？','Which solar system bodies draw the most attention?','太陽系で注目される天体は？','태양계에서 주목되는 천체는?','Quels corps du système solaire attirent l’attention ?','¿Qué cuerpos del Sistema Solar atraen más atención?'),
+  a:T('火星的地下卤水、木卫二的冰下海洋、土卫二的热液喷口，以及土卫六的甲烷湖泊。','Martian brines, Europa’s subglacial ocean, Enceladus’ hydrothermal vents and Titan’s methane lakes.','火星の地下塩水、エウロパの氷下海洋、エンケラドスの熱水噴出孔、タイタンのメタン湖。','화성 지하 염수, 유로파 빙하 아래 바다, 엔셀라두스 열수공, 타이탄의 메탄 호수.','Saumures martiennes, océan d’Europe, sources d’Encelade et lacs de méthane de Titan.','Salmueras marcianas, océano de Europa, fuentes de Encélado y lagos de metano de Titán.')},
+ {q:T('为什么木卫二可能有生命？','Why might Europa harbor life?','なぜエウロパに生命がいる可能性があるのか？','유로파에 생명이 있을 가능성이 있는 이유는?','Pourquoi Europe pourrait-elle abriter la vie ?','¿Por qué Europa podría albergar vida?'),
+  a:T('冰壳之下可能存在比地球海洋更深、水量更大的全球海洋，具备液态水与能量来源。','A global ocean deeper and larger than Earth’s may lie beneath the ice, with liquid water and energy sources.','氷の下に地球より深く量大な全球海洋があり、液体水とエネルギー源が存在する可能性。','얼음 아래 지구보다 깊고 큰 전 지구 바다가 있어 액체 수분과 에너지 원천이 있을 수 있다.','Un océan global plus profond que celui de la Terre pourrait exister sous la glace, avec eau et énergie.','Un océano global más profundo que el terrestre podría estar bajo el hielo, con agua y energía.')},
+ {q:T('土卫六的甲烷湖泊意味着什么？','What do Titan’s methane lakes imply?','タイタンのメタン湖は何を意味する？','타이탄의 메탄 호수는 무엇을 의미하나?','Que signifient les lacs de méthane de Titan ?','¿Qué implican los lagos de metano de Titán?'),
+  a:T('它提供了液态甲烷作为替代溶剂的天然实验室，是甲烷介质生命最经典的候选地。','It is a natural lab where liquid methane acts as an alternative solvent — the classic candidate for methane-based life.','液体メタンを代替溶媒とする天然の実験室で、メタン基生命の代表的候補地。','액체 메탄을 대체 용매로 하는 천연 실험실로, 메탄 기반 생명의 대표 후보지.','Un laboratoire naturel où le méthane liquide sert de solvant alternatif — candidat classique de vie méthanique.','Un laboratorio natural donde el metano líquido es disolvente alternativo — candidato clásico de vida metánica.')},
+ {q:T('银河系中的生命可能性有哪些？','What life possibilities exist in the Galaxy?','銀河系の生命の可能性は？','은하계의 생명 가능성은?','Quelles possibilités de vie dans la Galaxie ?','¿Qué posibilidades de vida hay en la Galaxia?'),
+  a:T('系外行星生物圈、流浪行星的地下海洋、星际尘埃微生物，以及戴森球式的 II 型文明。','Exoplanet biospheres, subsurface oceans of rogue planets, interstellar dust microbes and Type II Dyson civilizations.','系外惑星の生物圏、流浪惑星の地下海洋、星間塵微生物、ダイソン球型II型文明。','외계 행성 생물권, 떠도는 행성의 지하 바다, 성간 먼지 미생물, 다이슨 구형 II형 문명.','Biosphères exoplanétaires, océans des planètes errantes, microbes interstellaires et civilisations de type II.','Biosferas exoplanetarias, océanos de planetas errantes, microbios interestelares y civilizaciones tipo II.')},
+ {q:T('什么是碳基生命？','What is carbon-based life?','炭素基生命とは？','탄소 기반 생명이란?','Qu’est-ce que la vie carbonée ?','¿Qué es la vida carbonada?'),
+  a:T('以碳为分子骨架、以水为溶剂的生命，是地球已知生命的唯一实证形式。','Life with a carbon molecular skeleton and water as solvent — the only confirmed form of life on Earth.','炭素を骨格とし水を溶媒とする生命で、地球の既知生命で唯一実証された形。','탄소를 골격으로 물을 용매로 하는 생명으로, 지구已知 생명의 유일한 실증 형태.','Vie à squelette carboné et solvant aqueux — seule forme confirmée de vie sur Terre.','Vida con esqueleto de carbono y agua como disolvente — única forma confirmada en la Tierra.')},
+ {q:T('什么是硅基生命？','What is silicon-based life?','ケイ素基生命とは？','규소 기반 생명이란?','Qu’est-ce que la vie silicatée ?','¿Qué es la vida basada en silicio?'),
+  a:T('以硅搭建大分子链的生命，常被设想适应高温干旱环境，但化学稳定性仍是难点。','Life built on silicon macromolecular chains, often imagined for hot arid worlds, though chemical stability remains a challenge.','ケイ素で高分子鎖を構築する生命。高温乾燥環境への適応が想定されるが化学安定性が課題。','규소 고분자 사슬로 이뤄진 생명. 고온 건조 환경 적응이 상상되지만 화학적 안정성이 과제.','Vie à chaînes de silicium, imaginée pour mondes chauds et secs, mais la stabilité chimique reste un défi.','Vida con cadenas de silicio, imaginada para mundos cálidos y secos, aunque la estabilidad química es un reto.')},
+ {q:T('硫基生命活跃于什么环境？','Where does sulfur-based life thrive?','硫黄基生命はどこで活動する？','황 기반 생명은 어디에서 활동하나?','Où prospère la vie sulfurée ?','¿Dónde prospera la vida basada en azufre?'),
+  a:T('以液态硫为介质，适合火山活动频繁的高温星球。','Using liquid sulfur as a medium, suited to hot planets with frequent volcanism.','液体硫黄を媒質とし、火山活動が活発な高温惑星に適する。','액체 황을 매개로 화산 활동이 활발한 고온 행성에 적합.','Avec le soufre liquide comme milieu, adaptée aux planètes chaudes et volcaniques.','Con azufre líquido como medio, adaptada a planetas calientes y volcánicos.')},
+ {q:T('磷基生命为何是本专题新增项？','Why is phosphorus-based life newly added?','なぜリン基生命が追加されたのか？','인 기반 생명이 왜 새로 추가됐나?','Pourquoi la vie phosphorée est-elle un ajout ?','¿Por qué se añadió la vida basada en fósforo?'),
+  a:T('网络资料编号跳过 6，本专题补全为「磷基生命」，设定为耐高温高压深海与地幔环境的生命。','Online sources skipped No.6; this atlas restores it as “phosphorus-based life”, suited to hot high-pressure oceans and mantles.','ネットの資料で欠番だった6を「リン基生命」として補い、高温高圧の深海やマントル環境の生命と設定した。','온라인 자료에서 빠진 6번을 ‘인 기반 생명’으로 보완해 고온 고압 심해와 맨틀 환경의 생명으로 설정했다.','Les sources en ligne sautaient le n°6 ; l’atlas le rétablit en « vie phosphorée », adaptée aux océans et manteaux chauds.','Las fuentes en línea saltaron el n.º 6; el atlas lo restaura como «vida basada en fósforo», adaptada a océanos y mantos calientes.')},
+ {q:T('金属生命如何流动变形？','How does metallic life flow and reshape?','金属生命はどう流動変形する？','금속 생명은 어떻게 흐르고 변형하나?','Comment la vie métallique s’écoule-t-elle ?','¿Cómo fluye y se deforma la vida metálica?'),
+  a:T('由金属离子聚合而成，躯体可像液态金属一样流动并改变形状。','Formed by aggregated metal ions, its body can flow and change shape like liquid metal.','金属イオンの凝集でできた躯体が、液体金属のように流動し形を変える。','금속 이온이 응집된 몸체가 액체 금속처럼 흐르며 모양을 바꾼다.','Issue d’ions métalliques agrégés, son corps s’écoule et change de forme comme un métal liquide.','Formada por iones metálicos agregados, su cuerpo fluye y cambia de forma como un metal líquido.')},
+ {q:T('晶体生命如何传递信息与代谢？','How do crystalline beings transmit information and metabolize?','結晶生命は情報伝達と代謝をどう行う？','결정 생명은 정보 전달과 대사를 어떻게 하나?','Comment les êtres cristallins transmettent-ils l’information ?','¿Cómo transmiten información y metabolizan los seres cristalinos?'),
+  a:T('依靠晶格振动传递信息，并以光能和机械应力作为代谢能量来源。','Information travels through lattice vibrations, with light and mechanical stress as metabolic energy.','結晶格子の振動で情報を伝え、光と応力を代謝エネルギーとする。','격자 진동으로 정보를 전달하고 빛과 응력을 대사 에너지로 삼는다.','L’information circule par vibrations du réseau, avec lumière et contrainte comme énergie.','La información viaja por vibraciones de red, con luz y esfuerzo como energía metabólica.')},
+ {q:T('等离子生命如何形成？','How does plasma life form?','プラズマ生命はどう生まれる？','플라스마 생명은 어떻게 형성되나?','Comment naît la vie plasmatique ?','¿Cómo se forma la vida de plasma?'),
+  a:T('被认为是恒星内部等离子涡流中涌现的能量形态生命。','Thought to be energy-based life emerging from plasma vortices inside stars.','恒星内部のプラズマ渦から生まれるエネルギー形態の生命と考えられる。','항성 내부 플라스마 소용돌이에서 생긴 에너지 형태의 생명으로 여겨진다.','Une vie énergétique issue des tourbillons de plasma au cœur des étoiles.','Vida energética que surge de remolinos de plasma dentro de las estrellas.')},
+ {q:T('磁场生命有固定实体吗？','Does magnetic-field life have a fixed body?','磁場生命に固定した実体はある？','자기장 생명에 고정된 실체가 있나?','La vie magnétique a-t-elle un corps fixe ?','¿Tiene cuerpo fijo la vida de campo magnético?'),
+  a:T('没有。它依托磁场结构存续，本身不具固定形态。','No. It persists through magnetic field structures and has no fixed form of its own.','ない。磁場構造に依存して存在し、固定した実体を持たない。','없다. 자기장 구조에 의존해 존재하며 고정된 실체가 없다.','Non. Elle subsiste via des structures magnétiques, sans forme fixe.','No. Subsiste mediante estructuras magnéticas, sin forma fija.')},
+ {q:T('电磁波生命能在真空传播吗？','Can electromagnetic-wave life propagate in vacuum?','電磁波生命は真空で伝播できる？','전자파 생명은 진공에서 전파되나?','La vie ondulatoire peut-elle se propager dans le vide ?','¿Puede propagarse en el vacío la vida de ondas?'),
+  a:T('可以。它是纯波形信息生命，理论上能以电磁波形式在真空中传播。','Yes. As pure waveform information life, it could in theory travel through vacuum as electromagnetic waves.','可能。波形情報そのものの生命で、理論上は電磁波として真空を伝播できる。','가능하다. 순수 파형 정보 생명으로 이론상 전자파로 진공에서 전파된다.','Oui. Vie informationnelle en ondes pures, elle pourrait voyager dans le vide sous forme d’ondes.','Sí. Como vida informativa de ondas puras, podría viajar en el vacío en forma de ondas.')},
+ {q:T('暗物质生命为何难以观测？','Why is dark matter life hard to observe?','なぜダークマター生命は観測が難しい？','암흑물질 생명은 왜 관측이 어려운가?','Pourquoi la vie de matière noire est-elle difficile à observer ?','¿Por qué es difícil observar la vida de materia oscura?'),
+  a:T('因为暗物质几乎不与普通物质交互，无法用常规电磁手段直接探测。','Because dark matter barely interacts with ordinary matter, it cannot be detected by conventional electromagnetic means.','ダークマターは通常物質とほぼ相互作用せず、通常の電磁手段では直接検出できない。','암흑물질은 일반 물질과 거의 상호작용하지 않아 일반 전자기 수단으로 직접 탐지할 수 없다.','La matière noire interagit à peine avec la matière ordinaire, échappant aux détecteurs électromagnétiques.','La materia oscura apenas interactúa con la materia ordinaria y escapa a los detectores electromagnéticos.')},
+ {q:T('反物质生命有什么危险？','What danger does antimatter life pose?','反物質生命の危険性は？','반물질 생명의 위험성은?','Quel danger représente la vie d’antimatière ?','¿Qué peligro representa la vida de antimateria?'),
+  a:T('它由反粒子构成，一旦接触普通物质便会湮灭并释放巨大能量。','Made of antiparticles, it annihilates on contact with ordinary matter, releasing enormous energy.','反粒子でできており、通常物質に触れると消滅して膨大なエネルギーを放出する。','반입자로 이뤄져 일반 물질과 접촉하면 소멸하며 엄청난 에너지를 방출한다.','Faite d’antiparticules, elle s’annihile au contact de la matière en libérant une énergie énorme.','Hecha de antipartículas, se aniquila al contacto con materia y libera enorme energía.')},
+ {q:T('氨介质生命用什么替代水？','What replaces water in ammonia-based life?','アンモニア基生命は水の代わりに何を使う？','암모니아 기반 생명은 물 대신 무엇을 쓰나?','Qu’est-ce qui remplace l’eau chez la vie ammoniacale ?','¿Qué sustituye al agua en la vida basada en amoníaco?'),
+  a:T('用液态氨替代水作为生命活动溶剂，适合低温环境。','Liquid ammonia replaces water as the solvent of life, suited to cold environments.','液体アンモニアが水の代わりに生命の溶媒となり、低温環境に適する。','액체 암모니아가 물 대신 생명의 용매가 되어 저온 환경에 적합.','L’ammoniac liquide remplace l’eau comme solvant, adapté aux environnements froids.','El amoníaco líquido sustituye al agua como disolvente, adaptado a entornos fríos.')},
+ {q:T('甲烷介质生命适合什么世界？','What worlds suit methane-based life?','メタン基生命に適した世界は？','메탄 기반 생명에 적합한 세계는?','Quels mondes conviennent à la vie méthanique ?','¿Qué mundos convienen a la vida basada en metano?'),
+  a:T('适合土卫六那样拥有液态甲烷湖泊的极低温世界。','Extremely cold worlds like Titan, with lakes of liquid methane.','タイタンのように液体メタンの湖を持つ極低温世界。','타이탄처럼 액체 메탄 호수가 있는 극저온 세계.','Les mondes très froids comme Titan, avec des lacs de méthane liquide.','Mundos muy fríos como Titán, con lagos de metano líquido.')},
+ {q:T('氢介质生命生活在哪里？','Where does hydrogen-medium life dwell?','水素媒質生命はどこに住む？','수소 매개 생명은 어디에 사나?','Où vit la vie en milieu hydrogéné ?','¿Dónde vive la vida en medio de hidrógeno?'),
+  a:T('被认为生活在巨行星深处的液态氢环境中。','Thought to dwell in liquid hydrogen deep inside gas giants.','巨大惑星の深部にある液体水素環境に生息すると考えられる。','가스 행성 심부의 액체 수소 환경에 서식한다고 여겨진다.','On la suppose installée dans l’hydrogène liquide au cœur des géantes gazeuses.','Se cree que habita el hidrógeno líquido en el interior de gigantes gaseosas.')},
+ {q:T('氟化硅酮生命为何耐高温？','Why is fluorosilicon life heat-resistant?','フッ化ケイ素生命はなぜ耐高温性か？','불화규소 생명은 왜 고온에 강한가?','Pourquoi la vie fluorosilicone résiste-t-elle à la chaleur ?','¿Por qué resiste el calor la vida fluorosiliconada?'),
+  a:T('氟—硅键结构稳定，高温下不易分解，是经典科幻中的高温生命设想。','Stable fluorine–silicon bonds resist decomposition at high heat — a classic sci-fi vision of hot life.','フッ素—ケイ素結合が安定で高温でも分解しにくく、古典SFの高温生命発想。','불—규소 결합이 안정해 고온에서도 분해되지 않아 고전 SF의 고온 생명 발상.','Les liaisons fluor-silicium stables résistent à la chaleur — vision classique de la SF.','Los enlaces flúor-silicio estables resisten el calor — visión clásica de la ciencia ficción.')},
+ {q:T('虚空信息生命需要物质载体吗？','Does void information life need a material carrier?','虚空情報生命に物質の担い手は必要？','허공 정보 생명에 물질 매개체가 필요한가?','La vie d’information du vide a-t-elle besoin d’un support ?','¿Necesita soporte material la vida de información del vacío?'),
+  a:T('不需要。它是纯粹的信息流，可以脱离物质载体存在。','No. It is pure information flow and can exist without any material carrier.','不要。純粋な情報の流れで、物質的な担い手を離れて存在できる。','필요 없다. 순수 정보의 흐름으로 물질 매개체 없이 존재할 수 있다.','Non. C’est un flux d’information pure, sans support matériel.','No. Es un flujo de información pura, sin soporte material.')},
+ {q:T('中子简并生命依赖什么环境？','What environment does neutron-degenerate life depend on?','中性子縮退生命はどんな環境に依存する？','중성자 축퇴 생명은 어떤 환경에 의존하나?','De quel environnement dépend la vie neutronique ?','¿De qué entorno depende la vida degenerada de neutrones?'),
+  a:T('依赖中子星表层的高密度简并物质环境。','The high-density degenerate matter on the surface of neutron stars.','中性子星表層の高密度縮退物質環境。','중성자별 표층의 고밀도 축퇴 물질 환경.','La matière dégénérée et dense à la surface des étoiles à neutrons.','La materia degenerada y densa en la superficie de estrellas de neutrones.')},
+ {q:T('时间相位生命为什么「跨时序」？','Why is temporal phase life “across timelines”?','時間位相生命が「時系列を越える」理由は？','시간 위상 생명이 ‘시간을 넘는’ 이유는?','Pourquoi la vie à phase temporelle est-elle « hors du temps » ?','¿Por qué la vida de fase temporal está «fuera del tiempo»?'),
+  a:T('因为它在时间轴上并非线性存在，空间形态也不固定。','Because it does not exist linearly on the timeline and its spatial form is unstable.','時間軸上で線形に存在せず、空間形態も不定だから。','시간 축 위에서 선형으로 존재하지 않고 공간 형태도 불안정하기 때문.','Parce qu’elle n’existe pas de façon linéaire dans le temps et que sa forme spatiale est instable.','Porque no existe de forma lineal en el tiempo y su forma espacial es inestable.')},
+ {q:T('灵能体生命是什么？','What is a spirit-energy being?','霊能体生命とは？','영능체 생명이란?','Qu’est-ce qu’un être d’énergie spirituelle ?','¿Qué es un ser de energía espiritual?'),
+  a:T('以纯粹灵能凝聚成型的存在，被视为仙灵体的基础，属于最富想象力的猜想。','A being condensed from pure spiritual energy, seen as the basis of immortal forms — the most imaginative conjecture.','純粋な霊エネルギーで凝集した存在で、仙霊体の基礎とされ、最も想像力豊かな推想。','순수 영 에너지로 응축된 존재로 선령체의 기초이며 가장 상상력이 풍부한 추론.','Un être condensé d’énergie spirituelle pure, base des formes immortelles — la conjecture la plus imaginative.','Un ser condensado de energía espiritual pura, base de los seres inmortales — la conjetura más imaginativa.')},
+ {q:T('22 种生命体如何分类？','How are the 22 life forms categorized?','22種の生命体はどう分類される？','22가지 생명체는 어떻게 분류되나?','Comment les 22 formes de vie sont-elles classées ?','¿Cómo se clasifican las 22 formas de vida?'),
+  a:T('分为元素基、物质介质、能量信息、宇观时空与灵能五大类，可用页面筛选按钮查看。','Into five groups: element-based, matter & medium, energy & information, cosmic & temporal, and spiritual — use the filter buttons.','元素基盤・物質媒質・エネルギー情報・宇宙時間・霊能の五類に分け、フィルタで閲覧できる。','원소 기반·물질 매개·에너지 정보·우주 시간·영능 다섯 부류로 나뉘며 필터로 볼 수 있다.','En cinq groupes : éléments, matière & milieu, énergie & information, cosmique & temporel, spirituel — via les filtres.','En cinco grupos: elementos, materia y medio, energía e información, cósmicas y temporales, espiritual —usando los filtros.')},
+ {q:T('什么是 EACO？','What is EACO?','EACO とは？','EACO란?','Qu’est-ce que EACO ?','¿Qué es EACO?'),
+  a:T('EACO 即 Earth’s Best Coin（地球最好币），是 Solana 链上主打 AI + RWA + Web3 的社区代币。','EACO stands for Earth’s Best Coin, a community token on Solana focused on AI + RWA + Web3.','EACO は Earth’s Best Coin（地球最好币）で、AI + RWA + Web3 を掲げる Solana 上のコミュニティトークン。','EACO는 Earth’s Best Coin(지구 최고의 코인)으로, AI + RWA + Web3를 표방하는 Solana 체인 커뮤니티 토큰.','EACO signifie Earth’s Best Coin, un token communautaire sur Solana centré sur l’IA + RWA + Web3.','EACO significa Earth’s Best Coin, un token comunitario en Solana centrado en IA + RWA + Web3.')},
+ {q:T('在哪里查看 EACO 官方资料与赞助方式？','Where can I find EACO’s official info and sponsorship details?','EACO の公式情報とスポンサ方法はどこで見られる？','EACO 공식 정보와 후원 방법은 어디에서 보나?','Où trouver les infos officielles et le parrainage EACO ?','¿Dónde ver la información oficial y el patrocinio de EACO?'),
+  a:T('页面底部「EACO · 社区官方基本信息」区块列出官网、Agent 仓库、好书计划、Solana 个性地址及赞助地址，地址可一键复制。','The bottom “EACO · Official Community Information” section lists the website, Agent repo, Good Books, Solana Vanity and sponsor address — copyable in one click.','ページ下部の「EACO · コミュニティ公式情報」に公式サイト、Agent リポジトリ、良書プロジェクト、Solana バニティ、スポンサ住所を掲載し、アドレスはワンクリックでコピー可能。','페이지 하단 ‘EACO · 커뮤니티 공식 정보’에 공식 사이트, Agent 저장소, 좋은 책, Solana 밴티, 후원 주소가 있으며 원클릭 복사 가능.','La section basse « EACO · Informations officielles » liste le site, le dépôt Agent, les bons livres, Solana Vanity et l’adresse de parrainage, copiable en un clic.','La sección inferior «EACO · Información oficial» enumera el sitio, el repositorio Agent, Buenos Libros, Solana Vanity y la dirección de patrocinio, copiable con un clic.')}
+];
+
+/* ===== 渲染逻辑 ===== */
+let curLang='zh', curTheme='ink', curScale='earth', curCat='all';
+const L=(obj)=> (obj && obj[curLang]) ? obj[curLang] : (obj ? obj.zh : '');
+
+function renderLangs(){
+  document.getElementById('langs').innerHTML=LANGS.map(l=>
+    `<button class="pill ${l.code===curLang?'on':''}" data-lang="${l.code}">${l.name}</button>`).join('');
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{curLang=b.dataset.lang;render();});
+}
+function renderCatFilters(){
+  document.getElementById('catFilters').innerHTML=CATS.map(c=>
+    `<button class="pill ${c===curCat?'on':''}" data-cat="${c}">${L(UI['cat_'+c])}</button>`).join('');
+  document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{curCat=b.dataset.cat;renderLife();renderCatFilters();});
+}
+function renderScaleTabs(){
+  document.getElementById('scaleTabs').innerHTML=SCALES.map(s=>
+    `<button class="scale-tab ${s.id===curScale?'on':''}" data-scale="${s.id}">
+       <span class="ic">${s.icon}</span><span class="nm">${L(s.name)}</span>
+       <span class="en">${L(s.en)}</span></button>`).join('');
+  document.querySelectorAll('[data-scale]').forEach(b=>b.onclick=()=>{curScale=b.dataset.scale;renderScale();renderScaleTabs();});
+}
+function renderScale(){
+  const s=SCALES.find(x=>x.id===curScale);
+  document.getElementById('scaleName').textContent=L(s.name);
+  document.getElementById('scaleEn').textContent=L(s.en);
+  document.getElementById('scaleDesc').textContent=L(s.desc);
+  document.getElementById('highlights').innerHTML=s.highlights.map((h,i)=>
+    `<article class="hl-card"><span class="idx">0${i+1}</span><span class="ic">${h.ic}</span>
+       <h3>${L(h.name)}</h3><p>${L(h.desc)}</p></article>`).join('');
+}
+function renderLife(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  const list=LIFE.filter(x=>{
+    const catOk=curCat==='all'||x.cat===curCat;
+    const qOk=!q||L(x.name).toLowerCase().includes(q)||L(x.desc).toLowerCase().includes(q);
+    return catOk&&qOk;
+  });
+  const grid=document.getElementById('lifeGrid');
+  const empty=document.getElementById('empty');
+  if(!list.length){grid.innerHTML='';empty.hidden=false;empty.textContent=L(UI.empty);return;}
+  empty.hidden=true;
+  grid.innerHTML=list.map(x=>
+    `<article class="life-card ${x.spotlight?'spotlight':''}">
+       <span class="life-num">${String(x.n).padStart(2,'0')}</span>
+       <span class="life-ic">${x.ic}</span>
+       <div class="life-body">
+         <h3>${L(x.name)}<span class="life-cat">${L(UI['cat_'+x.cat])}</span>${x.new?'<span class="life-cat">NEW</span>':''}</h3>
+         <p>${L(x.desc)}</p>
+       </div>
+     </article>`).join('');
+}
+function renderStatic(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.dataset.i18n;
+    if(UI[k]) el.textContent=L(UI[k]);
+  });
+  document.getElementById('search').placeholder=L(UI.searchPh);
+}
+const faqOpen=new Set();
+function renderFAQ(){
+  const grid=document.getElementById('faqGrid');
+  grid.innerHTML=FAQ.map((x,i)=>
+    `<details class="faq-item" data-i="${i}" ${faqOpen.has(i)?'open':''}>
+       <summary><span class="faq-n">${String(i+1).padStart(2,'0')}</span><span class="faq-q">${L(x.q)}</span><span class="faq-arrow">＋</span></summary>
+       <div class="faq-a">${L(x.a)}</div>
+     </details>`).join('');
+  grid.querySelectorAll('details').forEach(d=>{
+    d.ontoggle=()=>{const i=+d.dataset.i;d.open?faqOpen.add(i):faqOpen.delete(i);};
+  });
+}
+function render(){
+  document.documentElement.lang=curLang;
+  renderStatic();renderLangs();renderCatFilters();renderScaleTabs();renderScale();renderLife();renderFAQ();
+}
+
+/* 主题切换 */
+document.querySelectorAll('[data-theme-btn]').forEach(b=>b.onclick=()=>{
+  curTheme=b.dataset.themeBtn;
+  document.body.dataset.theme=curTheme;
+  document.querySelectorAll('[data-theme-btn]').forEach(x=>x.classList.toggle('on',x===b));
+});
+
+/* 搜索 */
+document.getElementById('search').addEventListener('input',renderLife);
+
+/* 复制赞助地址 */
+document.getElementById('copyAddr').onclick=async()=>{
+  const addr=document.getElementById('eacoAddr').textContent.trim();
+  const btn=document.getElementById('copyAddr');
+  try{
+    if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(addr);}
+    else{const ta=document.createElement('textarea');ta.value=addr;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+    btn.textContent=L(UI.eacoCopied);
+    setTimeout(()=>btn.textContent=L(UI.eacoCopy),1800);
+  }catch(e){
+    btn.textContent=L(UI.eacoCopyFail);
+    setTimeout(()=>btn.textContent=L(UI.eacoCopy),2600);
+  }
+};
+
+/* EACO 官方资料（供导出） */
+const EACO_INFO={
+  name:'EACO',fullName:"Earth's Best Coin",tagline:'EACO = E',cnName:'地球最好币',
+  description:'Solana 链上「地球最好的 AI + RWA + Web3 代币」',
+  links:[
+    {name:'项目官网',url:'https://ucoingroup.github.io/earths-best-coin/'},
+    {name:'EACO Agent',url:'https://github.com/ucoingroup/eacoagent'},
+    {name:'Good Books',url:'https://ucoingroup.github.io/good-books/'},
+    {name:'Solana Vanity',url:'https://ucoingroup.github.io/eacoagent/solana-vanity.html'}
+  ],
+  sponsorAddress:'eaco8vQCjGcd9XXjApnxc5uosndgqoJgcoiHXHWpbyh'
+};
+
+/* 导出 EACO 数据包 */
+document.getElementById('exportBtn').onclick=()=>{
+  const data={
+    meta:{title:L(UI.title),version:'1.0',languages:LANGS.map(l=>l.code),theme:curTheme,
+          note:L(UI.footNote),generated:new Date().toISOString()},
+    eaco:EACO_INFO,
+    scales:SCALES,
+    lifeForms:LIFE,
+    faq:FAQ,
+    ui:UI
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='cosmic-life-atlas-eaco.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+render();
+</script>
+</body>
+</html>
