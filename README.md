@@ -9,6 +9,8 @@ https://ucoingroup.github.io/eacoagent/eaco2024e.html
 
 https://ucoingroup.github.io/eacoagent/solana-vanity.html
 
+https://ucoingroup.github.io/e/crowdfunding2025.html
+
 # eaco CA: 
 
 DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH
