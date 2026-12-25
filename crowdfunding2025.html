@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EACO · Institutional RWA & Private Placement Brief</title>
+<style>
+  :root{
+    --bg:#07120d;
+    --bg2:#0c1f16;
+    --card:#10291d;
+    --card2:#153827;
+    --line:rgba(126,231,171,.22);
+    --text:#eefaf2;
+    --muted:#a9c8b5;
+    --green:#58d68d;
+    --green2:#a8f0c3;
+    --gold:#e8c87a;
+    --red:#ff9b8a;
+    --shadow:0 24px 70px rgba(0,0,0,.35);
+    --radius:24px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:Inter,"Noto Sans SC","Noto Sans JP","Noto Sans Thai","Noto Sans Arabic","Arial",sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at 12% 0%,rgba(88,214,141,.18),transparent 34%),
+      radial-gradient(circle at 92% 12%,rgba(232,200,122,.12),transparent 30%),
+      linear-gradient(180deg,var(--bg),#050b08 100%);
+    line-height:1.68;
+  }
+  body[dir="rtl"]{font-family:"Noto Sans Arabic","Tahoma",sans-serif}
+  a{color:var(--green2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:min(1180px,calc(100% - 32px));margin:0 auto}
+  header{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(18px);
+    background:rgba(7,18,13,.82);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:16px;padding:13px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.04em}
+  .mark{
+    width:38px;height:38px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--green),#16824d);color:#06130c;
+    box-shadow:0 10px 30px rgba(88,214,141,.25);
+  }
+  .brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.12em}
+  .spacer{flex:1}
+  select{
+    border:1px solid var(--line);background:#0d2418;color:var(--text);
+    border-radius:999px;padding:9px 13px;outline:none;cursor:pointer;
+  }
+  .navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+  .navlinks a{color:var(--muted)}
+  .navlinks a:hover{color:var(--green2);text-decoration:none}
+  .hero{padding:78px 0 44px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:-220px -160px auto auto;width:620px;height:620px;
+    background:conic-gradient(from 180deg,rgba(88,214,141,.08),rgba(232,200,122,.08),transparent 55%);
+    border-radius:50%;filter:blur(8px);pointer-events:none;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
+    background:rgba(88,214,141,.08);color:var(--green2);border-radius:999px;
+    padding:7px 13px;font-size:13px;margin-bottom:22px;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 18px var(--green)}
+  h1{font-size:clamp(34px,5vw,62px);line-height:1.08;margin:0 0 18px;letter-spacing:-.04em}
+  h1 span{color:var(--green2)}
+  .lead{max-width:880px;color:var(--muted);font-size:clamp(16px,2vw,20px);margin:0 0 28px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 10px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:999px;padding:13px 20px;font-weight:800;border:1px solid transparent;
+    transition:.2s transform,.2s border-color,.2s background;
+  }
+  .btn:hover{transform:translateY(-2px);text-decoration:none}
+  .primary{background:linear-gradient(135deg,var(--green),#22a65f);color:#06130c}
+  .ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.035)}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:42px}
+  .metric,.card{
+    background:linear-gradient(180deg,rgba(21,56,39,.92),rgba(13,35,24,.92));
+    border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  }
+  .metric{padding:20px}
+  .metric b{display:block;font-size:24px;color:var(--green2);margin-bottom:5px}
+  .metric span{color:var(--muted);font-size:13px}
+  section{padding:58px 0}
+  .section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px;flex-wrap:wrap}
+  h2{font-size:clamp(25px,3.2vw,38px);line-height:1.18;margin:0 0 10px;letter-spacing:-.02em}
+  .section-head p{color:var(--muted);max-width:760px;margin:0}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{padding:24px}
+  .card h3{margin:0 0 10px;font-size:20px;color:#fff}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .tag{display:inline-block;font-size:12px;color:var(--green2);background:rgba(88,214,141,.1);border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin-bottom:14px}
+  .region-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .region{
+    background:linear-gradient(180deg,rgba(21,56,39,.96),rgba(10,28,19,.96));
+    border:1px solid var(--line);border-radius:22px;padding:22px;position:relative;overflow:hidden;
+  }
+  .region::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(88,214,141,.08)}
+  .region-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+  .region h3{margin:0;font-size:21px}
+  .city{color:var(--green2);font-weight:800;font-size:14px;margin:3px 0 12px}
+  .region p{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{font-size:12px;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.03)}
+  .pill.gold{color:var(--gold);border-color:rgba(232,200,122,.25);background:rgba(232,200,122,.08)}
+  table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:rgba(10,28,19,.7)}
+  th,td{padding:14px 15px;text-align:left;border-bottom:1px solid rgba(126,231,171,.12);vertical-align:top;font-size:14px}
+  th{background:rgba(88,214,141,.1);color:var(--green2);font-weight:900}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:900;color:#fff;white-space:nowrap}
+  .table-scroll{overflow-x:auto;border-radius:18px}
+  .notice{
+    border:1px solid rgba(255,155,138,.28);background:rgba(255,155,138,.08);
+    border-radius:22px;padding:22px;color:#ffe2dc;
+  }
+  .notice h3{margin-top:0;color:#ffc7bc}
+  .notice ul{margin-bottom:0;padding-inline-start:20px}
+  .checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .check{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:18px;padding:17px}
+  .check i{font-style:normal;color:var(--green);font-weight:900}
+  .check b{display:block;margin-bottom:4px}
+  .check span{color:var(--muted);font-size:13.5px}
+  .faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  details.faq{
+    background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:18px;
+    padding:0 18px;overflow:hidden;
+  }
+  details.faq summary{
+    cursor:pointer;list-style:none;padding:17px 0;font-weight:900;color:#fff;
+    display:flex;gap:12px;align-items:flex-start;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{
+    content:"+";margin-inline-start:auto;color:var(--green2);font-size:22px;line-height:1;
+  }
+  details.faq[open] summary::after{content:"−"}
+  details.faq .answer{padding:0 0 18px;color:var(--muted);font-size:14px}
+  .roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .phase{
+    position:relative;background:linear-gradient(180deg,rgba(21,56,39,.95),rgba(10,28,19,.95));
+    border:1px solid var(--line);border-radius:20px;padding:20px;
+  }
+  .phase .num{
+    display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;
+    background:rgba(88,214,141,.14);color:var(--green2);font-weight:900;margin-bottom:12px;
+  }
+  .phase h3{font-size:17px;margin:0 0 8px}
+  .phase p{color:var(--muted);font-size:13.5px;margin:0}
+  .links-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .link-card{display:block;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--text)}
+  .link-card:hover{border-color:rgba(168,240,195,.55);text-decoration:none;background:rgba(88,214,141,.08)}
+  .link-card b{display:block;margin-bottom:6px;color:var(--green2)}
+  .link-card span{color:var(--muted);font-size:13px;word-break:break-all}
+  .contract{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    word-break:break-all;background:#06120c;border:1px solid var(--line);
+    border-radius:14px;padding:14px;color:var(--green2);font-size:13px;
+  }
+  .copy-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .small-btn{border:1px solid var(--line);background:#123524;color:var(--text);border-radius:999px;padding:8px 13px;cursor:pointer;font-weight:800}
+  .small-btn:hover{background:#1a4a32}
+  footer{border-top:1px solid var(--line);padding:34px 0 54px;color:var(--muted);font-size:13px}
+  .footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+    opacity:0;pointer-events:none;background:#143827;border:1px solid var(--line);
+    color:var(--green2);padding:12px 18px;border-radius:999px;box-shadow:var(--shadow);
+    transition:.25s;z-index:50;font-weight:800;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(max-width:860px){
+    .metrics,.grid,.checklist,.region-grid,.faq-grid,.roadmap,.links-grid{grid-template-columns:1fr}
+    .navlinks{display:none}
+    .hero{padding-top:48px}
+  }
+  /* Theme 2: 东方鎏金 · Oriental Gold */
+  body[data-theme="oriental"]{
+    --bg:#120b07;
+    --bg2:#21140c;
+    --card:#24150d;
+    --card2:#352114;
+    --line:rgba(232,196,122,.28);
+    --text:#fff8e9;
+    --muted:#d7c29c;
+    --green:#d9ad58;
+    --green2:#f3d995;
+    --gold:#f0c76d;
+    --red:#ffb08a;
+    --shadow:0 26px 80px rgba(0,0,0,.48);
+    background:
+      radial-gradient(circle at 10% 0%,rgba(217,173,88,.22),transparent 34%),
+      radial-gradient(circle at 92% 8%,rgba(151,45,32,.18),transparent 31%),
+      linear-gradient(180deg,#170d08,#090503 100%);
+  }
+  body[data-theme="oriental"]::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.18;
+    background-image:
+      repeating-linear-gradient(45deg,rgba(240,199,109,.08) 0 1px,transparent 1px 18px),
+      repeating-linear-gradient(-45deg,rgba(240,199,109,.06) 0 1px,transparent 1px 18px);
+    mask-image:linear-gradient(to bottom,black,transparent 72%);
+  }
+  body[data-theme="oriental"] header{background:rgba(18,11,7,.86)}
+  body[data-theme="oriental"] .mark{
+    background:linear-gradient(135deg,#f5d98d,#a66a28);color:#211207;
+    box-shadow:0 10px 30px rgba(240,199,109,.24);
+  }
+  body[data-theme="oriental"] .hero::before{
+    background:
+      radial-gradient(circle at center,rgba(240,199,109,.2),transparent 42%),
+      conic-gradient(from 220deg,rgba(240,199,109,.16),transparent 30%,rgba(178,57,42,.12),transparent 68%);
+  }
+  body[data-theme="oriental"] h1 span,
+  body[data-theme="oriental"] .metric b,
+  body[data-theme="oriental"] .city,
+  body[data-theme="oriental"] .link-card b,
+  body[data-theme="oriental"] th,
+  body[data-theme="oriental"] .tag,
+  body[data-theme="oriental"] .badge,
+  body[data-theme="oriental"] details.faq summary::after{color:var(--green2)}
+  body[data-theme="oriental"] .card,
+  body[data-theme="oriental"] .region,
+  body[data-theme="oriental"] .phase,
+  body[data-theme="oriental"] table{
+    background:
+      linear-gradient(180deg,rgba(53,33,20,.94),rgba(25,15,9,.96)),
+      radial-gradient(circle at top right,rgba(240,199,109,.12),transparent 46%);
+  }
+  body[data-theme="oriental"] .primary{background:linear-gradient(135deg,#f4d78c,#b7792f);color:#1f1206}
+  body[data-theme="oriental"] .btn.ghost,
+  body[data-theme="oriental"] .small-btn,
+  body[data-theme="oriental"] select{background:rgba(255,244,214,.055)}
+  body[data-theme="oriental"] .badge,.tag,.pill{background:rgba(240,199,109,.08)}
+  body[data-theme="oriental"] .region::after{background:radial-gradient(circle,rgba(240,199,109,.18),transparent 70%)}
+  body[data-theme="oriental"] .contract{background:#100906;color:#f0d591;border-color:rgba(240,199,109,.25)}
+  body[data-theme="oriental"] .notice{background:rgba(180,65,42,.1);border-color:rgba(255,176,138,.3);color:#ffe6d6}
+  body[data-theme="oriental"] .notice h3{color:#ffd0b8}
+  body[data-theme="oriental"] .toast{background:#2b190e;color:#f4d78c}
+
+  /* Theme 3: 亚洲山水琉璃 · Jade Mountain */
+  body[data-theme="jade"]{
+    --bg:#06171b;
+    --bg2:#0a2529;
+    --card:#0d2b30;
+    --card2:#123c42;
+    --line:rgba(139,232,219,.24);
+    --text:#edfffc;
+    --muted:#a9d0cc;
+    --green:#55d6c2;
+    --green2:#a7f3e8;
+    --gold:#e9d79a;
+    --red:#ff9f91;
+    --shadow:0 24px 74px rgba(0,0,0,.38);
+    background:
+      radial-gradient(circle at 12% 0%,rgba(85,214,194,.18),transparent 34%),
+      radial-gradient(circle at 88% 8%,rgba(105,154,255,.16),transparent 32%),
+      linear-gradient(180deg,#082126,#041013 100%);
+  }
+  body[data-theme="jade"]::before{
+    content:"";position:fixed;left:0;right:0;bottom:0;height:42vh;pointer-events:none;z-index:-1;opacity:.22;
+    background:
+      linear-gradient(135deg,transparent 46%,rgba(167,243,232,.16) 46.5%,transparent 48%),
+      linear-gradient(135deg,transparent 58%,rgba(105,154,255,.13) 58.5%,transparent 60%),
+      linear-gradient(135deg,transparent 68%,rgba(167,243,232,.12) 68.5%,transparent 70%);
+    clip-path:polygon(0 100%,0 68%,12% 48%,22% 62%,35% 30%,48% 64%,60% 42%,74% 70%,88% 38%,100% 60%,100% 100%);
+  }
+  body[data-theme="jade"] header{background:rgba(6,23,27,.82)}
+  body[data-theme="jade"] .mark{
+    background:linear-gradient(135deg,#a7f3e8,#2b8a93);color:#052024;
+    box-shadow:0 10px 30px rgba(85,214,194,.24);
+  }
+  body[data-theme="jade"] .hero::before{
+    background:
+      radial-gradient(circle at center,rgba(85,214,194,.14),transparent 42%),
+      conic-gradient(from 180deg,rgba(85,214,194,.1),rgba(105,154,255,.1),transparent 58%);
+  }
+  body[data-theme="jade"] h1 span,
+  body[data-theme="jade"] .metric b,
+  body[data-theme="jade"] .city,
+  body[data-theme="jade"] .link-card b,
+  body[data-theme="jade"] th,
+  body[data-theme="jade"] .tag,
+  body[data-theme="jade"] .badge,
+  body[data-theme="jade"] details.faq summary::after{color:var(--green2)}
+  body[data-theme="jade"] .card,
+  body[data-theme="jade"] .region,
+  body[data-theme="jade"] .phase,
+  body[data-theme="jade"] table{
+    background:linear-gradient(180deg,rgba(18,60,66,.92),rgba(8,32,36,.94));
+  }
+  body[data-theme="jade"] .primary{background:linear-gradient(135deg,#a7f3e8,#2f9aa5);color:#052024}
+  body[data-theme="jade"] .btn.ghost,
+  body[data-theme="jade"] .small-btn,
+  body[data-theme="jade"] select{background:rgba(237,255,252,.05)}
+  body[data-theme="jade"] .badge,.tag,.pill{background:rgba(85,214,194,.09)}
+  body[data-theme="jade"] .region::after{background:radial-gradient(circle,rgba(85,214,194,.15),transparent 70%)}
+  body[data-theme="jade"] .contract{background:#041316;color:#a7f3e8;border-color:rgba(139,232,219,.24)}
+  body[data-theme="jade"] .notice{background:rgba(255,159,145,.08);border-color:rgba(255,159,145,.28);color:#ffe5df}
+  body[data-theme="jade"] .notice h3{color:#ffc7bd}
+  body[data-theme="jade"] .toast{background:#0b3035;color:#a7f3e8}
+
+  .theme-control{display:flex;align-items:center;gap:8px}
+  .theme-switch{
+    display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--line);
+    border-radius:999px;background:rgba(255,255,255,.04);
+  }
+  .theme-btn{
+    border:0;background:transparent;color:var(--muted);border-radius:999px;
+    padding:7px 10px;font-size:12px;font-weight:900;cursor:pointer;white-space:nowrap;
+  }
+  .theme-btn.active{background:linear-gradient(135deg,var(--green),var(--green2));color:#06130c;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+  @media(max-width:860px){
+    .theme-control{width:100%;justify-content:flex-start}
+    .theme-switch{overflow-x:auto;max-width:100%}
+  }
+  @media print{
+    header,.cta-row,.copy-row,.small-btn,.toast,.theme-control{display:none!important}
+    body{background:#fff;color:#111}
+    .card,.region,.metric,table,.notice{box-shadow:none;background:#fff;color:#111;border-color:#ccc}
+    .muted,.region p,.card p,td,th{color:#333}
+  }
+</style>
+</head>
+<body data-theme="jade">
+<header>
+  <div class="wrap nav">
+    <div class="brand"><div class="mark">E</div><div>EACO<small id="brandSub">Global RWA & Private Placement</small></div></div>
+    <div class="spacer"></div>
+    <nav class="navlinks">
+      <a href="#overview" data-i18n="navOverview">概览</a>
+      <a href="#regions" data-i18n="navRegions">地区</a>
+      <a href="#currency" data-i18n="navCurrency">币种</a>
+      <a href="#process" data-i18n="navProcess">流程</a>
+      <a href="#faq" data-i18n="navFaq">20问</a>
+      <a href="#growth" data-i18n="navGrowth">发展路线</a>
+      <a href="#resources" data-i18n="navResources">资料链接</a>
+      <a href="#compliance" data-i18n="navCompliance">合规</a>
+    </nav>
+    <div class="theme-control" role="group" aria-label="Visual theme">
+      <div class="theme-switch" id="themeSwitch">
+        <button class="theme-btn active" data-theme="jade" type="button" data-i18n="themeJade">琉璃青</button>
+        <button class="theme-btn" data-theme="oriental" type="button" data-i18n="themeOriental">东方鎏金</button>
+        <button class="theme-btn" data-theme="forest" type="button" data-i18n="themeForest">森野绿</button>
+      </div>
+    </div>
+    <select id="lang" aria-label="Language">
+      <option value="zh">中文</option>
+      <option value="en">English</option>
+      <option value="ar">العربية</option>
+      <option value="ja">日本語</option>
+      <option value="th">ไทย</option>
+      <option value="ms">Bahasa Melayu</option>
+      <option value="kk">Қазақша</option>
+    </select>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span><span data-i18n="heroBadge">机构融资 · RWA 研究 · 限定私募评估</span></div>
+    <h1><span data-i18n="heroTitleA">EACO 全球</span><br><span data-i18n="heroTitleB">合规私募与 RWA 协作框架</span></h1>
+    <p class="lead" data-i18n="heroLead">本资料用于向合格机构、专业投资者、持牌平台、法律与审计顾问说明 EACO 的研究方向、地区准入评估、资金结算与信息披露框架。它不构成公开募资、投资建议、收益承诺或代币购买要约。</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#regions" data-i18n="ctaRegions">查看优先评估城市</a>
+      <a class="btn ghost" href="#compliance" data-i18n="ctaCompliance">阅读合规边界</a>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>7+</b><span data-i18n="metric1">语言版本</span></div>
+      <div class="metric"><b>10+</b><span data-i18n="metric2">优先研究城市</span></div>
+      <div class="metric"><b>8</b><span data-i18n="metric3">主要法币/稳定币路径</span></div>
+      <div class="metric"><b>100%</b><span data-i18n="metric4">离线单文件</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2 data-i18n="overviewTitle">项目定位</h2><p data-i18n="overviewDesc">EACO 可作为 AI、RWA、Web3 与全球协作生态的研究及协作载体，但任何融资活动都必须先完成当地法律、税务、证券、外汇、反洗钱和投资者适当性审查。</p></div>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="tag" data-i18n="tagAI">AI 与效率</span><h3 data-i18n="card1Title">认知与组织效率</h3><p data-i18n="card1Desc">围绕个体认知提升、组织协作、知识资产化和智能工作流构建长期应用场景。</p></div>
+      <div class="card"><span class="tag" data-i18n="tagRWA">RWA 与资产</span><h3 data-i18n="card2Title">真实资产连接</h3><p data-i18n="card2Desc">研究能源、跨境贸易、供应链、地产及其他可验证现金流资产的代币化结构，不夸大资产真实性。</p></div>
+      <div class="card"><span class="tag" data-i18n="tagDAO">DAO 与治理</span><h3 data-i18n="card3Title">全球协作</h3><p data-i18n="card3Desc">以透明规则、贡献记录、风控审计和社区治理为基础，逐步建立跨地区协作网络。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="regions">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2 data-i18n="regionsTitle">优先法律可行性研究城市</h2><p data-i18n="regionsDesc">以下地区仅代表可优先开展法律与商业可行性研究，不代表 EACO 已获得当地许可，也不代表可向所有居民公开销售。</p></div>
+    </div>
+    <div class="region-grid" id="regionGrid"></div>
+  </div>
+</section>
+
+<section id="currency">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2 data-i18n="currencyTitle">币种、结算与兑换研究</h2><p data-i18n="currencyDesc">募资币种、稳定币、法币出入金、兑换路径和税务处理必须以当地监管、银行、支付机构及合规交易所要求为准。EACO 本身不承诺任何兑换价格、流动性或收益。</p></div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th data-i18n="colRegion">地区/城市</th><th data-i18n="colFiat">本地法币</th><th data-i18n="colSettlement">研究结算路径</th><th data-i18n="colCheck">关键审查</th></tr></thead>
+        <tbody id="currencyBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2 data-i18n="processTitle">私募与 RWA 落地流程</h2><p data-i18n="processDesc">建议采用“先合规结构、再投资者筛选、后资金结算”的顺序，避免先宣传、先收款、后补法律文件。</p></div>
+    </div>
+    <div class="checklist">
+      <div class="check"><i>01</i><div><b data-i18n="step1T">代币定性</b><span data-i18n="step1D">由当地律师判断 EACO 属于 utility、治理、证券、投资合同、稳定币或其他类别。</span></div></div>
+      <div class="check"><i>02</i><div><b data-i18n="step2T">发行结构</b><span data-i18n="step2D">确定发行主体、SPV、托管、资金账户、募集文件、披露义务和投资者限制。</span></div></div>
+      <div class="check"><i>03</i><div><b data-i18n="step3T">合格投资者</b><span data-i18n="step3D">执行 KYC、AML、制裁筛查、风险测评、适当性和非公开要约验证。</span></div></div>
+      <div class="check"><i>04</i><div><b data-i18n="step4T">资金与托管</b><span data-i18n="step4D">明确法币、稳定币或其他资产的接收、托管、审计、退款、税务和反洗钱路径。</span></div></div>
+      <div class="check"><i>05</i><div><b data-i18n="step5T">RWA 资产核验</b><span data-i18n="step5D">核实底层资产权属、现金流、估值、审计、保险、法律瑕疵和赎回机制。</span></div></div>
+      <div class="check"><i>06</i><div><b data-i18n="step6T">持续披露</b><span data-i18n="step6D">建立月度/季度报告、重大事项公告、链上记录、审计报告和投资者沟通机制。</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2 data-i18n="faqTitle">EACO 私募众筹常见 20 问</h2><p data-i18n="faqDesc">以下内容用于帮助投资者、合作机构和顾问理解项目结构与风险，不构成投资建议、募资文件或收益承诺。</p></div>
+    </div>
+    <div class="faq-grid" id="faqGrid"></div>
+  </div>
+</section>
+
+<section id="growth">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2 data-i18n="growthTitle">如何更快建立可信的私募融资闭环</h2><p data-i18n="growthDesc">速度来自“合规前置、材料标准化、机构背书、资金闭环和持续披露”，而不是夸大收益或扩大公开销售范围。</p></div>
+    </div>
+    <div class="roadmap" id="roadmapGrid"></div>
+  </div>
+</section>
+
+<section id="resources">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2 data-i18n="resourcesTitle">EACO 资料与常用链接</h2><p data-i18n="resourcesDesc">以下链接用于项目资料、链上合约、官网与公开信息核验。正式募资前，应以律师、审计师和监管机构确认的最新文件为准。</p></div>
+    </div>
+    <div class="links-grid">
+      <a class="link-card" href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener"><b data-i18n="linkWebsite">官方网站</b><span>https://ucoingroup.github.io/earths-best-coin/</span></a>
+      <a class="link-card" href="https://orbmarkets.io/token/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noopener"><b data-i18n="linkOrb">OrbMarkets 合约页面</b><span>https://orbmarkets.io/token/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</span></a>
+      <a class="link-card" href="https://solscan.io/token/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noopener"><b data-i18n="linkSolscan">Solscan 链上查询</b><span>https://solscan.io/token/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</span></a>
+      <a class="link-card" href="https://jup.ag/tokens/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noopener"><b data-i18n="linkJupiter">Jupiter 交易查询</b><span>https://jup.ag/tokens/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</span></a>
+      <a class="link-card" href="https://www.dexscreener.com/solana/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noopener"><b data-i18n="linkDex">DEX Screener 行情</b><span>https://www.dexscreener.com/solana/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</span></a>
+      <a class="link-card" href="https://github.com/ucoingroup" target="_blank" rel="noopener"><b data-i18n="linkGithub">GitHub 组织</b><span>https://github.com/ucoingroup</span></a>
+    </div>
+    <div style="margin-top:22px">
+      <h3 data-i18n="resourceSummaryTitle">项目基础信息</h3>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            <tr><td data-i18n="summaryName">项目名称</td><td>Earth's Best Coin / EACO / E</td></tr>
+            <tr><td data-i18n="summaryChain">链上网络</td><td>Solana</td></tr>
+            <tr><td data-i18n="summaryCA">合约地址</td><td class="contract" style="border:0;padding:0">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</td></tr>
+            <tr><td data-i18n="summarySupply">总供应量</td><td>1,350,000,000 EACO（13.5 亿枚）</td></tr>
+            <tr><td data-i18n="summaryLP">流动性</td><td>项目资料称 10% LP 永久锁定；正式文件应以链上锁仓记录、合约权限和审计报告为准。</td></tr>
+            <tr><td data-i18n="summaryVision">核心理念</td><td>Positive Energy × Positive Attitude × Global Collaboration × Continuous Optimization</td></tr>
+            <tr><td data-i18n="summaryGoals">核心目标</td><td data-i18n="summaryGoalsText">提升个体认知、提升组织效率、推进社会文明、促进地球可持续发展、融合 100 种认知模型。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compliance">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2 data-i18n="complianceTitle">合规边界与风险提示</h2><p data-i18n="complianceDesc">本页面为研究资料，不是法律意见、投资建议、募资文件或销售要约。</p></div>
+    </div>
+    <div class="notice">
+      <h3 data-i18n="noticeTitle">重要限制</h3>
+      <ul>
+        <li data-i18n="notice1">不得向中国境内主体公开开展代币发行融资、兑换、交易、中介或相关金融产品营销；境外主体亦不得非法向境内主体提供相关服务。</li>
+        <li data-i18n="notice2">不得承诺保本、固定收益、回购、上涨、分红或“稳赚”；任何收益预测均需有真实、可审计的假设。</li>
+        <li data-i18n="notice3">若 EACO 被认定为证券、投资合同、集体投资计划或 RWA 权益凭证，必须按当地规则完成注册、豁免、披露、牌照或沙盒程序。</li>
+        <li data-i18n="notice4">各地区规则可能变化，且不同自由区、酋长国、州、省及平台适用规则不同；正式募资前必须取得当地执业律师、税务师和审计师意见。</li>
+        <li data-i18n="notice5">加密资产价格波动、智能合约漏洞、托管风险、流动性风险、汇率风险、监管变化和底层资产风险均可能导致本金损失。</li>
+      </ul>
+    </div>
+
+    <div style="margin-top:26px">
+      <h3 data-i18n="contractTitle">EACO 合约信息</h3>
+      <div class="contract" id="contractText">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</div>
+      <div class="copy-row">
+        <button class="small-btn" id="copyContract" data-i18n="copyContract">复制合约地址</button>
+        <a class="small-btn" href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener" data-i18n="openWebsite">打开官方网站</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid" style="margin-bottom:28px">
+      <div>
+        <strong>EACO · Earth's Best Coin</strong>
+        <p data-i18n="footerDesc">Positive Energy × Positive Attitude × Global Collaboration × Continuous Optimization</p>
+      </div>
+      <div>
+        <p>CA: DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</p>
+        <p>© 2026 EACO Research Brief. Offline single-file edition.</p>
+      </div>
+    </div>
+    <div class="links-grid" style="grid-template-columns:repeat(6,1fr)">
+      <a class="link-card" href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener"><b data-i18n="linkWebsite">官网</b><span>Official Website</span></a>
+      <a class="link-card" href="https://orbmarkets.io/token/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noopener"><b>OrbMarkets</b><span>Token Page</span></a>
+      <a class="link-card" href="https://solscan.io/token/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noopener"><b>Solscan</b><span>On-chain</span></a>
+      <a class="link-card" href="https://jup.ag/tokens/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noopener"><b>Jupiter</b><span>Swap</span></a>
+      <a class="link-card" href="https://www.dexscreener.com/solana/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noopener"><b>DEX Screener</b><span>Chart</span></a>
+      <a class="link-card" href="https://github.com/ucoingroup" target="_blank" rel="noopener"><b>GitHub</b><span>Resources</span></a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CONTRACT = "DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH";
+const FAQ_DATA = [
+  {q:"EACO 私募众筹最快应从哪里开始？",a:"先做代币定性、发行主体和投资者范围审查，再准备募集文件、估值、资金托管与披露材料。合规结构稳定后，再启动定向沟通，避免先收款后补文件。"},
+  {q:"“私募”和“公开众筹”有什么区别？",a:"私募通常只向符合条件的合格投资者或专业投资者，在非公开、受限范围内沟通；公开众筹面向不特定公众，通常需要注册、牌照、披露或豁免。EACO 不能把公开营销包装成私募。"},
+  {q:"哪些地区更适合先做法律可行性研究？",a:"可优先研究迪拜、阿布扎比、新加坡、中国香港、东京、曼谷、吉隆坡、雅加达、马尼拉、阿斯塔纳和阿拉木图，但每个地区的证券、加密资产、RWA、外汇和税务规则不同。"},
+  {q:"EACO 是否一定属于证券？",a:"不能仅凭名称判断。若持有人主要依赖发行方管理、收益分享、回购、分红或资产现金流，可能被认定为投资合同或证券；最终需由目标地区律师结合白皮书、权利条款和销售方式判断。"},
+  {q:"私募融资前需要准备哪些核心文件？",a:"通常包括白皮书或募资备忘录、发行主体文件、代币权利说明、估值与资金用途、风险揭示、投资者适当性问卷、KYC/AML 流程、托管协议、审计计划、税务意见、披露与退款机制。"},
+  {q:"合格投资者如何认定？",a:"不同法域标准不同，可能涉及资产规模、收入、专业资格、投资经验、机构身份或受监管主体。必须按当地规则收集证明文件，不能仅凭自我声明完成适当性判断。"},
+  {q:"可以接受稳定币或本地法币吗？",a:"可作为结算研究方向，但需要确认当地是否允许、是否涉及外汇、支付、反洗钱、托管、税务和资金来源审查。稳定币也有脱锚、发行人、储备和合规风险。"},
+  {q:"资金应该进入什么账户？",a:"建议优先使用受监管银行账户、持牌支付机构或合规托管安排，并明确发行主体、收款账户、资金用途、退款条件和审计权限。不应将募集资金直接进入无法核验的个人钱包。"},
+  {q:"RWA 部分如何增强可信度？",a:"需要提供底层资产权属、合同、估值、现金流、审计、保险、抵押或担保、法律瑕疵、托管和赎回安排。不能只在宣传中使用“真实资产”概念而缺少可核验证据。"},
+  {q:"EACO 代币的估值如何确定？",a:"估值应基于真实可审计的收入、资产、现金流、代币经济学、流动性、融资成本和可比交易。若没有审计报表或可验证现金流，应采用保守区间并充分披露假设。"},
+  {q:"是否可以承诺回购、固定收益或保本？",a:"不建议。这类表述可能构成证券、借款、担保或收益承诺，并可能触发更严格的监管、税务和民事责任。任何回报机制都应基于真实资产、合同权利和风险披露。"},
+  {q:"如何避免被认定为公开募资？",a:"应控制沟通渠道、受众、宣传材料、转发放大、社群邀请和营销话术；保留投资者筛选与非公开要约证据。但“只发私聊”或“限制人数”并不必然豁免监管。"},
+  {q:"社群运营能否帮助融资？",a:"可以用于教育、反馈和生态建设，但社群运营不得变成公开招揽、收益承诺、拉人头奖励或未经许可的金融产品销售。社群成员也应按地区完成准入限制。"},
+  {q:"是否需要设立 SPV 或发行主体？",a:"通常需要根据目标地区、资产结构、税务和责任隔离选择合适主体。可能涉及本地公司、境外控股公司、基金、信托、SPV、特殊目的实体或持牌平台，应由律师和税务师设计。"},
+  {q:"私募完成后还要做哪些持续披露？",a:"建议建立月度或季度运营报告、资金使用报告、重大事项公告、审计报告、链上持仓与合约状态说明、投资者问答和退出/赎回信息。披露越及时，后续机构尽调成本越低。"},
+  {q:"智能合约和链上安全如何处理？",a:"正式募资前应进行合约审计、权限与升级机制审查、多签管理、紧急暂停或迁移方案、漏洞奖励、流动性锁定证明和链上监控。审计报告不能替代法律合规。"},
+  {q:"代币流动性和交易所上币如何安排？",a:"应先确认证券定性、交易所合规要求、做市安排、锁仓、上市披露、反洗钱和市场操纵风险。未完成合规评估前，不应宣传“必然上线”或“保底价格”。"},
+  {q:"税务和会计如何处理？",a:"发行方、投资者、代币转让、稳定币结算、RWA 收益、手续费和分红可能产生不同税务后果。需要按发行主体所在地、投资者居民地和资产所在地取得税务意见。"},
+  {q:"遇到监管问询或投资者投诉怎么办？",a:"应立即冻结未经授权的销售动作，保存全部材料和资金流水，由律师评估监管沟通、投资者补偿、退款、整改、审计和继续发行的可行性，不要删除记录或私下承诺掩盖问题。"},
+  {q:"怎样制定 90 天推进计划？",a:"第 1 阶段完成法律定性、目标地区和投资者清单；第 2 阶段完成募资文件、估值、KYC/AML、账户和托管；第 3 阶段进行小范围机构沟通、尽调与首轮交割；第 4 阶段建立持续披露、审计和生态落地机制。"}
+];
+const ROADMAP_DATA = [
+  {t:"0–30 天：合规打底",d:"确定目标法域、代币定性、发行主体、投资者范围、募资材料清单和资金路径；完成律师、税务师、审计师初步访谈。"},
+  {t:"31–60 天：材料标准化",d:"形成白皮书、募资备忘录、风险揭示、适当性问卷、KYC/AML、托管、退款、审计、披露和数据室文件。"},
+  {t:"61–90 天：定向尽调",d:"仅向符合条件的机构或专业投资者开展非公开沟通，准备资产核验、资金用途、治理结构、锁仓和退出方案。"},
+  {t:"90 天后：交割与披露",d:"按合规条件完成收款、托管、代币分配、审计、报告和重大事项公告；再根据监管反馈决定是否扩大地区或引入 RWA 资产。"}
+];
+const I18N = {
+  zh:{
+    brandSub:"全球 RWA 与私募研究",
+    navOverview:"概览",navRegions:"地区",navCurrency:"币种",navProcess:"流程",navFaq:"20问",navGrowth:"发展路线",navResources:"资料链接",navCompliance:"合规",
+    themeJade:"琉璃青",themeOriental:"东方鎏金",themeForest:"森野绿",
+    heroBadge:"机构融资 · RWA 研究 · 限定私募评估",
+    heroTitleA:"EACO 全球",heroTitleB:"合规私募与 RWA 协作框架",
+    heroLead:"本资料用于向合格机构、专业投资者、持牌平台、法律与审计顾问说明 EACO 的研究方向、地区准入评估、资金结算与信息披露框架。它不构成公开募资、投资建议、收益承诺或代币购买要约。",
+    ctaRegions:"查看优先评估城市",ctaCompliance:"阅读合规边界",
+    metric1:"语言版本",metric2:"优先研究城市",metric3:"法币/稳定币路径",metric4:"离线单文件",
+    overviewTitle:"项目定位",overviewDesc:"EACO 可作为 AI、RWA、Web3 与全球协作生态的研究及协作载体，但任何融资活动都必须先完成当地法律、税务、证券、外汇、反洗钱和投资者适当性审查。",
+    tagAI:"AI 与效率",tagRWA:"RWA 与资产",tagDAO:"DAO 与治理",
+    card1Title:"认知与组织效率",card1Desc:"围绕个体认知提升、组织协作、知识资产化和智能工作流构建长期应用场景。",
+    card2Title:"真实资产连接",card2Desc:"研究能源、跨境贸易、供应链、地产及其他可验证现金流资产的代币化结构，不夸大资产真实性。",
+    card3Title:"全球协作",card3Desc:"以透明规则、贡献记录、风控审计和社区治理为基础，逐步建立跨地区协作网络。",
+    regionsTitle:"优先法律可行性研究城市",regionsDesc:"以下地区仅代表可优先开展法律与商业可行性研究，不代表 EACO 已获得当地许可，也不代表可向所有居民公开销售。",
+    currencyTitle:"币种、结算与兑换研究",currencyDesc:"募资币种、稳定币、法币出入金、兑换路径和税务处理必须以当地监管、银行、支付机构及合规交易所要求为准。EACO 本身不承诺任何兑换价格、流动性或收益。",
+    colRegion:"地区/城市",colFiat:"本地法币",colSettlement:"研究结算路径",colCheck:"关键审查",
+    processTitle:"私募与 RWA 落地流程",processDesc:"建议采用“先合规结构、再投资者筛选、后资金结算”的顺序，避免先宣传、先收款、后补法律文件。",
+    step1T:"代币定性",step1D:"由当地律师判断 EACO 属于 utility、治理、证券、投资合同、稳定币或其他类别。",
+    step2T:"发行结构",step2D:"确定发行主体、SPV、托管、资金账户、募集文件、披露义务和投资者限制。",
+    step3T:"合格投资者",step3D:"执行 KYC、AML、制裁筛查、风险测评、适当性和非公开要约验证。",
+    step4T:"资金与托管",step4D:"明确法币、稳定币或其他资产的接收、托管、审计、退款、税务和反洗钱路径。",
+    step5T:"RWA 资产核验",step5D:"核实底层资产权属、现金流、估值、审计、保险、法律瑕疵和赎回机制。",
+    step6T:"持续披露",step6D:"建立月度/季度报告、重大事项公告、链上记录、审计报告和投资者沟通机制。",
+    complianceTitle:"合规边界与风险提示",complianceDesc:"本页面为研究资料，不是法律意见、投资建议、募资文件或销售要约。",
+    noticeTitle:"重要限制",
+    notice1:"不得向中国境内主体公开开展代币发行融资、兑换、交易、中介或相关金融产品营销；境外主体亦不得非法向境内主体提供相关服务。",
+    notice2:"不得承诺保本、固定收益、回购、上涨、分红或“稳赚”；任何收益预测均需有真实、可审计的假设。",
+    notice3:"若 EACO 被认定为证券、投资合同、集体投资计划或 RWA 权益凭证，必须按当地规则完成注册、豁免、披露、牌照或沙盒程序。",
+    notice4:"各地区规则可能变化，且不同自由区、酋长国、州、省及平台适用规则不同；正式募资前必须取得当地执业律师、税务师和审计师意见。",
+    notice5:"加密资产价格波动、智能合约漏洞、托管风险、流动性风险、汇率风险、监管变化和底层资产风险均可能导致本金损失。",
+    contractTitle:"EACO 合约信息",copyContract:"复制合约地址",openWebsite:"打开官方网站",
+    faqTitle:"EACO 私募众筹常见 20 问",faqDesc:"以下内容用于帮助投资者、合作机构和顾问理解项目结构与风险，不构成投资建议、募资文件或收益承诺。",
+    growthTitle:"如何更快建立可信的私募融资闭环",growthDesc:"速度来自“合规前置、材料标准化、机构背书、资金闭环和持续披露”，而不是夸大收益或扩大公开销售范围。",
+    resourcesTitle:"EACO 资料与常用链接",resourcesDesc:"以下链接用于项目资料、链上合约、官网与公开信息核验。正式募资前，应以律师、审计师和监管机构确认的最新文件为准。",
+    linkWebsite:"官方网站",linkOrb:"OrbMarkets 合约页面",linkSolscan:"Solscan 链上查询",linkJupiter:"Jupiter 交易查询",linkDex:"DEX Screener 行情",linkGithub:"GitHub 组织",
+    resourceSummaryTitle:"项目基础信息",summaryName:"项目名称",summaryChain:"链上网络",summaryCA:"合约地址",summarySupply:"总供应量",summaryLP:"流动性",summaryVision:"核心理念",summaryGoals:"核心目标",summaryGoalsText:"提升个体认知、提升组织效率、推进社会文明、促进地球可持续发展、融合 100 种认知模型。",
+    footerDesc:"正能量 × 积极态度 × 全球协作 × 持续优化",
+    regionNote:"仅用于法律可行性研究；正式发行前需取得当地法律意见。",
+    regions:[
+      {c:"迪拜 / 阿布扎比",m:"AED · USD",d:"VARA、ADGM 与数字证券/RWA 规则可作为研究重点；需评估发行许可、披露、托管、营销和投资者范围。",t:["VARA","ADGM","RWA"]},
+      {c:"新加坡",m:"SGD · USD",d:"适合机构级代币化、基金和 RWA 试点；零售募资、营销和平台活动限制较明显，需评估 MAS 规则。",t:["MAS","机构","代币化"]},
+      {c:"中国香港",m:"HKD · USD",d:"可研究持牌平台、代币化证券、稳定币和机构业务；普通公众募资、中介及托管需按 SFC/HKMA 要求处理。",t:["SFC","HKMA","稳定币"]},
+      {c:"东京",m:"JPY · USD",d:"安全代币、金融商品和中介规则较成熟；需完成发行文件、披露、投资者适当性及税务评估。",t:["FSA","安全代币","披露"]},
+      {c:"曼谷",m:"THB · USD",d:"可研究数字资产发行、基础设施代币和证券型代币路径；需评估 SEC 审批、托管、披露与零售限制。",t:["SEC Thailand","ICO","RWA"]},
+      {c:"吉隆坡",m:"MYR · USD",d:"可评估资本市场、证券型代币、众筹与持牌平台规则；投资者范围、募资上限和披露要求需逐项确认。",t:["SC Malaysia","众筹","证券"]},
+      {c:"雅加达",m:"IDR · USD",d:"加密资产监管与金融服务机构规则持续完善；需核查发行、交易、托管、税务和外汇路径。",t:["OJK","KYC","税务"]},
+      {c:"马尼拉",m:"PHP · USD",d:"可研究证券型代币、数字资产服务提供商和合规交易所路径；需核查 SEC 注册、豁免和营销限制。",t:["SEC PH","VASP","私募"]},
+      {c:"阿斯塔纳 / 阿拉木图",m:"KZT · USD",d:"可评估监管沙盒、数字资产平台、代币化工具和本地发行主体；需确认央行、金融监管、税务和外汇要求。",t:["沙盒","KZT","数字资产"]}
+    ],
+    currencyRows:[
+      ["迪拜 / 阿布扎比","AED","USD、USDT/USDC（如符合当地规则）、银行转账","VARA/ADGM、反洗钱、托管、披露、自由区主体"],
+      ["新加坡","SGD","USD、合规稳定币、机构银行结算","MAS、证券/基金、投资者适当性、零售限制"],
+      ["中国香港","HKD","USD、HKD、受监管稳定币或银行结算","SFC/HKMA、牌照、托管、营销、证券定性"],
+      ["东京","JPY","JPY、USD 或合规稳定币","FSA、金融商品、披露、税务、外汇"],
+      ["曼谷","THB","THB、USD、合规数字资产","SEC 审批、发行文件、托管、零售限制"],
+      ["吉隆坡","MYR","MYR、USD、合规数字资产","SC、证券众筹、投资者限额、税务"],
+      ["雅加达","IDR","IDR、USD、合规数字资产","OJK、KYC、税务、外汇、交易平台"],
+      ["马尼拉","PHP","PHP、USD、合规数字资产","SEC、注册/豁免、VASP、反洗钱"],
+      ["阿斯塔纳 / 阿拉木图","KZT","KZT、USD、合规数字资产","央行/金融监管、沙盒、税务、外汇"]
+    ]
+  },
+  en:{
+    brandSub:"Global RWA & Private Placement",
+    navOverview:"Overview",navRegions:"Markets",navCurrency:"Currency",navProcess:"Process",navFaq:"20 FAQs",navGrowth:"Roadmap",navResources:"Resources",navCompliance:"Compliance",
+    themeJade:"Jade",themeOriental:"Oriental Gold",themeForest:"Forest",
+    heroBadge:"Institutional financing · RWA research · Restricted private placement",
+    heroTitleA:"EACO Global",heroTitleB:"Compliant Private Placement & RWA Framework",
+    heroLead:"This brief is intended for qualified institutions, professional investors, licensed platforms, legal counsel and auditors. It explains EACO's research direction, jurisdiction assessment, settlement and disclosure framework. It is not a public offering, investment advice, return promise or token purchase invitation.",
+    ctaRegions:"Priority cities",ctaCompliance:"Compliance boundaries",
+    metric1:"Languages",metric2:"Priority cities",metric3:"FX/stablecoin paths",metric4:"Offline file",
+    overviewTitle:"Project positioning",overviewDesc:"EACO may be studied as an AI, RWA, Web3 and global collaboration ecosystem. Any fundraising activity must first complete local legal, tax, securities, FX, AML and investor-suitability review.",
+    tagAI:"AI & efficiency",tagRWA:"RWA & assets",tagDAO:"DAO & governance",
+    card1Title:"Cognition & organization",card1Desc:"Build long-term applications around individual cognition, collaboration, knowledge assetization and intelligent workflows.",
+    card2Title:"Real-world assets",card2Desc:"Research tokenization structures for energy, cross-border trade, supply chains, real estate and other verifiable cash-flow assets without exaggerating asset authenticity.",
+    card3Title:"Global collaboration",card3Desc:"Create a cross-border network using transparent rules, contribution records, risk audits and community governance.",
+    regionsTitle:"Priority legal-feasibility cities",regionsDesc:"These locations are prioritized for legal and commercial research only. They do not imply licensing, authorization or permission to market to all residents.",
+    currencyTitle:"Currency, settlement and conversion research",currencyDesc:"Fundraising currencies, stablecoins, fiat on/off-ramps, conversion and tax treatment must follow local regulators, banks, payment providers and compliant exchanges. EACO does not promise any conversion price, liquidity or return.",
+    colRegion:"City / Region",colFiat:"Local currency",colSettlement:"Settlement research",colCheck:"Key review",
+    processTitle:"Private placement & RWA process",processDesc:"Use a compliant structure first, investor screening second, and settlement third. Avoid marketing or collecting funds before legal documents are complete.",
+    step1T:"Token classification",step1D:"Local counsel determines whether EACO is a utility, governance token, security, investment contract, stablecoin or another category.",
+    step2T:"Issuance structure",step2D:"Define issuer, SPV, custody, accounts, offering documents, disclosure duties and investor restrictions.",
+    step3T:"Eligible investors",step3D:"Perform KYC, AML, sanctions screening, risk assessment, suitability and non-public offer verification.",
+    step4T:"Funds & custody",step4D:"Clarify receipt, custody, audit, refund, tax and AML paths for fiat, stablecoins or other assets.",
+    step5T:"RWA verification",step5D:"Verify ownership, cash flow, valuation, audit, insurance, legal defects and redemption mechanisms.",
+    step6T:"Ongoing disclosure",step6D:"Establish monthly/quarterly reports, material announcements, on-chain records, audits and investor communication.",
+    complianceTitle:"Compliance boundaries & risk notice",complianceDesc:"This page is research material only, not legal advice, investment advice, offering documents or a sales invitation.",
+    noticeTitle:"Important restrictions",
+    notice1:"Public token issuance financing, exchange, trading, brokerage or related financial-product marketing to mainland China entities is prohibited. Overseas entities may not unlawfully provide such services to mainland residents.",
+    notice2:"Do not promise principal protection, fixed income, buybacks, price increases, dividends or guaranteed profits. Any projection must be based on real, auditable assumptions.",
+    notice3:"If EACO is treated as a security, investment contract, collective investment scheme or RWA interest, registration, exemption, disclosure, licensing or sandbox procedures may be required.",
+    notice4:"Rules may change and differ by free zone, emirate, state, province and platform. Obtain local legal, tax and audit advice before fundraising.",
+    notice5:"Price volatility, smart-contract failure, custody risk, liquidity risk, FX risk, regulatory change and underlying-asset risk may cause loss of principal.",
+    contractTitle:"EACO contract",copyContract:"Copy contract",openWebsite:"Open official website",
+    faqTitle:"20 FAQs on EACO Private Placement",faqDesc:"These answers help investors, partners and advisors understand structure and risk. They are not investment advice, offering documents or return promises.",
+    growthTitle:"How to build a credible private funding loop faster",growthDesc:"Speed comes from compliance first, standardized materials, institutional validation, closed fund flows and ongoing disclosure—not exaggerated returns or broader public sales.",
+    resourcesTitle:"EACO resources and useful links",resourcesDesc:"Use these links for project materials, on-chain data, the official website and public verification. Before fundraising, rely on the latest documents confirmed by lawyers, auditors and regulators.",
+    linkWebsite:"Official website",linkOrb:"OrbMarkets token page",linkSolscan:"Solscan explorer",linkJupiter:"Jupiter swap",linkDex:"DEX Screener",linkGithub:"GitHub organization",
+    resourceSummaryTitle:"Basic project information",summaryName:"Project name",summaryChain:"Network",summaryCA:"Contract address",summarySupply:"Total supply",summaryLP:"Liquidity",summaryVision:"Core philosophy",summaryGoals:"Core goals",summaryGoalsText:"Improve individual cognition, organizational efficiency and civilization; promote sustainable Earth development; integrate 100 cognitive models.",
+    footerDesc:"Positive Energy × Positive Attitude × Global Collaboration × Continuous Optimization",
+    regionNote:"Legal-feasibility research only; local counsel required before issuance.",
+    regions:[
+      {c:"Dubai / Abu Dhabi",m:"AED · USD",d:"VARA, ADGM, digital securities and RWA rules are key research areas. Review issuance licensing, disclosure, custody, marketing and investor scope.",t:["VARA","ADGM","RWA"]},
+      {c:"Singapore",m:"SGD · USD",d:"Suitable for institutional tokenization, funds and RWA pilots. Retail fundraising and marketing restrictions are significant; assess MAS rules.",t:["MAS","Institutional","Tokenization"]},
+      {c:"Hong Kong",m:"HKD · USD",d:"Research licensed platforms, tokenized securities, stablecoins and institutional business. Public offers, intermediaries and custody require SFC/HKMA review.",t:["SFC","HKMA","Stablecoin"]},
+      {c:"Tokyo",m:"JPY · USD",d:"Security-token and financial-instrument rules are mature. Complete issuance documents, disclosure, suitability and tax review.",t:["FSA","Security token","Disclosure"]},
+      {c:"Bangkok",m:"THB · USD",d:"Research digital asset issuance, infrastructure tokens and security tokens. Assess SEC approval, custody, disclosure and retail limits.",t:["SEC Thailand","ICO","RWA"]},
+      {c:"Kuala Lumpur",m:"MYR · USD",d:"Assess capital markets, security tokens, crowdfunding and licensed platforms. Investor limits, fundraising caps and disclosure require case-by-case review.",t:["SC Malaysia","Crowdfunding","Securities"]},
+      {c:"Jakarta",m:"IDR · USD",d:"Digital asset regulation is evolving under financial authorities. Review issuance, trading, custody, tax and FX paths.",t:["OJK","KYC","Tax"]},
+      {c:"Manila",m:"PHP · USD",d:"Research security tokens, VASP rules and compliant exchanges. Verify SEC registration or exemption, AML and marketing restrictions.",t:["SEC PH","VASP","Private placement"]},
+      {c:"Astana / Almaty",m:"KZT · USD",d:"Evaluate regulatory sandboxes, digital asset platforms, tokenization tools and local issuance entities. Confirm central bank, financial, tax and FX requirements.",t:["Sandbox","KZT","Digital assets"]}
+    ],
+    currencyRows:[
+      ["Dubai / Abu Dhabi","AED","USD, compliant stablecoins where permitted, bank transfer","VARA/ADGM, AML, custody, disclosure, free-zone entity"],
+      ["Singapore","SGD","USD, compliant stablecoins, institutional banking","MAS, securities/funds, suitability, retail limits"],
+      ["Hong Kong","HKD","USD, HKD, regulated stablecoins or bank settlement","SFC/HKMA, licensing, custody, marketing, classification"],
+      ["Tokyo","JPY","JPY, USD or compliant stablecoins","FSA, financial instruments, disclosure, tax, FX"],
+      ["Bangkok","THB","THB, USD, compliant digital assets","SEC approval, offering documents, custody, retail limits"],
+      ["Kuala Lumpur","MYR","MYR, USD, compliant digital assets","SC, securities crowdfunding, investor limits, tax"],
+      ["Jakarta","IDR","IDR, USD, compliant digital assets","OJK, KYC, tax, FX, trading platforms"],
+      ["Manila","PHP","PHP, USD, compliant digital assets","SEC registration/exemption, VASP, AML"],
+      ["Astana / Almaty","KZT","KZT, USD, compliant digital assets","Regulator, sandbox, tax, FX"]
+    ]
+  },
+  ar:{
+    brandSub:"دراسة RWA والتمويل الخاص العالمي",
+    navOverview:"نظرة عامة",navRegions:"الأسواق",navCurrency:"العملات",navProcess:"العملية",navFaq:"20 سؤالًا",navGrowth:"خطة التطوير",navResources:"الروابط",navCompliance:"الامتثال",
+    themeJade:"يشم",themeOriental:"ذهب شرقي",themeForest:"غابة",
+    heroBadge:"تمويل مؤسسي · دراسة RWA · طرح خاص مقيد",
+    heroTitleA:"EACO العالمية",heroTitleB:"إطار طرح خاص وRWA متوافق مع الامتثال",
+    heroLead:"تهدف هذه الوثيقة إلى المؤسسات والمستثمرين المحترفين والمنصات المرخصة والمستشارين القانونيين والمدققين لشرح اتجاه EACO ودراسة دخول المناطق والتسوية والإفصاح. لا تُعد عرضًا عامًا أو نصيحة استثمارية أو وعدًا بالعوائد أو دعوة لشراء الرموز.",
+    ctaRegions:"المدن ذات الأولوية",ctaCompliance:"حدود الامتثال",
+    metric1:"لغات",metric2:"مدن أولوية",metric3:"مسارات العملات",metric4:"ملف بدون إنترنت",
+    overviewTitle:"تموضع المشروع",overviewDesc:"يمكن دراسة EACO كمنظومة AI وRWA وWeb3 وتعاون عالمي، لكن أي تمويل يجب أن يسبقه مراجعة قانونية وضريبية وأوراق مالية وصرف أجنبي ومكافحة غسل الأموال وملاءمة المستثمرين.",
+    tagAI:"الذكاء والكفاءة",tagRWA:"أصول حقيقية",tagDAO:"الحوكمة والتعاون",
+    card1Title:"المعرفة والكفاءة",card1Desc:"تطوير تطبيقات طويلة الأمد حول رفع الوعي وتعاون المؤسسات وتحويل المعرفة إلى أصول وسير عمل ذكي.",
+    card2Title:"ربط الأصول الحقيقية",card2Desc:"دراسة ترميز الطاقة والتجارة عبر الحدود وسلاسل التوريد والعقارات وغيرها من الأصول ذات التدفقات النقدية القابلة للتحقق.",
+    card3Title:"التعاون العالمي",card3Desc:"بناء شبكة عبر المناطق باستخدام قواعد شفافة وسجلات المساهمة وتدقيق المخاطر والحوكمة المجتمعية.",
+    regionsTitle:"مدن أولوية لدراسة الجدوى القانونية",regionsDesc:"تمثل هذه المدن أولوية للدراسة القانونية والتجارية فقط، ولا تعني حصول EACO على ترخيص أو السماح بالتسويق لجميع المقيمين.",
+    currencyTitle:"العملات والتسوية والتحويل",currencyDesc:"يجب أن تتبع عملات التمويل والعملات المستقرة ومسارات الإدخال والإخراج والتحويل متطلبات الجهات التنظيمية والبنوك ومزودي الدفع والبورصات المتوافقة. لا يضمن EACO أي سعر تحويل أو سيولة أو عائد.",
+    colRegion:"المدينة/المنطقة",colFiat:"العملة المحلية",colSettlement:"مسارات التسوية",colCheck:"المراجعة الرئيسية",
+    processTitle:"عملية الطرح الخاص وRWA",processDesc:"يُفضّل الترتيب: هيكلة الامتثال أولًا، ثم فحص المستثمرين، ثم التسوية. تجنّب التسويق أو تحصيل الأموال قبل اكتمال الوثائق القانونية.",
+    step1T:"تصنيف الرمز",step1D:"يحدد المستشار القانوني ما إذا كان EACO رمز خدمة أو حوكمة أو ورقة مالية أو عقد استثمار أو عملة مستقرة أو فئة أخرى.",
+    step2T:"هيكل الإصدار",step2D:"تحديد جهة الإصدار والكيان الوسيط والوصاية والحسابات ووثائق الطرح والتزامات الإفصاح وقيود المستثمرين.",
+    step3T:"المستثمرون المؤهلون",step3D:"تنفيذ KYC وAML وفحص العقوبات وتقييم المخاطر والملاءمة والتحقق من عدم كون العرض عامًا.",
+    step4T:"الأموال والوصاية",step4D:"توضيح استلام الأموال والوصاية والتدقيق والاسترداد والضريبة ومسارات مكافحة غسل الأموال.",
+    step5T:"التحقق من RWA",step5D:"التحقق من الملكية والتدفق النقدي والتقييم والتدقيق والتأمين والعيوب القانونية وآلية الاسترداد.",
+    step6T:"الإفصاح المستمر",step6D:"إنشاء تقارير شهرية/ربع سنوية وإعلانات الأحداث الجوهرية وسجلات السلسلة والتدقيق وتواصل المستثمرين.",
+    complianceTitle:"حدود الامتثال وتحذير المخاطر",complianceDesc:"هذه الصفحة مادة بحثية فقط وليست رأيًا قانونيًا أو نصيحة استثمارية أو وثيقة طرح أو دعوة بيع.",
+    noticeTitle:"قيود مهمة",
+    notice1:"يُحظر القيام بتمويل رموز عام أو التبادل أو التداول أو الوساطة أو تسويق المنتجات المالية ذات الصلة للكيانات داخل الصين. كما لا يجوز للكيانات الخارجية تقديم هذه الخدمات بشكل غير قانوني للمقيمين في الصين.",
+    notice2:"لا يُسمح بالوعد برأس مال مضمون أو دخل ثابت أو إعادة شراء أو ارتفاع سعر أو أرباح أو «ربح مؤكد». يجب أن تستند أي توقعات إلى افتراضات حقيقية قابلة للتدقيق.",
+    notice3:"إذا تم اعتبار EACO ورقة مالية أو عقد استثمار أو مخطط استثمار جماعي أو حصة RWA، فقد يلزم التسجيل أو الإعفاء أو الإفصاح أو الترخيص أو المشاركة في صندوق رملي.",
+    notice4:"قد تتغير القواعد وتختلف حسب المنطقة الحرة أو الإمارة أو الولاية أو المقاطعة أو المنصة. يجب الحصول على مشورة قانونية وضريبية وتدقيقية محلية قبل التمويل.",
+    notice5:"قد تؤدي تقلبات الأسعار وأخطاء العقود الذكية ومخاطر الوصاية والسيولة وسعر الصرف والتغير التنظيمي ومخاطر الأصول الأساسية إلى خسارة رأس المال.",
+    contractTitle:"عقد EACO",copyContract:"نسخ العنوان",openWebsite:"فتح الموقع الرسمي",
+    faqTitle:"20 سؤالًا شائعًا عن الطرح الخاص لـ EACO",faqDesc:"تساعد هذه الإجابات المستثمرين والشركاء والمستشارين على فهم الهيكل والمخاطر، وهي ليست نصيحة استثمارية أو وثائق طرح أو وعدًا بالعوائد.",
+    growthTitle:"كيف نبني حلقة تمويل خاص موثوقة بسرعة",growthDesc:"تأتي السرعة من الامتثال أولًا وتوحيد المستندات ودعم المؤسسات وإغلاق مسارات الأموال والإفصاح المستمر، وليس من تضخيم العوائد أو توسيع البيع العام.",
+    resourcesTitle:"موارد EACO والروابط المفيدة",resourcesDesc:"تُستخدم هذه الروابط للمواد والمصادر على السلسلة والموقع الرسمي والتحقق العام. قبل التمويل، اعتمد على أحدث المستندات التي يؤكدها المحامون والمدققون والجهات التنظيمية.",
+    linkWebsite:"الموقع الرسمي",linkOrb:"صفحة OrbMarkets",linkSolscan:"مستكشف Solscan",linkJupiter:"Jupiter",linkDex:"DEX Screener",linkGithub:"منظمة GitHub",
+    resourceSummaryTitle:"معلومات أساسية",summaryName:"اسم المشروع",summaryChain:"الشبكة",summaryCA:"عنوان العقد",summarySupply:"إجمالي العرض",summaryLP:"السيولة",summaryVision:"الفلسفة",summaryGoals:"الأهداف",summaryGoalsText:"رفع الوعي الفردي وكفاءة المؤسسات وتطور الحضارة وتعزيز الاستدامة ودمج 100 نموذج معرفي.",
+    footerDesc:"طاقة إيجابية × موقف إيجابي × تعاون عالمي × تحسين مستمر",
+    regionNote:"لدراسة الجدوى القانونية فقط؛ يلزم رأي قانوني محلي قبل الإصدار.",
+    regions:[
+      {c:"دبي / أبوظبي",m:"درهم · دولار",d:"تُعد VARA وADGM والرموز الرقمية وRWA مجالات بحث رئيسية. تُراجع ترخيص الإصدار والإفصاح والوصاية والتسويق ونطاق المستثمرين.",t:["VARA","ADGM","RWA"]},
+      {c:"سنغافورة",m:"دولار سنغافوري · دولار",d:"مناسبة لترميز المؤسسات والصناديق وتجارب RWA. قيود التمويل والتسويق للبيع بالتجزئة واضحة؛ يجب مراجعة قواعد MAS.",t:["MAS","مؤسسات","ترميز"]},
+      {c:"هونغ كونغ",m:"دولار هونغ كونغ · دولار",d:"تُدرس المنصات المرخصة والرموز المالية والعملات المستقرة والأعمال المؤسسية. العروض العامة والوساطة والوصاية تحتاج مراجعة SFC/HKMA.",t:["SFC","HKMA","عملة مستقرة"]},
+      {c:"طوكيو",m:"ين · دولار",d:"قواعد الرموز الأمنية والأدوات المالية ناضجة. يجب إكمال وثائق الإصدار والإفصاح والملاءمة والمراجعة الضريبية.",t:["FSA","رمز أمني","إفصاح"]},
+      {c:"بانكوك",m:"بات · دولار",d:"تُدرس إصدار الأصول الرقمية ورموز البنية التحتية والرموز الأمنية. تُراجع موافقة SEC والوصاية والإفصاح وحدود التجزئة.",t:["SEC تايلاند","ICO","RWA"]},
+      {c:"كوالالمبور",m:"رينغيت · دولار",d:"تُقيَّم أسواق رأس المال والرموز الأمنية والتمويل الجماعي والمنصات المرخصة. تحتاج حدود المستثمرين وسقوف التمويل والإفصاح إلى مراجعة كل حالة.",t:["SC ماليزيا","تمويل جماعي","أوراق مالية"]},
+      {c:"جاكرتا",m:"روبية · دولار",d:"تتطور تنظيمات الأصول الرقمية تحت السلطات المالية. تُراجع الإصدار والتداول والوصاية والضرائب والصرف الأجنبي.",t:["OJK","KYC","ضريبة"]},
+      {c:"مانيلا",m:"بيزو · دولار",d:"تُدرس الرموز الأمنية وقواعد مزودي الأصول الرقمية والبورصات المتوافقة. تُتحقق من تسجيل SEC أو الإعفاء وAML وقيود التسويق.",t:["SEC الفلبين","VASP","طرح خاص"]},
+      {c:"أستانا / ألماتي",m:"تنغي · دولار",d:"تُقيَّم البيئات التجريبية التنظيمية ومنصات الأصول الرقمية وأدوات الترميز والكيانات المحلية. تُؤكد متطلبات البنك المركزي والتنظيم المالي والضرائب والصرف.",t:["صندوق رملي","KZT","أصول رقمية"]}
+    ],
+    currencyRows:[
+      ["دبي / أبوظبي","AED","USD والعملات المستقرة المتوافقة عند السماح والتحويل البنكي","VARA/ADGM وAML والوصاية والإفصاح والكيان الحر"],
+      ["سنغافورة","SGD","USD والعملات المستقرة والتحويل المؤسسي","MAS والأوراق المالية/الصناديق والملاءمة وقيود التجزئة"],
+      ["هونغ كونغ","HKD","USD وHKD والعملات المستقرة المنظمة أو التسوية البنكية","SFC/HKMA والترخيص والوصاية والتسويق والتصنيف"],
+      ["طوكيو","JPY","JPY وUSD أو العملات المستقرة المتوافقة","FSA والأدوات المالية والإفصاح والضريبة والصرف"],
+      ["بانكوك","THB","THB وUSD والأصول الرقمية المتوافقة","موافقة SEC ووثائق الطرح والوصاية وحدود التجزئة"],
+      ["كوالالمبور","MYR","MYR وUSD والأصول الرقمية المتوافقة","SC والتمويل الجماعي للأوراق المالية وحدود المستثمرين والضريبة"],
+      ["جاكرتا","IDR","IDR وUSD والأصول الرقمية المتوافقة","OJK وKYC والضريبة والصرف ومنصات التداول"],
+      ["مانيلا","PHP","PHP وUSD والأصول الرقمية المتوافقة","تسجيل SEC/الإعفاء وVASP وAML"],
+      ["أستانا / ألماتي","KZT","KZT وUSD والأصول الرقمية المتوافقة","الجهة التنظيمية والصندوق الرملي والضريبة والصرف"]
+    ]
+  },
+  ja:{
+    brandSub:"グローバル RWA・私募研究",
+    navOverview:"概要",navRegions:"地域",navCurrency:"通貨",navProcess:"プロセス",navFaq:"20問",navGrowth:"実行計画",navResources:"資料",navCompliance:"コンプライアンス",
+    themeJade:"翡翠青",themeOriental:"東方鎏金",themeForest:"森野緑",
+    heroBadge:"機関融資・RWA研究・限定私募",
+    heroTitleA:"EACO グローバル",heroTitleB:"適合的な私募・RWA 協働フレームワーク",
+    heroLead:"本資料は、適格機関、プロフェッショナル投資家、ライセンスを持つプラットフォーム、法律・税務・監査アドバイザー向けに、EACO の研究方向、地域参入評価、資金決済、情報開示の枠組みを説明します。公募、投資助言、収益保証、トークン購入の勧誘ではありません。",
+    ctaRegions:"優先評価都市",ctaCompliance:"合规境界",
+    metric1:"言語",metric2:"優先都市",metric3:"通貨・ステーブルコイン",metric4:"オフライン",
+    overviewTitle:"プロジェクト定位",overviewDesc:"EACO は AI・RWA・Web3・グローバル協働の研究対象となり得ますが、資金調達前に現地の法律、税務、証券、外為、AML、投資家適合性を確認する必要があります。",
+    tagAI:"AIと効率",tagRWA:"RWA",tagDAO:"DAOと協働",
+    card1Title:"認知と組織効率",card1Desc:"個々の認知向上、組織協働、知識資産化、インテリジェントワークフローを長期的な応用領域とします。",
+    card2Title:"実物資産との接続",card2Desc:"エネルギー、越境貿易、サプライチェーン、不動産など、検証可能なキャッシュフロー資産のトークン化を研究します。",
+    card3Title:"グローバル協働",card3Desc:"透明なルール、貢献記録、リスク監査、コミュニティガバナンスに基づく地域横断ネットワークを構築します。",
+    regionsTitle:"法律実現可能性の優先都市",regionsDesc:"以下は法律・商業調査を優先する地域であり、EACO の許認可取得や全住民への販売許可を意味しません。",
+    currencyTitle:"通貨、決済、交換の研究",currencyDesc:"調達通貨、ステーブルコイン、法貨の出入金、交換経路、税務処理は、現地監督機関、銀行、決済事業者、適合取引所の要求に従います。EACO は交換価格、流動性、収益を保証しません。",
+    colRegion:"地域/都市",colFiat:"現地通貨",colSettlement:"決済研究",colCheck:"主要審査",
+    processTitle:"私募と RWA の実行プロセス",processDesc:"推奨順序は、コンプライアンス構造、投資家スクリーニング、資金決済です。法的書類が整う前に宣伝や入金を行わないでください。",
+    step1T:"トークン分類",step1D:"現地弁護士が EACO をユーティリティ、ガバナンス、証券、投資契約、ステーブルコインなどに分類します。",
+    step2T:"発行構造",step2D:"発行主体、SPV、カストディ、口座、募集文書、開示義務、投資家制限を定義します。",
+    step3T:"適格投資家",step3D:"KYC、AML、制裁スクリーニング、リスク評価、適合性、非公開勧誘の確認を実施します。",
+    step4T:"資金と保管",step4D:"法貨、ステーブルコイン等の受領、保管、監査、返金、税務、AML 経路を明確にします。",
+    step5T:"RWA 資産検証",step5D:"所有権、キャッシュフロー、評価、監査、保険、法的瑕疵、償還メカニズムを確認します。",
+    step6T:"継続開示",step6D:"月次/四半期レポート、重要事項公告、オンチェーン記録、監査報告、投資家コミュニケーションを構築します。",
+    complianceTitle:"コンプライアンス境界とリスク",complianceDesc:"本ページは研究資料であり、法律意見、投資助言、募集文書、販売勧誘ではありません。",
+    noticeTitle:"重要な制限",
+    notice1:"中国本土主体に対する公開的なトークン発行融資、交換、取引、仲介、関連金融商品のマーケティングは禁止されています。海外主体も中国居住者に違法にサービスを提供してはいけません。",
+    notice2:"元本保証、固定収益、買戻し、価格上昇、配当、必ず儲かる等の約束はできません。予測は真実で監査可能な仮定に基づく必要があります。",
+    notice3:"EACO が証券、投資契約、集団投資計画、RWA 権利と認定された場合、登録、豁免、開示、ライセンス、サンドボックス手続きが必要になる可能性があります。",
+    notice4:"規制は変化し、自由区域、首長国、州、省、プラットフォームごとに異なります。調達前に現地弁護士、税理士、監査人の意見を取得してください。",
+    notice5:"価格変動、スマートコントラクト障害、保管リスク、流動性リスク、為替リスク、規制変更、原資産リスクにより元本を失う可能性があります。",
+    contractTitle:"EACO コントラクト",copyContract:"アドレスをコピー",openWebsite:"公式サイトを開く",
+    faqTitle:"EACO 私募クラウドファンディングに関する20の質問",faqDesc:"以下は投資家、パートナー、アドバイザーが構造とリスクを理解するための説明です。投資助言、募集文書、収益保証ではありません。",
+    growthTitle:"信頼できる私募資金調達の循環を早期に構築する方法",growthDesc:"スピードは、コンプライアンスの先行、標準化された資料、機関の裏付け、資金の閉ループ、継続開示から生まれます。収益誇張や公開販売の拡大ではありません。",
+    resourcesTitle:"EACO 資料と便利なリンク",resourcesDesc:"プロジェクト資料、オンチェーン情報、公式サイト、公開検証に使用します。調達前には弁護士、監査人、規制機関が確認した最新文書を優先してください。",
+    linkWebsite:"公式サイト",linkOrb:"OrbMarkets ページ",linkSolscan:"Solscan エクスプローラー",linkJupiter:"Jupiter",linkDex:"DEX Screener",linkGithub:"GitHub 組織",
+    resourceSummaryTitle:"基本情報",summaryName:"プロジェクト名",summaryChain:"ネットワーク",summaryCA:"コントラクトアドレス",summarySupply:"総供給量",summaryLP:"流動性",summaryVision:"基本理念",summaryGoals:"核心目標",summaryGoalsText:"個人の認知、組織効率、社会文明、地球の持続可能性を高め、100の認知モデルを統合する。",
+    footerDesc:"ポジティブエネルギー × 前向きな姿勢 × グローバル協働 × 継続最適化",
+    regionNote:"法律実現可能性調査のみ。発行前に現地法務意見が必要です。",
+    regions:[
+      {c:"ドバイ / アブダビ",m:"AED · USD",d:"VARA、ADGM、デジタル証券、RWA 規制を重点研究。発行ライセンス、開示、保管、マーケティング、投資家範囲を確認。",t:["VARA","ADGM","RWA"]},
+      {c:"シンガポール",m:"SGD · USD",d:"機関向けトークン化、ファンド、RWA 実証に適する。リテール募集とマーケティング制限が大きく、MAS ルールを確認。",t:["MAS","機関","トークン化"]},
+      {c:"香港",m:"HKD · USD",d:"ライセンスプラットフォーム、トークン化証券、ステーブルコイン、機関事業を研究。公開募集、仲介、保管は SFC/HKMA 審査が必要。",t:["SFC","HKMA","ステーブルコイン"]},
+      {c:"東京",m:"JPY · USD",d:"セキュリティトークンと金融商品規制が成熟。発行文書、開示、適合性、税務を完了する必要がある。",t:["FSA","セキュリティトークン","開示"]},
+      {c:"バンコク",m:"THB · USD",d:"デジタル資産発行、インフラトークン、セキュリティトークンを研究。SEC 承認、保管、開示、リテール制限を確認。",t:["SECタイ","ICO","RWA"]},
+      {c:"クアラルンプール",m:"MYR · USD",d:"資本市場、セキュリティトークン、クラウドファンディング、ライセンスプラットフォームを評価。投資家上限、調達上限、開示を個別確認。",t:["SCマレーシア","CF","証券"]},
+      {c:"ジャカルタ",m:"IDR · USD",d:"金融当局によるデジタル資産規制が進化中。発行、取引、保管、税務、外為を確認。",t:["OJK","KYC","税務"]},
+      {c:"マニラ",m:"PHP · USD",d:"セキュリティトークン、VASP 規制、適合取引所を研究。SEC 登録/豁免、AML、マーケティング制限を確認。",t:["SECフィリピン","VASP","私募"]},
+      {c:"アスタナ / アルマトイ",m:"KZT · USD",d:"規制サンドボックス、デジタル資産プラットフォーム、トークン化ツール、現地発行主体を評価。中央銀行、金融、税務、外為要件を確認。",t:["サンドボックス","KZT","デジタル資産"]}
+    ],
+    currencyRows:[
+      ["ドバイ / アブダビ","AED","USD、許可されたコンプライアントステーブルコイン、銀行送金","VARA/ADGM、AML、保管、開示、フリーゾーン主体"],
+      ["シンガポール","SGD","USD、コンプライアントステーブルコイン、機関銀行決済","MAS、証券/ファンド、適合性、リテール制限"],
+      ["香港","HKD","USD、HKD、規制ステーブルコインまたは銀行決済","SFC/HKMA、ライセンス、保管、マーケティング、分類"],
+      ["東京","JPY","JPY、USD または適合ステーブルコイン","FSA、金融商品、開示、税務、外為"],
+      ["バンコク","THB","THB、USD、適合デジタル資産","SEC 承認、募集文書、保管、リテール制限"],
+      ["クアラルンプール","MYR","MYR、USD、適合デジタル資産","SC、証券クラウドファンディング、投資家上限、税務"],
+      ["ジャカルタ","IDR","IDR、USD、適合デジタル資産","OJK、KYC、税務、外為、取引プラットフォーム"],
+      ["マニラ","PHP","PHP、USD、適合デジタル資産","SEC 登録/豁免、VASP、AML"],
+      ["アスタナ / アルマトイ","KZT","KZT、USD、適合デジタル資産","規制当局、サンドボックス、税務、外為"]
+    ]
+  },
+  th:{
+    brandSub:"RWA และ Private Placement ทั่วโลก",
+    navOverview:"ภาพรวม",navRegions:"พื้นที่",navCurrency:"สกุลเงิน",navProcess:"กระบวนการ",navFaq:"20 คำถาม",navGrowth:"แผนพัฒนา",navResources:"เอกสาร",navCompliance:"กฎหมาย",
+    themeJade:"หยก",themeOriental:"ทองตะวันออก",themeForest:"ป่าเขียว",
+    heroBadge:"การระดมทุนสถาบัน · ศึกษา RWA · การเสนอขายแบบจำกัด",
+    heroTitleA:"EACO ทั่วโลก",heroTitleB:"กรอบ Private Placement และ RWA ที่สอดคล้องกฎหมาย",
+    heroLead:"เอกสารนี้จัดทำเพื่อสถาบัน นักลงทุนมืออาชีพ แพลตฟอร์มที่ได้รับใบอนุญาต ทนายความ ผู้ตรวจสอบบัญชี และที่ปรึกษา เพื่ออธิบายทิศทาง EACO การประเมินตลาด การชำระเงิน และการเปิดเผยข้อมูล ไม่ใช่การเสนอขายต่อสาธารณชน คำแนะนำการลงทุน การรับประกันผลตอบแทน หรือคำเชิญซื้อโทเคน",
+    ctaRegions:"เมืองที่ควรประเมิน",ctaCompliance:"ข้อจำกัดด้านกฎหมาย",
+    metric1:"ภาษา",metric2:"เมืองหลัก",metric3:"สกุลเงิน/Stablecoin",metric4:"ไฟล์ออฟไลน์",
+    overviewTitle:"ตำแหน่งโครงการ",overviewDesc:"EACO สามารถศึกษาในฐานะระบบ AI RWA Web3 และการ协作ทั่วโลก แต่ก่อนระดมทุนต้องตรวจสอบกฎหมาย ภาษี หลักทรัพย์ การแลกเปลี่ยนเงินตรา AML และความเหมาะสมของนักลงทุนในแต่ละพื้นที่",
+    tagAI:"AI และประสิทธิภาพ",tagRWA:"สินทรัพย์จริง",tagDAO:"DAO และความร่วมมือ",
+    card1Title:"ความรู้และประสิทธิภาพ",card1Desc:"พัฒนาการใช้งานระยะยาวด้านการยกระดับความรู้ การทำงานร่วมกันขององค์กร การแปลงความรู้เป็นสินทรัพย์ และเวิร์กโฟลว์อัจฉริยะ",
+    card2Title:"เชื่อมโยงสินทรัพย์จริง",card2Desc:"ศึกษาโครงสร้างโทเคนของพลังงาน การค้าข้ามพรมแดน ห่วงโซ่อุปทาน อสังหาริมทรัพย์ และสินทรัพย์ที่มีกระแสเงินสดตรวจสอบได้",
+    card3Title:"ความร่วมมือทั่วโลก",card3Desc:"สร้างเครือข่ายข้ามภูมิภาคด้วยกฎที่โปร่งใส บันทึกผลงาน การตรวจสอบความเสี่ยง และการกำกับดูแลชุมชน",
+    regionsTitle:"เมืองที่ควรศึกษาความเป็นไปได้ทางกฎหมาย",regionsDesc:"พื้นที่เหล่านี้เป็นลำดับความสำคัญสำหรับการศึกษากฎหมายและธุรกิจเท่านั้น ไม่ได้หมายความว่า EACO ได้รับใบอนุญาตหรือสามารถขายให้ผู้อยู่อาศัยทุกคนได้",
+    currencyTitle:"สกุลเงิน การชำระเงิน และการแลกเปลี่ยน",currencyDesc:"สกุลเงินที่ใช้ระดมทุน stablecoin ช่องทางเข้า-ออกเงิน fiat และการแลกเปลี่ยนต้องเป็นไปตามข้อกำหนดของผู้กำกับดูแล ธนาคาร ผู้ให้บริการชำระเงิน และ exchange ที่合规 EACO ไม่รับประกันราคาแลกเปลี่ยน สภาพคล่อง หรือผลตอบแทน",
+    colRegion:"เมือง/ภูมิภาค",colFiat:"สกุลเงินท้องถิ่น",colSettlement:"ช่องทางชำระเงิน",colCheck:"การตรวจสอบหลัก",
+    processTitle:"กระบวนการ Private Placement และ RWA",processDesc:"แนะนำลำดับ: โครงสร้างกฎหมายก่อน คัดกรองนักลงทุนถัดไป และชำระเงินสุดท้าย หลีกเลี่ยงการโปรโมตหรือรับเงินก่อนเอกสารกฎหมายเสร็จ",
+    step1T:"การจำแนกโทเคน",step1D:"ทนายความท้องถิ่นกำหนดว่า EACO เป็น utility governance security investment contract stablecoin หรือประเภทอื่น",
+    step2T:"โครงสร้างการออก",step2D:"กำหนดผู้ออก SPV การดูแลทรัพย์สิน บัญชี เอกสารเสนอขาย หน้าที่เปิดเผย และข้อจำกัดนักลงทุน",
+    step3T:"นักลงทุนมีคุณสมบัติ",step3D:"ทำ KYC AML การคัดกรองมาตรการคว่ำบาตร ประเมินความเสี่ยง ความเหมาะสม และตรวจสอบว่าไม่ใช่การเสนอขายต่อสาธารณชน",
+    step4T:"เงินและการดูแล",step4D:"กำหนดการรับเงิน การดูแล การตรวจสอบ การคืนเงิน ภาษี และเส้นทาง AML สำหรับ fiat หรือ stablecoin",
+    step5T:"ตรวจสอบสินทรัพย์ RWA",step5D:"ตรวจสอบกรรมสิทธิ์ กระแสเงินสด การประเมินมูลค่า การตรวจสอบบัญชี ประกัน ข้อบกพร่องทางกฎหมาย และกลไกการไถ่ถอน",
+    step6T:"การเปิดเผยต่อเนื่อง",step6D:"สร้างรายงานรายเดือน/ไตรมาส การแจ้งเหตุสำคัญ บันทึกบน chain รายงานตรวจสอบ และการสื่อสารกับนักลงทุน",
+    complianceTitle:"ข้อจำกัดและคำเตือนความเสี่ยง",complianceDesc:"หน้านี้เป็นเอกสารศึกษา ไม่ใช่ความเห็นทางกฎหมาย คำแนะนำการลงทุน เอกสารเสนอขาย หรือคำเชิญซื้อ",
+    noticeTitle:"ข้อจำกัดสำคัญ",
+    notice1:"ห้ามระดมทุนโทเคนสาธารณะ การแลกเปลี่ยน การซื้อขาย การเป็นนายหน้า หรือการตลาดผลิตภัณฑ์การเงินที่เกี่ยวข้องต่อหน่วยงานในจีนแผ่นดินใหญ่ และห้ามหน่วยงานต่างประเทศให้บริการดังกล่าวแก่ผู้อยู่อาศัยในจีนอย่างผิดกฎหมาย",
+    notice2:"ห้ามรับประกันเงินต้น ผลตอบแทนคงที่ การซื้อคืน การขึ้นราคา เงินปันผล หรือผลกำไรแน่นอน การคาดการณ์ต้องอิงสมมติฐานจริงและตรวจสอบได้",
+    notice3:"หาก EACO ถูกจัดเป็นหลักทรัพย์ สัญญาการลงทุน กองทุนรวม หรือสิทธิ์ RWA อาจต้องลงทะเบียน ขอยกเว้น เปิดเผย ขอใบอนุญาต หรือเข้า sandbox",
+    notice4:"กฎหมายอาจเปลี่ยนแปลงและแตกต่างตามเขตปลอดภาษี เอมิเรต รัฐ จังหวัด และแพลตฟอร์ม ต้องปรึกษาทนายความ นักภาษี และผู้ตรวจสอบในท้องถิ่นก่อนระดมทุน",
+    notice5:"ความผันผวนของราคา ข้อผิดพลาดสัญญาอัจฉริยะ ความเสี่ยงการดูแลทรัพย์สิน สภาพคล่อง อัตราแลกเปลี่ยน การเปลี่ยนแปลงกฎหมาย และสินทรัพย์อ้างอิงอาจทำให้เงินต้นสูญเสีย",
+    contractTitle:"สัญญา EACO",copyContract:"คัดลอกที่อยู่",openWebsite:"เปิดเว็บไซต์ทางการ",
+    faqTitle:"20 คำถามที่พบบ่อยเกี่ยวกับการระดมทุนแบบ Private Placement ของ EACO",faqDesc:"ข้อมูลนี้ช่วยให้นักลงทุน พันธมิตร และที่ปรึกษาเข้าใจโครงสร้างและความเสี่ยง ไม่ใช่คำแนะนำการลงทุน เอกสารเสนอขาย หรือการรับประกันผลตอบแทน",
+    growthTitle:"จะสร้างวงจรการระดมทุนส่วนตัวที่น่าเชื่อถือได้เร็วขึ้นอย่างไร",growthDesc:"ความรวดเร็วมาจากการทำกฎหมายก่อน เอกสารมาตรฐาน การรับรองจากสถาบัน การปิดวงจรเงิน และการเปิดเผยต่อเนื่อง ไม่ใช่การอวดอ้างผลตอบแทนหรือขยายการขายต่อสาธารณชน",
+    resourcesTitle:"เอกสาร EACO และลิงก์ที่ใช้งานบ่อย",resourcesDesc:"ใช้ลิงก์เหล่านี้สำหรับเอกสาร โซ่บล็อกเว็บไซต์ทางการ และการตรวจสอบข้อมูลสาธารณะ ก่อนระดมทุนให้อิงเอกสารล่าสุดที่ทนายความ ผู้ตรวจสอบ และหน่วยงานกำกับดูแลยืนยัน",
+    linkWebsite:"เว็บไซต์ทางการ",linkOrb:"หน้า OrbMarkets",linkSolscan:"Solscan",linkJupiter:"Jupiter",linkDex:"DEX Screener",linkGithub:"GitHub",
+    resourceSummaryTitle:"ข้อมูลพื้นฐาน",summaryName:"ชื่อโครงการ",summaryChain:"เครือข่าย",summaryCA:"ที่อยู่สัญญา",summarySupply:"อุปทานรวม",summaryLP:"สภาพคล่อง",summaryVision:"แนวคิดหลัก",summaryGoals:"เป้าหมายหลัก",summaryGoalsText:"ยกระดับความรู้เฉพาะบุคคล ประสิทธิภาพองค์กร อารยธรรมสังคม ความยั่งยืนของโลก และรวมโมเดลความรู้ 100 แบบ",
+    footerDesc:"พลังงานบวก × ทัศนคติเชิงบวก × ความร่วมมือทั่วโลก × การปรับปรุงต่อเนื่อง",
+    regionNote:"เพื่อการศึกษาความเป็นไปได้ทางกฎหมายเท่านั้น ต้องมีความเห็นกฎหมายท้องถิ่นก่อนออกโทเคน",
+    regions:[
+      {c:"ดูไบ / อาบูดาบี",m:"AED · USD",d:"VARA ADGM หลักทรัพย์ดิจิทัล และ RWA เป็นประเด็นสำคัญ ตรวจสอบใบอนุญาต การเปิดเผย การดูแล การตลาด และขอบเขตนักลงทุน",t:["VARA","ADGM","RWA"]},
+      {c:"สิงคโปร์",m:"SGD · USD",d:"เหมาะกับการโทเคนิซชันสถาบัน กองทุน และการทดลอง RWA ข้อจำกัดการขายปลีกและการตลาดชัดเจน ตรวจสอบกฎ MAS",t:["MAS","สถาบัน","Tokenization"]},
+      {c:"ฮ่องกง",m:"HKD · USD",d:"ศึกษาแพลตฟอร์มที่ได้รับใบอนุญาต หลักทรัพย์โทเคน stablecoin และธุรกิจสถาบัน การเสนอขายสาธารณะ นายหน้า และการดูแลต้องผ่าน SFC/HKMA",t:["SFC","HKMA","Stablecoin"]},
+      {c:"โตเกียว",m:"JPY · USD",d:"กฎ security token และเครื่องมือการเงินมีความ成熟 ต้องมีเอกสารการออก การเปิดเผย ความเหมาะสม และภาษี",t:["FSA","Security token","Disclosure"]},
+      {c:"กรุงเทพ",m:"THB · USD",d:"ศึกษาการออกสินทรัพย์ดิจิทัล โทเคนโครงสร้างพื้นฐาน และ security token ตรวจสอบการอนุมัติ SEC การดูแล การเปิดเผย และข้อจำกัดรายย่อย",t:["SEC ไทย","ICO","RWA"]},
+      {c:"กัวลาลัมเปอร์",m:"MYR · USD",d:"ประเมินตลาดทุน security token crowdfunding และแพลตฟอร์มที่ได้รับใบอนุญาต ตรวจสอบจำนวนนักลงทุน วงเงิน และการเปิดเผยเป็นรายกรณี",t:["SC มาเลเซีย","Crowdfunding","Securities"]},
+      {c:"จาการ์ตา",m:"IDR · USD",d:"กฎสินทรัพย์ดิจิทัลพัฒนาภายใต้หน่วยงานการเงิน ตรวจสอบการออก การซื้อขาย การดูแล ภาษี และอัตราแลกเปลี่ยน",t:["OJK","KYC","ภาษี"]},
+      {c:"มะนิลา",m:"PHP · USD",d:"ศึกษา security token กฎ VASP และ exchange ที่合规 ตรวจสอบการลงทะเบียนหรือยกเว้น SEC AML และข้อจำกัดการตลาด",t:["SEC ฟิลิปปินส์","VASP","Private"]},
+      {c:"อัสตานา / อัลมาตี",m:"KZT · USD",d:"ประเมิน sandbox แพลตฟอร์มสินทรัพย์ดิจิทัล เครื่องมือโทเคนิซชัน และผู้ออกในท้องถิ่น ยืนยันข้อกำหนดธนาคารกลาง การเงิน ภาษี และ FX",t:["Sandbox","KZT","Digital assets"]}
+    ],
+    currencyRows:[
+      ["ดูไบ / อาบูดาบี","AED","USD stablecoin ที่อนุญาต และการโอนผ่านธนาคาร","VARA/ADGM AML การดูแล การเปิดเผย นิติบุคคลเขตปลอดภาษี"],
+      ["สิงคโปร์","SGD","USD stablecoin และการชำระเงินสถาบัน","MAS หลักทรัพย์/กองทุน ความเหมาะสม ข้อจำกัดรายย่อย"],
+      ["ฮ่องกง","HKD","USD HKD stablecoin ที่กำกับ หรือการชำระผ่านธนาคาร","SFC/HKMA ใบอนุญาต การดูแล การตลาด การจำแนก"],
+      ["โตเกียว","JPY","JPY USD หรือ stablecoin ที่合规","FSA เครื่องมือการเงิน การเปิดเผย ภาษี FX"],
+      ["กรุงเทพ","THB","THB USD และสินทรัพย์ดิจิทัลที่合规","SEC อนุมัติ เอกสารเสนอขาย การดูแล ข้อจำกัดรายย่อย"],
+      ["กัวลาลัมเปอร์","MYR","MYR USD และสินทรัพย์ดิจิทัลที่合规","SC securities crowdfunding จำนวนนักลงทุน ภาษี"],
+      ["จาการ์ตา","IDR","IDR USD และสินทรัพย์ดิจิทัลที่合规","OJK KYC ภาษี FX แพลตฟอร์มซื้อขาย"],
+      ["มะนิลา","PHP","PHP USD และสินทรัพย์ดิจิทัลที่合规","SEC ลงทะเบียน/ยกเว้น VASP AML"],
+      ["อัสตานา / อัลมาตี","KZT","KZT USD และสินทรัพย์ดิจิทัลที่合规","หน่วยงานกำกับ sandbox ภาษี FX"]
+    ]
+  },
+  ms:{
+    brandSub:"RWA & Penempatan Persendirian Global",
+    navOverview:"Ringkasan",navRegions:"Wilayah",navCurrency:"Mata Wang",navProcess:"Proses",navFaq:"20 Soalan",navGrowth:"Pelan",navResources:"Sumber",navCompliance:"Pematuhan",
+    themeJade:"Jed",themeOriental:"Emas Timur",themeForest:"Hutan",
+    heroBadge:"Pembiayaan institusi · Kajian RWA · Penawaran persendirian terhad",
+    heroTitleA:"EACO Global",heroTitleB:"Rangka Kerja Penempatan Persendirian & RWA yang Patuh",
+    heroLead:"Bahan ini ditujukan kepada institusi layak, pelabur profesional, platform berlesen, peguam, juruaudit dan penasihat. Ia menerangkan hala tuju EACO, penilaian wilayah, penyelesaian dan pendedahan. Ia bukan tawaran awam, nasihat pelaburan, jaminan pulangan atau jemputan membeli token.",
+    ctaRegions:"Bandar keutamaan",ctaCompliance:"Sempadan pematuhan",
+    metric1:"Bahasa",metric2:"Bandar keutamaan",metric3:"Laluan FX/stablecoin",metric4:"Fail luar talian",
+    overviewTitle:"Kedudukan projek",overviewDesc:"EACO boleh dikaji sebagai ekosistem AI, RWA, Web3 dan kerjasama global. Sebelum pengumpulan dana, semakan undang-undang, cukai, sekuriti, pertukaran asing, AML dan kesesuaian pelabur diperlukan.",
+    tagAI:"AI & kecekapan",tagRWA:"Aset sebenar",tagDAO:"DAO & kerjasama",
+    card1Title:"Kognisi & kecekapan organisasi",card1Desc:"Membangunkan aplikasi jangka panjang围绕 peningkatan kognisi, kerjasama organisasi, pengasetan pengetahuan dan aliran kerja pintar.",
+    card2Title:"Sambungan aset sebenar",card2Desc:"Mengkaji struktur tokenisasi untuk tenaga, perdagangan rentas sempadan, rantaian bekalan, hartanah dan aset aliran tunai lain yang boleh disahkan.",
+    card3Title:"Kerjasama global",card3Desc:"Membina rangkaian merentas wilayah melalui peraturan telus, rekod sumbangan, audit risiko dan tadbir urus komuniti.",
+    regionsTitle:"Bandar keutamaan kajian kebolehdayaan undang-undang",regionsDesc:"Wilayah ini hanya untuk kajian undang-undang dan komersial awal. Ia bukan lesen, kebenaran atau izin untuk memasarkan kepada semua penduduk.",
+    currencyTitle:"Mata wang, penyelesaian dan pertukaran",currencyDesc:"Mata wang pengumpulan, stablecoin, saluran fiat masuk/keluar dan pertukaran mesti mematuhi pengawal selia, bank, penyedia pembayaran dan bursa yang patuh. EACO tidak menjamin harga pertukaran, kecairan atau pulangan.",
+    colRegion:"Bandar/Wilayah",colFiat:"Mata wang tempatan",colSettlement:"Laluan penyelesaian",colCheck:"Semakan utama",
+    processTitle:"Proses penempatan persendirian & RWA",processDesc:"Gunakan urutan: struktur pematuhan dahulu, saringan pelabur kedua, penyelesaian dana terakhir. Elakkan pemasaran atau kutipan dana sebelum dokumen undang-undang lengkap.",
+    step1T:"Klasifikasi token",step1D:"Peguam tempatan menentukan sama ada EACO ialah utiliti, token tadbir urus, sekuriti, kontrak pelaburan, stablecoin atau kategori lain.",
+    step2T:"Struktur penerbitan",step2D:"Tentukan pengeluar, SPV, penjagaan, akaun, dokumen tawaran, kewajipan pendedahan dan had pelabur.",
+    step3T:"Pelabur layak",step3D:"Laksanakan KYC, AML, saringan sekatan, penilaian risiko, kesesuaian dan pengesahan bukan tawaran awam.",
+    step4T:"Dana & penjagaan",step4D:"Jelaskan penerimaan, penjagaan, audit, bayaran balik, cukai dan laluan AML untuk fiat atau stablecoin.",
+    step5T:"Pengesahan RWA",step5D:"Sahkan pemilikan, aliran tunai, penilaian, audit, insurans, kecacatan undang-undang dan mekanisme penebusan.",
+    step6T:"Pendedahan berterusan",step6D:"Wujudkan laporan bulanan/suku tahunan, pengumuman peristiwa material, rekod rantaian, audit dan komunikasi pelabur.",
+    complianceTitle:"Sempadan pematuhan & amaran risiko",complianceDesc:"Halaman ini hanya bahan kajian, bukan nasihat undang-undang, nasihat pelaburan, dokumen tawaran atau jemputan jualan.",
+    noticeTitle:"Batasan penting",
+    notice1:"Pembiayaan token awam, pertukaran, perdagangan, perantaraan atau pemasaran produk kewangan berkaitan kepada entiti di China daratan adalah dilarang. Entiti luar juga tidak boleh menyediakan perkhidmatan sedemikian secara tidak sah kepada penduduk China.",
+    notice2:"Jangan janjikan perlindungan modal, pendapatan tetap, belian balik, kenaikan harga, dividen atau keuntungan pasti. Unjuran mesti berasaskan andaian yang sebenar dan boleh diaudit.",
+    notice3:"Jika EACO dianggap sebagai sekuriti, kontrak pelaburan, skim pelaburan kolektif atau hak RWA, pendaftaran, pengecualian, pendedahan, lesen atau prosedur sandbox mungkin diperlukan.",
+    notice4:"Peraturan boleh berubah dan berbeza mengikut zon bebas, emiriah, negeri, wilayah dan platform. Dapatkan nasihat peguam, cukai dan audit tempatan sebelum pengumpulan.",
+    notice5:"Kemeruapan harga, kegagalan kontrak pintar, risiko penjagaan, kecairan, pertukaran asing, perubahan peraturan dan risiko aset asas boleh menyebabkan kehilangan modal.",
+    contractTitle:"Kontrak EACO",copyContract:"Salin alamat",openWebsite:"Buka laman rasmi",
+    faqTitle:"20 Soalan Lazim tentang Penempatan Persendirian EACO",faqDesc:"Maklumat ini membantu pelabur, rakan kongsi dan penasihat memahami struktur serta risiko. Ia bukan nasihat pelaburan, dokumen tawaran atau jaminan pulangan.",
+    growthTitle:"Bagaimana membina kitaran pembiayaan persendirian yang boleh dipercayai dengan lebih pantas",growthDesc:"Kelajuan datang daripada pematuhan awal, bahan piawai, pengesahan institusi, aliran dana tertutup dan pendedahan berterusan—bukan dakwaan pulangan atau jualan awam yang lebih luas.",
+    resourcesTitle:"Sumber EACO dan pautan berguna",resourcesDesc:"Gunakan pautan ini untuk bahan projek, data rantaian, laman rasmi dan pengesahan awam. Sebelum pengumpulan dana, rujuk dokumen terkini yang disahkan peguam, juruaudit dan pengawal selia.",
+    linkWebsite:"Laman rasmi",linkOrb:"Halaman OrbMarkets",linkSolscan:"Solscan",linkJupiter:"Jupiter",linkDex:"DEX Screener",linkGithub:"Organisasi GitHub",
+    resourceSummaryTitle:"Maklumat asas",summaryName:"Nama projek",summaryChain:"Rangkaian",summaryCA:"Alamat kontrak",summarySupply:"Jumlah bekalan",summaryLP:"Kecairan",summaryVision:"Falsafah",summaryGoals:"Matlamat utama",summaryGoalsText:"Meningkatkan kognisi individu, kecekapan organisasi, tamadun sosial dan kelestarian Bumi serta menyatukan 100 model kognitif.",
+    footerDesc:"Tenaga positif × Sikap positif × Kerjasama global × Penambahbaikan berterusan",
+    regionNote:"Untuk kajian kebolehdayaan undang-undang sahaja; nasihat peguam tempatan diperlukan sebelum penerbitan.",
+    regions:[
+      {c:"Dubai / Abu Dhabi",m:"AED · USD",d:"VARA, ADGM, sekuriti digital dan RWA ialah bidang kajian utama. Semak lesen penerbitan, pendedahan, penjagaan, pemasaran dan skop pelabur.",t:["VARA","ADGM","RWA"]},
+      {c:"Singapura",m:"SGD · USD",d:"Sesuai untuk tokenisasi institusi, dana dan perintis RWA. Had pemasaran dan pelabur runcit jelas; nilai peraturan MAS.",t:["MAS","Institusi","Tokenisasi"]},
+      {c:"Hong Kong",m:"HKD · USD",d:"Kaji platform berlesen, token sekuriti, stablecoin dan perniagaan institusi. Tawaran awam, perantaraan dan penjagaan memerlukan semakan SFC/HKMA.",t:["SFC","HKMA","Stablecoin"]},
+      {c:"Tokyo",m:"JPY · USD",d:"Peraturan token keselamatan dan instrumen kewangan matang. Lengkapkan dokumen penerbitan, pendedahan, kesesuaian dan cukai.",t:["FSA","Token keselamatan","Pendedahan"]},
+      {c:"Bangkok",m:"THB · USD",d:"Kaji penerbitan aset digital, token infrastruktur dan token keselamatan. Semak kelulusan SEC, penjagaan, pendedahan dan had runcit.",t:["SEC Thailand","ICO","RWA"]},
+      {c:"Kuala Lumpur",m:"MYR · USD",d:"Nilai pasaran modal, token keselamatan, crowdfunding dan platform berlesen. Had pelabur, had kutipan dan pendedahan perlu disemak kes demi kes.",t:["SC Malaysia","Crowdfunding","Sekuriti"]},
+      {c:"Jakarta",m:"IDR · USD",d:"Peraturan aset digital berkembang di bawah pengawal selia kewangan. Semak penerbitan, perdagangan, penjagaan, cukai dan FX.",t:["OJK","KYC","Cukai"]},
+      {c:"Manila",m:"PHP · USD",d:"Kaji token keselamatan, peraturan VASP dan bursa patuh. Semak pendaftaran/pengecualian SEC, AML dan had pemasaran.",t:["SEC Filipina","VASP","Swasta"]},
+      {c:"Astana / Almaty",m:"KZT · USD",d:"Nilai sandbox kawal selia, platform aset digital, alat tokenisasi dan pengeluar tempatan. Sahkan keperluan bank pusat, kewangan, cukai dan FX.",t:["Sandbox","KZT","Aset digital"]}
+    ],
+    currencyRows:[
+      ["Dubai / Abu Dhabi","AED","USD, stablecoin patuh jika dibenarkan, pemindahan bank","VARA/ADGM, AML, penjagaan, pendedahan, entiti zon bebas"],
+      ["Singapura","SGD","USD, stablecoin patuh, penyelesaian perbankan institusi","MAS, sekuriti/dana, kesesuaian, had runcit"],
+      ["Hong Kong","HKD","USD, HKD, stablecoin terkawal atau penyelesaian bank","SFC/HKMA, lesen, penjagaan, pemasaran, klasifikasi"],
+      ["Tokyo","JPY","JPY, USD atau stablecoin patuh","FSA, instrumen kewangan, pendedahan, cukai, FX"],
+      ["Bangkok","THB","THB, USD, aset digital patuh","Kelulusan SEC, dokumen tawaran, penjagaan, had runcit"],
+      ["Kuala Lumpur","MYR","MYR, USD, aset digital patuh","SC, crowdfunding sekuriti, had pelabur, cukai"],
+      ["Jakarta","IDR","IDR, USD, aset digital patuh","OJK, KYC, cukai, FX, platform perdagangan"],
+      ["Manila","PHP","PHP, USD, aset digital patuh","Pendaftaran/pengecualian SEC, VASP, AML"],
+      ["Astana / Almaty","KZT","KZT, USD, aset digital patuh","Pengawal selia, sandbox, cukai, FX"]
+    ]
+  },
+  kk:{
+    brandSub:"Жаһандық RWA және жеке орналастыру",
+    navOverview:"Шолу",navRegions:"Өңірлер",navCurrency:"Валюта",navProcess:"Процесс",navFaq:"20 сұрақ",navGrowth:"Жоспар",navResources:"Ресурстар",navCompliance:"Комплаенс",
+    themeJade:"Жаде",themeOriental:"Шығыс алтыны",themeForest:"Орман",
+    heroBadge:"Институттық қаржыландыру · RWA зерттеу · шектеулі жеке ұсыныс",
+    heroTitleA:"EACO Global",heroTitleB:"Комплаенсты жеке орналастыру және RWA框架",
+    heroLead:"Бұл материал білікті институттарға, кәсіби инвесторларға, лицензияланған платформаларға, заңгерлерге және аудиторларға арналған. Ол EACO бағытын, өңірлік бағалауды, есеп айырысуды және ақпаратты ашуды түсіндіреді. Бұл көпшілікке арналған ұсыныс, инвестициялық кеңес, кіріс кепілдігі немесе токен сатып алу шақыруы емес.",
+    ctaRegions:"Басым қалалар",ctaCompliance:"Комплаенс шектеулері",
+    metric1:"Тілдер",metric2:"Басым қалалар",metric3:"Валюта/стабилкоин",metric4:"Офлайн файл",
+    overviewTitle:"Жобаның позициясы",overviewDesc:"EACO-ны AI, RWA, Web3 және жаһандық ынтымақтастық экожүйесі ретінде зерттеуге болады, бірақ қаржыландырудан бұрын жергілікті заң, салық, бағалы қағаздар, валюта, AML және инвестор жарамдылығын тексеру қажет.",
+    tagAI:"AI және тиімділік",tagRWA:"Нақты активтер",tagDAO:"DAO және ынтымақтастық",
+    card1Title:"Таным мен ұйым тиімділігі",card1Desc:"Жеке танымды арттыру, ұйымдық ынтымақтастық, білімді активке айналдыру және интеллектуалды жұмыс ағындары бойынша ұзақ мерзімді қолданбалар.",
+    card2Title:"Нақты активтермен байланыс",card2Desc:"Энергетика, трансшекаралық сауда, жеткізу тізбегі, жылжымайтын мүлік және тексерілетін ақша ағындары бар басқа активтерді токенизациялау құрылымдарын зерттеу.",
+    card3Title:"Жаһандық ынтымақтастық",card3Desc:"Ашық ережелер, үлес жазбалары, тәуекел аудиті және қоғамдық басқару негізінде өңіраралық желі құру.",
+    regionsTitle:"Құқықтық мүмкіндікті зерттеуге басым қалалар",regionsDesc:"Бұл өңірлер тек құқықтық және коммерциялық зерттеу үшін басымдыққа ие. EACO лицензия алғанын немесе барлық тұрғындарға сатуға рұқсат берілгенін білдірмейді.",
+    currencyTitle:"Валюта, есеп айырысу және айырбастау",currencyDesc:"Қаржыландыру валюталары, стабилкоиндер, фиат кіру/шығу жолдары және айырбастау жергілікті реттеушілердің, банктердің, төлем провайдерлері мен сәйкес биржалардың талаптарына сәйкес болуы керек. EACO айырбастау бағасын, өтімділікті немесе кірісті кепілдемейді.",
+    colRegion:"Қала/Өңір",colFiat:"Жергілікті валюта",colSettlement:"Есеп айырысу жолы",colCheck:"Негізгі тексеру",
+    processTitle:"Жеке орналастыру және RWA процесі",processDesc:"Дұрыс рет: алдымен комплаенс құрылымы, содан инвесторларды іріктеу, соңында есеп айырысу. Заңдық құжаттар дайын болмай тұрып жарнама немесе қаражат жинамаңыз.",
+    step1T:"Токен классификациясы",step1D:"Жергілікті заңгер EACO утилита, басқару токені, бағалы қағаз, инвестициялық келісім, стабилкоин немесе басқа санат екенін анықтайды.",
+    step2T:"Шығару құрылымы",step2D:"Эмитентті, SPV, кастоди, шоттарды, ұсыныс құжаттарын, ақпарат ашу міндеттерін және инвестор шектеулерін анықтау.",
+    step3T:"Жарамды инвесторлар",step3D:"KYC, AML, санкцияларды скрининг, тәуекел бағасы, жарамдылық және көпшілікке емес ұсынысты тексеру.",
+    step4T:"Қаражат және сақтау",step4D:"Фиат немесе стабилкоиндарды қабылдау, сақтау, аудит, қайтару, салық және AML жолдарын нақтылау.",
+    step5T:"RWA активін тексеру",step5D:"Меншік, ақша ағыны, бағалау, аудит, сақтандыру, заңдық кемшіліктер және өтеу механизмін тексеру.",
+    step6T:"Үздіксіз ақпарат ашу",step6D:"Айлық/тоқсандық есептер, маңызды оқиғалар хабарламасы, тізбек жазбалары, аудит және инвестор коммуникациясын құру.",
+    complianceTitle:"Комплаенс шектеулері және тәуекел",complianceDesc:"Бұл бет зерттеу материалы ғана; заңдық кеңес, инвестициялық кеңес, ұсыныс құжаты немесе сату шақыруы емес.",
+    noticeTitle:"Маңызды шектеулер",
+    notice1:"Қытай материкіндегі субъектілерге көпшілікке арналған токен шығару қаржыландыру, айырбастау, сауда, делдалдық немесе байланысты қаржылық өнім маркетингі тыйым салынған. Шетелдік субъектілер де Қытай тұрғындарына заңсыз қызмет көрсете алмайды.",
+    notice2:"Негізгі капиталды қорғау, тұрақты кіріс, кері сатып алу, баға өсуі, дивиденд немесе «міндетті пайда» уәде етілмеу керек. Кез келген болжам нақты және аудиттелетін болжамдарға негізделуі керек.",
+    notice3:"Егер EACO бағалы қағаз, инвестициялық келісім, ұжымдық инвестиция схемасы немесе RWA құқығы деп танылса, тіркеу, босату, ақпарат ашу, лицензия немесе sandbox процедуралары қажет болуы мүмкін.",
+    notice4:"Ережелер өзгеруі мүмкін және еркін аймақтар, эмираттар, штаттар, провинциялар мен платформалар арасында әртүрлі. Қаржыландырудан бұрын жергілікті заңгер, салық маманы және аудитор пікірін алу керек.",
+    notice5:"Баға құбылмалылығы, смарт-контракт ақаулары, сақтау тәуекелі, өтімділік, валюта бағамы, реттеу өзгерісі және негізгі актив тәуекелі негізгі капиталдың жоғалуына әкелуі мүмкін.",
+    contractTitle:"EACO келісімшарты",copyContract:"Мекенжайды көшіру",openWebsite:"Ресми сайтты ашу",
+    faqTitle:"EACO жеке орналастыру туралы 20 сұрақ",faqDesc:"Бұл материал инвесторларға, серіктестерге және кеңесшілерге құрылым мен тәуекелді түсінуге көмектеседі. Ол инвестициялық кеңес, ұсыныс құжаты немесе кіріс кепілдігі емес.",
+    growthTitle:"Сенімді жеке қаржыландыру циклін қалай тезірек құруға болады",growthDesc:"Жылдамдық комплаенсты алдыға қою, стандартталған құжаттар, институттық растау, жабық ақша ағыны және үздіксіз ашудан келеді; кірісті арттыру немесе көпшілікке сатуды кеңейту арқылы емес.",
+    resourcesTitle:"EACO материалдары және пайдалы сілтемелер",resourcesDesc:"Бұл сілтемелер жоба материалдары, тізбек деректері, ресми сайт және көпшілік тексеру үшін. Қаржыландырудан бұрын заңгерлер, аудиторлар және реттеушілер растайтын соңғы құжаттарды пайдаланыңыз.",
+    linkWebsite:"Ресми сайт",linkOrb:"OrbMarkets бетi",linkSolscan:"Solscan",linkJupiter:"Jupiter",linkDex:"DEX Screener",linkGithub:"GitHub ұйымы",
+    resourceSummaryTitle:"Негізгі ақпарат",summaryName:"Жоба атауы",summaryChain:"Желі",summaryCA:"Келісімшарт мекенжайы",summarySupply:"Жалпы ұсыныс",summaryLP:"Өтімділік",summaryVision:"Философия",summaryGoals:"Негізгі мақсаттар",summaryGoalsText:"Жеке танымды, ұйымдық тиімділікті, қоғам өркениетін және Жер тұрақтылығын арттыру; 100 таным моделін біріктіру.",
+    footerDesc:"Позитивті энергия × Позитивті көзқарас × Жаһандық ынтымақтастық × Үздіксіз оңтайландыру",
+    regionNote:"Тек құқықтық мүмкіндікті зерттеу үшін; шығарудан бұрын жергілікті заңдық пікір қажет.",
+    regions:[
+      {c:"Дубай / Абу-Даби",m:"AED · USD",d:"VARA, ADGM, цифрлық бағалы қағаздар және RWA ережелері негізгі зерттеу бағыты. Шығару лицензиясын, ашуды, сақтауды, маркетингті және инвестор ауқымын тексеру.",t:["VARA","ADGM","RWA"]},
+      {c:"Сингапур",m:"SGD · USD",d:"Институттық токенизация, қорлар және RWA пилоттары үшін қолайлы. Бөлшек инвестиция мен маркетинг шектеулері айқын; MAS ережелерін бағалау.",t:["MAS","Институт","Токенизация"]},
+      {c:"Гонконг",m:"HKD · USD",d:"Лицензияланған платформалар, токенизацияланған бағалы қағаздар, стабилкоиндар және институттық бизнес. Көпшілік ұсынысы, делдалдық және сақтау SFC/HKMA тексеруін талап етеді.",t:["SFC","HKMA","Стабилкоин"]},
+      {c:"Токио",m:"JPY · USD",d:"Қауіпсіздік токендері мен қаржылық құралдар реттеуі жетілген. Шығару құжаттарын, ашуды, жарамдылықты және салықты аяқтау.",t:["FSA","Security token","Ашу"]},
+      {c:"Бангкок",m:"THB · USD",d:"Цифрлық актив шығару, инфрақұрылым токендері және қауіпсіздік токендерін зерттеу. SEC мақұлдауын, сақтауды, ашуды және бөлшек шектеулерді тексеру.",t:["SEC Тайланд","ICO","RWA"]},
+      {c:"Куала-Лумпур",m:"MYR · USD",d:"Капитал нарығы, қауіпсіздік токендері, краудфандинг және лицензияланған платформаларды бағалау. Инвестор шектеулері, жинау лимиті және ашу жеке тексеріледі.",t:["SC Малайзия","Crowdfunding","Бағалы қағаз"]},
+      {c:"Джакарта",m:"IDR · USD",d:"Цифрлық актив ережелері қаржылық органдар alatt дамып жатыр. Шығару, сауда, сақтау, салық және валюта жолдарын тексеру.",t:["OJK","KYC","Салық"]},
+      {c:"Манила",m:"PHP · USD",d:"Қауіпсіздік токендері, VASP ережелері және сәйкес биржаларды зерттеу. SEC тіркеу/босату, AML және маркетинг шектеулерін тексеру.",t:["SEC Филиппин","VASP","Жеке"]},
+      {c:"Астана / Алматы",m:"KZT · USD",d:"Реттеу sandbox, цифрлық актив платформалары, токенизация құралдары және жергілікті эмитенттерді бағалау. Орталық банк, қаржы, салық және FX талаптарын растау.",t:["Sandbox","KZT","Цифрлық актив"]}
+    ],
+    currencyRows:[
+      ["Дубай / Абу-Даби","AED","USD, рұқсат етілген стабилкоиндар, банктік аударым","VARA/ADGM, AML, сақтау, ашу, еркін аймақ субъектісі"],
+      ["Сингапур","SGD","USD, сәйкес стабилкоиндар, институттық банктік есеп айырысу","MAS, бағалы қағаз/қор, жарамдылық, бөлшек шектеу"],
+      ["Гонконг","HKD","USD, HKD, реттелетін стабилкоиндар немесе банктік есеп айырысу","SFC/HKMA, лицензия, сақтау, маркетинг, классификация"],
+      ["Токио","JPY","JPY, USD немесе сәйкес стабилкоиндар","FSA, қаржылық құралдар, ашу, салық, FX"],
+      ["Бангкок","THB","THB, USD, сәйкес цифрлық активтер","SEC мақұлдауы, ұсыныс құжаттары, сақтау, бөлшек шектеу"],
+      ["Куала-Лумпур","MYR","MYR, USD, сәйкес цифрлық активтер","SC, бағалы қағаз краудфандингі, инвестор лимиті, салық"],
+      ["Джакарта","IDR","IDR, USD, сәйкес цифрлық активтер","OJK, KYC, салық, FX, сауда платформасы"],
+      ["Манила","PHP","PHP, USD, сәйкес цифрлық активтер","SEC тіркеу/босату, VASP, AML"],
+      ["Астана / Алматы","KZT","KZT, USD, сәйкес цифрлық активтер","Реттеуші, sandbox, салық, FX"]
+    ]
+  }
+};
+
+function t(key){
+  const lang = document.getElementById("lang").value;
+  return I18N[lang][key] ?? I18N.en[key] ?? key;
+}
+
+function render(){
+  const lang = document.getElementById("lang").value;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = "EACO · " + t("heroTitleB");
+
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.getAttribute("data-i18n");
+    el.textContent = t(key);
+  });
+
+  const faqGrid = document.getElementById("faqGrid");
+  faqGrid.innerHTML = "";
+  FAQ_DATA.forEach((item,index)=>{
+    const details = document.createElement("details");
+    details.className = "faq";
+    const summary = document.createElement("summary");
+    const q = document.createElement("span");
+    q.textContent = `${index+1}. ${item.q}`;
+    const answer = document.createElement("div");
+    answer.className = "answer";
+    answer.textContent = item.a;
+    summary.appendChild(q);
+    details.appendChild(summary);
+    details.appendChild(answer);
+    faqGrid.appendChild(details);
+  });
+
+  const roadmapGrid = document.getElementById("roadmapGrid");
+  roadmapGrid.innerHTML = "";
+  ROADMAP_DATA.forEach((item)=>{
+    const phase = document.createElement("div");
+    phase.className = "phase";
+    const parts = item.t.split(/[：:]/);
+    const num = document.createElement("div");
+    num.className = "num";
+    num.textContent = parts[0].trim();
+    const h3 = document.createElement("h3");
+    h3.textContent = parts.slice(1).join("：").trim();
+    const p = document.createElement("p");
+    p.textContent = item.d;
+    phase.append(num,h3,p);
+    roadmapGrid.appendChild(phase);
+  });
+
+  const grid = document.getElementById("regionGrid");
+  grid.innerHTML = "";
+  I18N[lang].regions.forEach(r=>{
+    const article = document.createElement("article");
+    article.className = "region";
+    article.innerHTML = `
+      <div class="region-top">
+        <div><h3></h3><div class="city"></div></div>
+        <span class="pill gold"></span>
+      </div>
+      <p></p>
+      <div class="meta">${r.t.map(x=>`<span class="pill">${x}</span>`).join("")}</div>
+      <div style="margin-top:14px;color:var(--muted);font-size:12px">${t("regionNote")}</div>
+    `;
+    article.querySelector("h3").textContent = r.c;
+    article.querySelector(".city").textContent = r.m;
+    article.querySelector(".pill.gold").textContent = r.m;
+    article.querySelector("p").textContent = r.d;
+    grid.appendChild(article);
+  });
+
+  const body = document.getElementById("currencyBody");
+  body.innerHTML = "";
+  I18N[lang].currencyRows.forEach(row=>{
+    const tr = document.createElement("tr");
+    row.forEach((cell,i)=>{
+      const td = document.createElement("td");
+      td.textContent = cell;
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+}
+
+document.getElementById("lang").addEventListener("change", render);
+
+function applyTheme(theme){
+  const allowed = ["jade","oriental","forest"];
+  const selected = allowed.includes(theme) ? theme : "jade";
+  document.body.dataset.theme = selected;
+  try{ localStorage.setItem("eaco-theme", selected); }catch(e){}
+  document.querySelectorAll(".theme-btn").forEach(btn=>{
+    btn.classList.toggle("active", btn.dataset.theme === selected);
+    btn.setAttribute("aria-pressed", btn.dataset.theme === selected ? "true" : "false");
+  });
+}
+
+document.querySelectorAll(".theme-btn").forEach(btn=>{
+  btn.addEventListener("click", ()=>applyTheme(btn.dataset.theme));
+});
+
+try{
+  localStorage.removeItem("eaco-theme");
+}catch(e){}
+applyTheme("jade");
+
+function showToast(msg){
+  const toast = document.getElementById("toast");
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"), 1800);
+}
+
+document.getElementById("copyContract").addEventListener("click", async ()=>{
+  try{
+    await navigator.clipboard.writeText(CONTRACT);
+    showToast("Copied");
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = CONTRACT;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    showToast("Copied");
+  }
+});
+
+render();
+</script>
+</body>
+</html>
