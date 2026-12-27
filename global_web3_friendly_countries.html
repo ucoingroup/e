@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球比特币 & Web3 高度友好国家清单（离线版）</title>
+<style>
+  /* ===== 主题一：雅致白（现代商务浅色） ===== */
+  :root, [data-theme="light"]{
+    --bg:#f5f7f9; --card:#ffffff; --text:#1c2330; --muted:#5b6573;
+    --line:#e4e8ee; --accent:#2f7d4f; --accent-soft:#e8f3ec;
+    --tag:#eef2f6; --hover:#fafbfc; --shadow:0 1px 3px rgba(20,30,50,.08);
+    --btn:#ffffff; --btn-border:#e4e8ee;
+  }
+  /* ===== 主题二：墨韵金（深色国风） ===== */
+  [data-theme="dark"]{
+    --bg:#12151a; --card:#1d2229; --text:#ece6d6; --muted:#a79f8a;
+    --line:#2c333c; --accent:#c9a24b; --accent-soft:#2a2517;
+    --tag:#262c34; --hover:#222831; --shadow:0 1px 4px rgba(0,0,0,.4);
+    --btn:#1d2229; --btn-border:#333b45;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+    padding:24px 16px 48px;transition:background .25s,color .25s;
+  }
+  [data-theme="dark"] body{
+    font-family:"Songti SC","STSong","Noto Serif SC",-apple-system,"PingFang SC","Microsoft YaHei",serif;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+
+  .topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .topbar h1{font-size:22px;font-weight:700}
+  .controls{display:flex;gap:8px;flex-wrap:wrap}
+  .seg{display:flex;border:1px solid var(--btn-border);border-radius:9px;overflow:hidden;background:var(--btn)}
+  .seg button{
+    border:none;background:transparent;color:var(--muted);padding:7px 13px;font-size:13px;cursor:pointer;
+    font-family:inherit;transition:background .2s,color .2s;
+  }
+  .seg button.active{background:var(--accent);color:#fff}
+  .seg:not(.theme) button.active{color:#fff}
+
+  .meta{color:var(--muted);font-size:13px;margin-bottom:14px}
+
+  .note{
+    background:var(--accent-soft);border-left:3px solid var(--accent);
+    padding:12px 14px;border-radius:8px;font-size:13px;margin:14px 0 20px;
+  }
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+  .toolbar input[type="text"],.toolbar select{
+    padding:9px 12px;border:1px solid var(--line);border-radius:8px;
+    background:var(--card);font-size:14px;color:var(--text);min-width:160px;font-family:inherit;
+  }
+  .toolbar input[type="text"]{flex:1;min-width:200px}
+  .count{margin-left:auto;color:var(--muted);font-size:13px}
+
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  thead th{background:var(--hover);text-align:left;font-size:13px;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  tbody td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:var(--hover)}
+  .continent{display:inline-block;background:var(--tag);border-radius:6px;padding:2px 10px;font-size:12px;color:var(--muted);white-space:nowrap}
+  .country{font-weight:600}
+  .desc{color:var(--muted)}
+  .empty{padding:30px;text-align:center;color:var(--muted);font-size:14px}
+
+  footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.7}
+  footer a{color:var(--accent);text-decoration:none}
+
+  @media (max-width:640px){
+    body{padding:16px 10px 32px}
+    .topbar h1{font-size:18px}
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tbody tr{background:var(--card);margin-bottom:10px;border-radius:10px;box-shadow:var(--shadow);padding:6px 0}
+    tbody td{border-bottom:none;padding:8px 14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <h1 id="title"></h1>
+    <div class="controls">
+      <div class="seg" id="langSeg" role="group" aria-label="Language">
+        <button data-lang="zh" class="active">中文</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <div class="seg theme" id="themeSeg" role="group" aria-label="Theme">
+        <button data-theme="light" class="active">雅致白</button>
+        <button data-theme="dark">墨韵金</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="meta" id="subtitle"></div>
+
+  <div class="note" id="note"></div>
+
+  <div class="toolbar">
+    <input type="text" id="search">
+    <select id="continent"></select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:110px" id="thContinent"></th>
+        <th style="width:200px" id="thCountry"></th>
+        <th id="thDesc"></th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <div class="empty" id="empty" style="display:none"></div>
+
+  <footer>
+    <div id="disclaimer"></div>
+    <div style="margin-top:8px">
+      EACO（Earth's Best Coin）· <span id="motto"></span> ·
+      <span id="officialLabel"></span>：<a href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener">ucoingroup.github.io/earths-best-coin</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ============ 数据（中英） ============ */
+const DATA = [
+  {continent:"亚洲", continentEn:"Asia", country:"新加坡", countryEn:"Singapore",
+   desc:"MAS 牌照体系，机构 Web3、RWA、稳定币优选", descEn:"MAS licensing regime; preferred for institutional Web3, RWA and stablecoins"},
+  {continent:"亚洲", continentEn:"Asia", country:"日本", countryEn:"Japan",
+   desc:"FSA 注册制，比特币合法交易，Web3 持续立法", descEn:"FSA registration; Bitcoin legally traded; ongoing Web3 legislation"},
+  {continent:"亚洲", continentEn:"Asia", country:"中国香港（特别行政区）", countryEn:"Hong Kong SAR, China",
+   desc:"SFC 平台牌照、稳定币监管，RWA、NFT 生态成熟", descEn:"SFC platform licenses and stablecoin regulation; mature RWA and NFT ecosystem"},
+  {continent:"亚洲", continentEn:"Asia", country:"阿联酋", countryEn:"UAE",
+   desc:"VARA、ADGM，迪拜、阿布扎比，全球 Web3 枢纽", descEn:"VARA / ADGM in Dubai and Abu Dhabi; a global Web3 hub"},
+  {continent:"亚洲", continentEn:"Asia", country:"巴林", countryEn:"Bahrain",
+   desc:"监管沙盒、数字资产牌照，金融科技友好", descEn:"Regulatory sandbox and digital asset license; fintech-friendly"},
+
+  {continent:"非洲", continentEn:"Africa", country:"南非", countryEn:"South Africa",
+   desc:"FSCA VASP 牌照，加密纳入金融监管，RWA 路线清晰", descEn:"FSCA VASP license; crypto under financial regulation; clear RWA roadmap"},
+  {continent:"非洲", continentEn:"Africa", country:"尼日利亚", countryEn:"Nigeria",
+   desc:"VASP 持牌，非洲高采用率，国家区块链战略", descEn:"Licensed VASPs; highest adoption in Africa; national blockchain strategy"},
+  {continent:"非洲", continentEn:"Africa", country:"肯尼亚", countryEn:"Kenya",
+   desc:"VASP 许可，稳定币、跨境支付 Web3 试点", descEn:"VASP licensing; stablecoin and cross-border payment Web3 pilots"},
+  {continent:"非洲", continentEn:"Africa", country:"加纳", countryEn:"Ghana",
+   desc:"虚拟资产服务商法案落地", descEn:"Virtual Asset Service Provider Act in force"},
+  {continent:"非洲", continentEn:"Africa", country:"毛里求斯", countryEn:"Mauritius",
+   desc:"离岸牌照，适合 Web3 离岸主体注册", descEn:"Offshore license; suitable for offshore Web3 entity registration"},
+  {continent:"非洲", continentEn:"Africa", country:"塞舌尔", countryEn:"Seychelles",
+   desc:"离岸牌照，适合 Web3 离岸主体注册", descEn:"Offshore license; suitable for offshore Web3 entity registration"},
+  {continent:"非洲", continentEn:"Africa", country:"博茨瓦纳", countryEn:"Botswana",
+   desc:"专门虚拟资产法案，对齐 FATF", descEn:"Dedicated virtual asset act aligned with FATF"},
+  {continent:"非洲", continentEn:"Africa", country:"纳米比亚", countryEn:"Namibia",
+   desc:"专门虚拟资产法案，对齐 FATF", descEn:"Dedicated virtual asset act aligned with FATF"},
+
+  {continent:"欧洲", continentEn:"Europe", country:"瑞士", countryEn:"Switzerland",
+   desc:"FINMA 代币分类清晰，Web3、RWA 生态成熟", descEn:"Clear FINMA token classification; mature Web3 and RWA ecosystem"},
+  {continent:"欧洲", continentEn:"Europe", country:"英国", countryEn:"United Kingdom",
+   desc:"FCA 独立监管，Web3、NFT、稳定币立法推进", descEn:"Independent FCA oversight; advancing Web3, NFT and stablecoin legislation"},
+  {continent:"欧洲", continentEn:"Europe", country:"德国", countryEn:"Germany",
+   desc:"MiCA 辖区，比特币长期持有税收优势明显", descEn:"MiCA jurisdiction; tax advantages for long-term Bitcoin holding"},
+  {continent:"欧洲", continentEn:"Europe", country:"法国", countryEn:"France",
+   desc:"MiCA 辖区，Web3 创新沙盒", descEn:"MiCA jurisdiction; Web3 innovation sandbox"},
+  {continent:"欧洲", continentEn:"Europe", country:"马耳他", countryEn:"Malta",
+   desc:"MiCA 辖区，传统 Web3 合规目的地", descEn:"MiCA jurisdiction; established compliant Web3 destination"},
+  {continent:"欧洲", continentEn:"Europe", country:"爱沙尼亚", countryEn:"Estonia",
+   desc:"MiCA 辖区，加密服务商、Web3 配套成熟", descEn:"MiCA jurisdiction; mature crypto service and Web3 infrastructure"},
+  {continent:"欧洲", continentEn:"Europe", country:"立陶宛", countryEn:"Lithuania",
+   desc:"MiCA 辖区，加密服务商、Web3 配套成熟", descEn:"MiCA jurisdiction; mature crypto service and Web3 infrastructure"},
+  {continent:"欧洲", continentEn:"Europe", country:"荷兰", countryEn:"Netherlands",
+   desc:"MiCA 辖区，机构 Web3 友好", descEn:"MiCA jurisdiction; institutional Web3-friendly"},
+  {continent:"欧洲", continentEn:"Europe", country:"爱尔兰", countryEn:"Ireland",
+   desc:"MiCA 辖区，税收与 Web3 创业友好", descEn:"MiCA jurisdiction; tax- and startup-friendly for Web3"},
+  {continent:"欧洲", continentEn:"Europe", country:"列支敦士登", countryEn:"Liechtenstein",
+   desc:"代币化、资产上链友好", descEn:"Tokenization and asset-on-chain friendly"},
+
+  {continent:"南美洲", continentEn:"South America", country:"巴西", countryEn:"Brazil",
+   desc:"央行+CVM 双监管，VASP 授权，RWA 重点市场", descEn:"Dual Central Bank + CVM oversight; VASP authorization; key RWA market"},
+  {continent:"南美洲", continentEn:"South America", country:"阿根廷", countryEn:"Argentina",
+   desc:"PSAV 登记制度，比特币交易合法", descEn:"PSAV registration scheme; Bitcoin trading legal"},
+  {continent:"南美洲", continentEn:"South America", country:"智利", countryEn:"Chile",
+   desc:"金融科技框架注册，Web3 沙盒开放", descEn:"Registration under fintech framework; open Web3 sandbox"},
+  {continent:"南美洲", continentEn:"South America", country:"乌拉圭", countryEn:"Uruguay",
+   desc:"新数字资产授权法案落地", descEn:"New digital asset licensing act in force"},
+
+  {continent:"北美洲", continentEn:"North America", country:"美国", countryEn:"United States",
+   desc:"多机构监管，现货 ETF、RWA、DAO 生态全球最强，各州差异大", descEn:"Multi-agency oversight; strongest spot ETF, RWA and DAO ecosystem; varies by state"},
+  {continent:"北美洲", continentEn:"North America", country:"加拿大", countryEn:"Canada",
+   desc:"CSA 注册，加密平台、托管、Web3 创新监管清晰", descEn:"CSA registration; clear rules for crypto platforms, custody and Web3 innovation"},
+  {continent:"北美洲", continentEn:"North America", country:"萨尔瓦多", countryEn:"El Salvador",
+   desc:"比特币法定货币，Web3 招商政策", descEn:"Bitcoin legal tender; Web3 investment promotion policy"},
+  {continent:"北美洲", continentEn:"North America", country:"巴哈马", countryEn:"Bahamas",
+   desc:"DARE 法案，数字资产服务商注册", descEn:"DARE Act; digital asset service provider registration"},
+  {continent:"北美洲", continentEn:"North America", country:"巴巴多斯", countryEn:"Barbados",
+   desc:"离岸 VASP 牌照", descEn:"Offshore VASP license"},
+  {continent:"北美洲", continentEn:"North America", country:"圣卢西亚", countryEn:"Saint Lucia",
+   desc:"离岸 VASP 牌照", descEn:"Offshore VASP license"},
+  {continent:"北美洲", continentEn:"North America", country:"圣基茨和尼维斯", countryEn:"Saint Kitts and Nevis",
+   desc:"离岸 VASP 牌照", descEn:"Offshore VASP license"},
+
+  {continent:"大洋洲", continentEn:"Oceania", country:"澳大利亚", countryEn:"Australia",
+   desc:"AUSTRAC + ASIC 数字资产框架，RWA、代币化试点", descEn:"AUSTRAC + ASIC digital asset framework; RWA and tokenization pilots"},
+  {continent:"大洋洲", continentEn:"Oceania", country:"新西兰", countryEn:"New Zealand",
+   desc:"FSPR 注册，原则导向，Web3、NFT 创业友好", descEn:"FSPR registration; principles-based; Web3 and NFT startup-friendly"},
+  {continent:"大洋洲", continentEn:"Oceania", country:"瑙鲁", countryEn:"Nauru",
+   desc:"专项立法，独立虚拟资产监管机构，面向 Web3 离岸", descEn:"Dedicated legislation with standalone VAA regulator; offshore Web3-focused"}
+];
+
+/* ============ 界面文案（中英） ============ */
+const I18N = {
+  zh: {
+    title:"全球比特币 & Web3 高度友好国家清单",
+    subtitle:"仅收录「高度友好」国家/地区 · 单文件离线版 · 数据更新于 2026-12-27",
+    note:"<strong>分类说明：</strong>高度友好指具备明确 VASP / 数字资产牌照体系，适合交易所、RWA、机构 Web3、托管等合规业务。本清单仅作公开信息汇总，<strong>不构成投资、法务或跨境业务合规建议</strong>。中国内地虚拟货币相关业务属于非法金融活动；香港为中国特别行政区。",
+    search:"搜索国家、地区或关键词（如：RWA、离岸、MiCA）…",
+    allContinent:"全部大洲",
+    thContinent:"大洲", thCountry:"国家 / 地区", thDesc:"简要特点",
+    count:"共 {n} 条", empty:"未匹配到任何条目，请调整筛选条件。",
+    disclaimer:"<strong>免责声明：</strong>加密资产与 Web3 监管政策随时调整，落地前请以当地监管机构最新公告及专业法律意见为准。",
+    motto:"正能量 × 积极态度 × 全球协作 × 持续优化",
+    officialLabel:"官网"
+  },
+  en: {
+    title:"Global Bitcoin & Web3 High-Friendliness Country List",
+    subtitle:"High-friendliness only · Offline single-file · Updated 2026-12-27",
+    note:"<strong>Classification:</strong> “High-friendliness” means a clear VASP / digital asset licensing regime suitable for compliant exchanges, RWA, institutional Web3 and custody. This list is a public-information summary only and <strong>does not constitute investment, legal or cross-border compliance advice</strong>. In mainland China, virtual-currency-related activities are illegal financial activities; Hong Kong is a Special Administrative Region of China.",
+    search:"Search country, region or keyword (e.g. RWA, offshore, MiCA)…",
+    allContinent:"All continents",
+    thContinent:"Continent", thCountry:"Country / Region", thDesc:"Highlights",
+    count:"{n} entries", empty:"No entries match. Please adjust filters.",
+    disclaimer:"<strong>Disclaimer:</strong> Crypto-asset and Web3 regulation changes frequently; check the latest local regulator announcements and professional legal advice before acting.",
+    motto:"Positive energy × Positive attitude × Global collaboration × Continuous improvement",
+    officialLabel:"Website"
+  }
+};
+
+const $ = id => document.getElementById(id);
+const search=$("search"), continent=$("continent"), tbody=$("tbody"),
+      empty=$("empty"), count=$("count");
+
+let lang = "zh", theme = "light";
+
+/* 持久化（file:// 下做容错） */
+function loadPref(){
+  try{
+    lang = localStorage.getItem("eaco_list_lang") || "zh";
+    theme = localStorage.getItem("eaco_list_theme") || "light";
+  }catch(e){}
+}
+function savePref(){
+  try{
+    localStorage.setItem("eaco_list_lang", lang);
+    localStorage.setItem("eaco_list_theme", theme);
+  }catch(e){}
+}
+
+function applyTheme(){
+  document.documentElement.setAttribute("data-theme", theme);
+  document.querySelectorAll("#themeSeg button").forEach(b =>
+    b.classList.toggle("active", b.dataset.theme === theme));
+}
+
+function buildContinentOptions(){
+  const opts = ["", ...new Set(DATA.map(d=>d.continent))];
+  continent.innerHTML = opts.map(c=>{
+    const label = c ? (lang==="en" ? DATA.find(d=>d.continent===c).continentEn : c) : I18N[lang].allContinent;
+    return `<option value="${c}">${label}</option>`;
+  }).join("");
+}
+
+function render(){
+  const t = I18N[lang];
+  const q = search.value.trim().toLowerCase();
+  const c = continent.value;
+  const rows = DATA.filter(r => {
+    const okC = !c || r.continent === c;
+    const hay = lang==="en" ? (r.countryEn+r.descEn+r.continentEn) : (r.country+r.desc+r.continent);
+    const okQ = !q || hay.toLowerCase().includes(q);
+    return okC && okQ;
+  });
+  tbody.innerHTML = rows.map(r => `
+    <tr>
+      <td><span class="continent">${lang==="en"?r.continentEn:r.continent}</span></td>
+      <td class="country">${lang==="en"?r.countryEn:r.country}</td>
+      <td class="desc">${lang==="en"?r.descEn:r.desc}</td>
+    </tr>`).join("");
+  empty.style.display = rows.length ? "none" : "block";
+  count.textContent = t.count.replace("{n}", rows.length);
+}
+
+function applyI18N(){
+  const t = I18N[lang];
+  document.documentElement.setAttribute("data-lang", lang);
+  document.documentElement.setAttribute("lang", lang==="en"?"en":"zh-CN");
+  $("title").textContent = t.title;
+  $("subtitle").textContent = t.subtitle;
+  $("note").innerHTML = t.note;
+  $("search").placeholder = t.search;
+  $("thContinent").textContent = t.thContinent;
+  $("thCountry").textContent = t.thCountry;
+  $("thDesc").textContent = t.thDesc;
+  $("empty").textContent = t.empty;
+  $("disclaimer").innerHTML = t.disclaimer;
+  $("motto").textContent = t.motto;
+  $("officialLabel").textContent = t.officialLabel;
+  document.querySelectorAll("#langSeg button").forEach(b =>
+    b.classList.toggle("active", b.dataset.lang === lang));
+  buildContinentOptions();
+  render();
+}
+
+/* 事件绑定 */
+$("langSeg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  lang = b.dataset.lang; savePref(); applyI18N();
+});
+$("themeSeg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  theme = b.dataset.theme; savePref(); applyTheme();
+});
+search.addEventListener("input", render);
+continent.addEventListener("change", render);
+
+/* 初始化 */
+loadPref(); applyTheme(); applyI18N();
+</script>
+</body>
+</html>
+<!-- （注：内容由eaco AI生成） -->
