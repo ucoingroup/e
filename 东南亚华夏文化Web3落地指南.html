@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="zh" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>东南亚华夏文化节点 × Web3 友好落地指南 | EACO</title>
+<style>
+/* ============ 主题变量 ============ */
+:root, [data-theme="jade"]{
+  --bg:#f3f0e6; --bg-soft:#ece7d8; --card:#fffdf7; --card-2:#f7f3e8;
+  --ink:#2b3a33; --ink-soft:#5a6b62; --primary:#3d6b57; --primary-2:#5b8a72;
+  --accent:#9cbb92; --gold:#b89a55; --border:#d6cfb9; --header:#22382f;
+  --hero-grad:linear-gradient(135deg,#22382f 0%,#3d6b57 60%,#5b8a72 100%);
+  --shadow:0 6px 22px rgba(45,70,58,.12);
+  --tag-bg:#e4ecdf;
+}
+[data-theme="sakura"]{
+  --bg:#fbeee8; --bg-soft:#f6dfd8; --card:#fff8f3; --card-2:#fceee9;
+  --ink:#4a2b29; --ink-soft:#7a5653; --primary:#a8443f; --primary-2:#c2645e;
+  --accent:#e09a96; --gold:#b88655; --border:#ecc9c1; --header:#6e2f2b;
+  --hero-grad:linear-gradient(135deg,#6e2f2b 0%,#a8443f 60%,#d98c85 100%);
+  --shadow:0 6px 22px rgba(120,50,45,.14);
+  --tag-bg:#f9e2dd;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.75;
+  transition:background .3s,color .3s;
+}
+.serif{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif}
+
+/* ============ 顶部导航 ============ */
+.topbar{
+  position:sticky; top:0; z-index:50; background:var(--header);
+  color:#fff; box-shadow:0 2px 12px rgba(0,0,0,.18);
+}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .seal{
+  width:38px;height:38px;border:1.5px solid rgba(255,255,255,.7);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;
+  background:rgba(255,255,255,.1);
+}
+.brand b{font-size:16px;letter-spacing:1px}
+.brand small{display:block;font-size:11px;opacity:.75;letter-spacing:.5px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl-group{display:flex;background:rgba(255,255,255,.12);border-radius:10px;padding:3px}
+.ctl-btn{
+  border:none;background:transparent;color:#fff;padding:6px 13px;border-radius:8px;
+  font-size:13px;cursor:pointer;opacity:.75;transition:all .2s;white-space:nowrap;
+}
+.ctl-btn.active{background:rgba(255,255,255,.92);color:var(--header);opacity:1;font-weight:600}
+.nav-links{display:flex;flex-wrap:wrap;gap:4px;max-width:1180px;margin:0 auto;padding:0 20px 10px}
+.nav-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:13px;padding:5px 11px;border-radius:8px}
+.nav-links a:hover{background:rgba(255,255,255,.15);color:#fff}
+
+/* ============ 首屏 ============ */
+.hero{background:var(--hero-grad);color:#fff;padding:56px 20px 46px}
+.hero-inner{max-width:1180px;margin:0 auto}
+.hero .kicker{display:inline-block;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:4px 14px;font-size:12px;letter-spacing:2px;margin-bottom:18px;opacity:.9}
+.hero h1{font-size:clamp(26px,4vw,40px);line-height:1.35;margin-bottom:14px;font-weight:700}
+.hero p.lead{max-width:760px;font-size:15px;opacity:.92}
+.hero-stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:28px}
+.hero-stat .num{font-size:26px;font-weight:700}
+.hero-stat .lbl{font-size:12px;opacity:.8}
+
+/* ============ 通用布局 ============ */
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:42px 0}
+.sec-head{margin-bottom:24px}
+.sec-head .eyebrow{color:var(--primary);font-size:12px;letter-spacing:3px;font-weight:600;text-transform:uppercase}
+.sec-head h2{font-size:clamp(21px,3vw,28px);margin:6px 0 10px}
+.sec-head p{color:var(--ink-soft);max-width:780px}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:22px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;
+}
+.card:hover{transform:translateY(-3px)}
+.card h3{font-size:17px;margin-bottom:8px}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{background:var(--tag-bg);color:var(--primary);border-radius:12px;padding:3px 11px;font-size:12px}
+.card ul{padding-left:18px;font-size:14px;color:var(--ink-soft)}
+.card ul li{margin:5px 0}
+.card .short{font-size:13px;color:var(--ink-soft);margin-top:10px;border-top:1px dashed var(--border);padding-top:10px}
+.rate{font-weight:700;color:var(--primary)}
+
+/* ============ 表格 ============ */
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+thead th{background:var(--card-2);color:var(--ink);text-align:left;padding:13px 14px;font-size:13px;border-bottom:1px solid var(--border)}
+tbody td{padding:13px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--card-2)}
+
+/* ============ 古迹清单 ============ */
+.site-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.site-country{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.site-country h3{font-size:16px;color:var(--primary);margin-bottom:10px}
+.site-country ul{list-style:none}
+.site-country li{padding:8px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.site-country li:last-child{border-bottom:none}
+.site-country li b{display:block;font-size:14px}
+.site-country li span{color:var(--ink-soft);font-size:13px}
+
+/* ============ 科技对应 ============ */
+.tech-grid{counter-reset:tech}
+.tech-card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 22px 18px 64px;box-shadow:var(--shadow)}
+.tech-card::before{
+  counter-increment:tech;content:counter(tech);
+  position:absolute;left:20px;top:20px;width:32px;height:32px;border-radius:10px;
+  background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;
+}
+.tech-card h3{font-size:15px;margin-bottom:6px}
+.tech-card p{font-size:13.5px;color:var(--ink-soft)}
+.tech-card .map{margin-top:8px;font-size:12.5px;color:var(--primary)}
+
+/* ============ 打法 ============ */
+.layer{display:grid;grid-template-columns:60px 1fr;gap:16px;padding:20px 0;border-bottom:1px dashed var(--border)}
+.layer:last-child{border-bottom:none}
+.layer .idx{width:44px;height:44px;border-radius:12px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.layer h3{font-size:16px;margin-bottom:6px}
+.layer p{font-size:14px;color:var(--ink-soft)}
+
+.note-box{background:var(--card-2);border-left:4px solid var(--gold);border-radius:12px;padding:18px 20px;font-size:14px;color:var(--ink-soft)}
+.note-box b{color:var(--ink)}
+
+/* ============ 时间线 ============ */
+.timeline{display:grid;gap:16px}
+.tl-item{display:grid;grid-template-columns:150px 1fr;gap:18px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.tl-item .when{color:var(--primary);font-weight:700;font-size:15px}
+.tl-item p{font-size:14px;color:var(--ink-soft)}
+
+/* ============ 底部 ============ */
+footer{background:var(--header);color:#fff;margin-top:40px}
+.footer-inner{max-width:1180px;margin:0 auto;padding:34px 20px}
+.footer-inner h3{font-size:16px;margin-bottom:14px}
+.eaco-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.eaco-item{background:rgba(255,255,255,.08);border-radius:12px;padding:14px}
+.eaco-item .k{font-size:12px;opacity:.7}
+.eaco-item .v{font-size:13.5px;margin-top:4px;word-break:break-all}
+.eaco-item a{color:#ffd98a;text-decoration:none}
+.disclaimer{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:12px;opacity:.72;line-height:1.8}
+
+/* ============ FAQ ============ */
+.faq-list{display:grid;gap:12px}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 20px;background:none;border:none;cursor:pointer;text-align:left;color:var(--ink);font-size:15px;font-weight:600;font-family:inherit}
+.faq-q .qnum{color:var(--primary);font-weight:700;margin-right:8px;white-space:nowrap}
+.faq-q .arrow{flex-shrink:0;color:var(--primary);transition:transform .25s;font-size:14px}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a-inner{padding:0 20px 17px;font-size:14px;color:var(--ink-soft);line-height:1.8}
+.faq-item.open .faq-a{max-height:400px}
+
+/* ============ 回到顶部 ============ */
+.to-top{
+  position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:12px;
+  background:var(--primary);color:#fff;border:none;cursor:pointer;font-size:18px;
+  box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:all .25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.to-top:hover{background:var(--primary-2)}
+
+@media(max-width:720px){
+  .layer{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:1fr}
+  .brand small{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部 ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="seal serif">華</div>
+      <div><b data-i18n="brandTitle">东南亚华夏文化节点</b><small data-i18n="brandSub">EACO · 海上丝路 × Web3 落地指南</small></div>
+    </div>
+    <div class="controls">
+      <div class="ctl-group" id="langGroup">
+        <button class="ctl-btn" data-lang="zh">华语</button>
+        <button class="ctl-btn" data-lang="en">English</button>
+      </div>
+      <div class="ctl-group" id="themeGroup">
+        <button class="ctl-btn" data-theme="jade">青玉书院</button>
+        <button class="ctl-btn" data-theme="sakura">樱霞雅集</button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav-links">
+    <a href="#overview" data-i18n="navOverview">概览原则</a>
+    <a href="#cities" data-i18n="navCities">重点城市</a>
+    <a href="#heritage" data-i18n="navHeritage">华夏古迹</a>
+    <a href="#tech" data-i18n="navTech">古蜀科技</a>
+    <a href="#playbook" data-i18n="navPlaybook">落地打法</a>
+    <a href="#compliance" data-i18n="navCompliance">合规提醒</a>
+    <a href="#faq" data-i18n="navFaq">常见问答</a>
+  </nav>
+</header>
+
+<!-- ===== 首屏 ===== -->
+<div class="hero">
+  <div class="hero-inner">
+    <span class="kicker" data-i18n="heroKicker">SOUTHEAST ASIA · CHINESE HERITAGE · WEB3</span>
+    <h1 data-i18n="heroTitle">沿海上丝路，串联东南亚华夏文化节点<br>共建安全、友好、合规的 Web3 落地网络</h1>
+    <p class="lead" data-i18n="heroLead">本指南汇总东南亚适合华人旅游、工作、生活与外贸的国家和城市，梳理各地华人会馆、庙宇、义山等文化遗存，并结合古蜀三星堆科技叙事，为 EACO 生态在东南亚的文化教育、匠人联盟、研学与 RWA 落地提供参考。</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">6</div><div class="lbl" data-i18n="heroStat1">重点国家/地区</div></div>
+      <div class="hero-stat"><div class="num">12+</div><div class="lbl" data-i18n="heroStat2">代表城市</div></div>
+      <div class="hero-stat"><div class="num">10</div><div class="lbl" data-i18n="heroStat3">古蜀科技方向</div></div>
+      <div class="hero-stat"><div class="num">2</div><div class="lbl" data-i18n="heroStat4">华夏视觉风格</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 一、概览原则 ===== -->
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-i18n="ovEyebrow">01 · PRINCIPLES</div>
+      <h2 data-i18n="ovTitle">筛选原则：安全、华人友好、外贸成熟、Web3 友好</h2>
+      <p data-i18n="ovDesc">安全优先不等于完全无风险，核心看城区日常治安、法治稳定与诈骗/绑架风险；Web3 友好分两层：有明确监管牌照框架（合规）与社群活跃、数字游民聚集（氛围好）。越南、柬埔寨等属于受限或高风险区域，不适合作为合规 Web3 主体落地。</p>
+    </div>
+    <div class="grid g4">
+      <div class="card"><h3 data-i18n="ovP1t">安全治安</h3><ul><li data-i18n="ovP1a">城区犯罪率、法治与医疗教育稳定性</li><li data-i18n="ovP1b">避开边境、偏远与电诈高发区域</li></ul></div>
+      <div class="card"><h3 data-i18n="ovP2t">华人友好</h3><ul><li data-i18n="ovP2a">华人社群、商会、会馆、庙宇与中文流通度</li><li data-i18n="ovP2b">便于文化研学、互助与熟人网络对接</li></ul></div>
+      <div class="card"><h3 data-i18n="ovP3t">外贸与生活</h3><ul><li data-i18n="ovP3a">制造业、供应链、跨境电商与旅游成熟度</li><li data-i18n="ovP3b">居留成本、房租人力与签证便利度</li></ul></div>
+      <div class="card"><h3 data-i18n="ovP4t">Web3 友好度</h3><ul><li data-i18n="ovP4a">有无专门数字资产监管框架与持牌机构</li><li data-i18n="ovP4b">社群活跃度、开发者与线下聚会生态</li></ul></div>
+    </div>
+    <div class="note-box" style="margin-top:20px">
+      <b data-i18n="ovNoteT">口径说明：</b><span data-i18n="ovNoteD">以下分级为公开市场与监管趋势的参考判断，不构成投资、签证或法律建议；任何加密相关业务须按当地持牌规则执行，并同时遵守来源国相关法规。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 二、重点城市 ===== -->
+<section id="cities" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-i18n="ctEyebrow">02 · CITIES</div>
+      <h2 data-i18n="ctTitle">东南亚重点国家与城市对比</h2>
+      <p data-i18n="ctDesc">按综合安全、华人文化、外贸成熟度与 Web3 友好度排序，每个国家标注代表城市、定位、优势与短板。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="ctCol1">国家/地区</th>
+            <th data-i18n="ctCol2">代表城市</th>
+            <th data-i18n="ctCol3">安全与生活</th>
+            <th data-i18n="ctCol4">华人文化 / 外贸</th>
+            <th data-i18n="ctCol5">Web3 定位与等级</th>
+            <th data-i18n="ctCol6">主要短板</th>
+          </tr>
+        </thead>
+        <tbody id="cityBody"></tbody>
+      </table>
+    </div>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="note-box"><b data-i18n="ctRisk1t">风险偏高 · 谨慎选择</b><br><span data-i18n="ctRisk1d">柬埔寨、老挝、缅甸部分城市外贸机会存在，但电信诈骗、人身拘禁与灰产风险高，Web3 多处于灰色地带，不适合正规文化 + RWA 合规站点落地。</span></div>
+      <div class="note-box"><b data-i18n="ctRisk2t">文莱</b><br><span data-i18n="ctRisk2d">治安极好、华人稳定，但市场体量小，Web3 生态薄弱，适合生活不适合业务扩张。</span></div>
+      <div class="note-box"><b data-i18n="ctRisk3t">越南</b><br><span data-i18n="ctRisk3d">制造业供应链强、堤岸华人文化深厚，但加密法律地位受限、门槛高；适合实体外贸，不适合无牌 Web3 业务。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 三、华夏古迹 ===== -->
+<section id="heritage">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-i18n="htEyebrow">03 · HERITAGE</div>
+      <h2 data-i18n="htTitle">东南亚华夏古迹与文化遗存</h2>
+      <p data-i18n="htDesc">东南亚遗存分三层：早期海上丝路出土的华夏器物、郑和相关遗迹，以及各地华人会馆、宗祠、庙宇、义山与古街。越南中北部还长期受汉文化体系影响。胡志明市核心遗存集中在堤岸（Chợ Lớn）华人老城区。</p>
+    </div>
+
+    <h3 style="margin:18px 0 14px;color:var(--primary)" data-i18n="htHcmc">胡志明市（堤岸）主要会馆庙宇</h3>
+    <div class="site-list" id="hcmcBody"></div>
+
+    <h3 style="margin:30px 0 14px;color:var(--primary)" data-i18n="htSea">东南亚各国代表遗存</h3>
+    <div class="site-list" id="seaBody"></div>
+
+    <div class="grid g4" style="margin-top:24px">
+      <div class="card"><h3 data-i18n="htType1">建筑工艺</h3><ul><li data-i18n="htType1a">闽南/广府木雕、石雕、剪粘、瓦脊陶塑</li><li data-i18n="htType1b">中式天井布局与会馆形制</li></ul></div>
+      <div class="card"><h3 data-i18n="htType2">信仰体系</h3><ul><li data-i18n="htType2a">妈祖、关帝、大伯公、本头公、玄天上帝</li><li data-i18n="htType2b">祖先祭祀与宗族传统</li></ul></div>
+      <div class="card"><h3 data-i18n="htType3">文字文献</h3><ul><li data-i18n="htType3a">汉字碑刻、对联、族谱、手抄本</li><li data-i18n="htType3b">华文旧学堂与商号档案</li></ul></div>
+      <div class="card"><h3 data-i18n="htType4">社群制度</h3><ul><li data-i18n="htType4a">方言会馆、宗亲公司、义山互助</li><li data-i18n="htType4b">同乡救助网络，早期海外华人互助体系</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 四、古蜀科技 ===== -->
+<section id="tech" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-i18n="tcEyebrow">04 · SANXINGDUI</div>
+      <h2 data-i18n="tcTitle">古蜀三星堆科技 × EACO 地球叙事</h2>
+      <p data-i18n="tcDesc">以下为考古实证优先的工艺方向；不含外星玄学、现代机械类猜想。主线：三千年前古蜀先民已掌握一套完整的早期工程体系，今天用 AI + RWA 把这套文明知识重新开放给全球共建。</p>
+    </div>
+    <div class="grid g3 tech-grid" id="techBody"></div>
+  </div>
+</section>
+
+<!-- ===== 五、落地打法 ===== -->
+<section id="playbook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-i18n="pbEyebrow">05 · PLAYBOOK</div>
+      <h2 data-i18n="pbTitle">EACO 东南亚落地打法</h2>
+      <p data-i18n="pbDesc">以华人社群为根基，向外辐射文化 IP、实体文创与文明对话；EACO 作为生态内贡献凭证、协作积分与 RWA 确权工具，eCNH 用于实体商品与服务的稳定结算。</p>
+    </div>
+
+    <div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px">
+      <div class="card">
+        <div class="layer" style="padding:0">
+          <div class="idx">1</div>
+          <div><h3 data-i18n="pbL1t">海外华人内部市场（根基）</h3><p data-i18n="pbL1d">华夏文明学院：青铜、金箔、玉石、古蜀建筑、丝绸、古天文课程；线上上课、提交作品，EACO 记录学习贡献，优秀学员兑换国内研学与非遗大师指导。全球华人手艺人复刻古蜀工艺，每件作品做 RWA 溯源登记，匠人信息、材料与工艺步骤上链留痕。</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="layer" style="padding:0">
+          <div class="idx">2</div>
+          <div><h3 data-i18n="pbL2t">文化 IP 与数字内容（破圈）</h3><p data-i18n="pbL2d">开放三星堆工艺知识图谱，AI 网关生成多语种科普；二创授权覆盖短视频、插画、3D 模型与游戏场景，创作者获得 EACO 贡献奖励；数字藏品定位为工艺学习证书、虚拟工坊入场券与线下体验兑换权，而非炒作标的。</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="layer" style="padding:0">
+          <div class="idx">3</div>
+          <div><h3 data-i18n="pbL3t">实体文创、教具与文旅 RWA（现金流）</h3><p data-i18n="pbL3d">标准化工艺教具包、授权文创与研学线路；研学营、大师营打包为可拆分、可转让的体验权益。联动光伏 RWA：文化园区与研学基地屋顶光伏产出，部分收益持续供养文明教育基金，形成绿色能源养文化的闭环。</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="layer" style="padding:0">
+          <div class="idx">4</div>
+          <div><h3 data-i18n="pbL4t">文明对话与公益（建立信任）</h3><p data-i18n="pbL4d">面向考古爱好者、艺术院校与博物馆做文明互鉴：古蜀与印加、古埃及、玛雅冶金对比。翻译、论文整理、数字修复、免费展览志愿者均可记录贡献，兑换后续学术交流与参访资格。</p></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 16px" data-i18n="pbRouteT">分阶段路线</h3>
+    <div class="timeline">
+      <div class="tl-item"><div class="when" data-i18n="pbR1w">短期 3–6 个月</div><p data-i18n="pbR1d">华人社群打底：10 节三星堆古科技双语课程，进入海外华文学校与华人社群；开放简易工坊体验，EACO 用于学习打卡与讲师激励。</p></div>
+      <div class="tl-item"><div class="when" data-i18n="pbR2w">中期 6–18 个月</div><p data-i18n="pbR2d">工艺匠人联盟 + 跨境文创：招募全球华人手艺人，建立工艺溯源档案；对接博物馆数字巡展与艺术教育机构，把教具与复刻作品销往全球。</p></div>
+      <div class="tl-item"><div class="when" data-i18n="pbR3w">长期 1–3 年</div><p data-i18n="pbR3d">地球文明知识网络：把古蜀科技与其他古文明冶金、建筑、纺织知识打通，形成开放的人类早期工程知识库，EACO 作为开放知识网络的协作凭证。</p></div>
+    </div>
+
+    <div class="note-box" style="margin-top:22px">
+      <b data-i18n="pbPartnerT">区域合伙人打法：</b><span data-i18n="pbPartnerD">每洲先发展 1–2 位文化合伙人，以本地华人商会、华文学校、中文书店为线下触点；落地古科技体验沙龙，先做教育再做文创交易；配套多语言翻译、本地合规与本地支付 + eCNH/EACO 结算通道。考核指标为课程人数、匠人入驻数量、活动场次与公益传播量，而非单纯代币炒作。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 六、合规提醒 ===== -->
+<section id="compliance" style="background:var(--bg-soft)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-i18n="cpEyebrow">06 · COMPLIANCE</div>
+      <h2 data-i18n="cpTitle">合规红线与风险提示</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3 data-i18n="cp1t">业务分开</h3><ul><li data-i18n="cp1a">文化教育、互助社群、实体文创与加密资产业务分开资质</li><li data-i18n="cp1b">避免被整体认定为纯加密项目</li></ul></div>
+      <div class="card"><h3 data-i18n="cp2t">EACO 定位</h3><ul><li data-i18n="cp2a">生态贡献凭证、协作积分、RWA 权益凭证，不是文物代币</li><li data-i18n="cp2b">用于课程解锁、匠人激励、志愿者奖励与基金记账</li></ul></div>
+      <div class="card"><h3 data-i18n="cp3t">结算与合规</h3><ul><li data-i18n="cp3a">实体商品、研学服务优先走 eCNH 与正规持牌换汇通道</li><li data-i18n="cp3b">重大决策前咨询当地律师，本指南仅作参考</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 七、常见问答 ===== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-i18n="fqEyebrow">07 · FAQ</div>
+      <h2 data-i18n="fqTitle">本专题最常见的 20 个问答</h2>
+      <p data-i18n="fqDesc">围绕东南亚安全选址、华人文化、Web3 友好度、古迹遗存、古蜀科技叙事与 EACO 落地合规，整理高频疑问；点击问题展开答案。</p>
+    </div>
+    <div class="faq-list" id="faqBody"></div>
+  </div>
+</section>
+
+<!-- ===== 回到顶部 ===== -->
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<!-- ===== 底部 EACO 资料 ===== -->
+<footer>
+  <div class="footer-inner">
+    <h3 class="serif" data-i18n="ftTitle">EACO · 地球最好的文明共建共识</h3>
+    <div class="eaco-grid">
+      <div class="eaco-item"><div class="k">EACO ($e)</div><div class="v" data-i18n="ftToken">Solana 经典 SPL Token · 总量 13.5 亿枚 · LP 10% 永久锁定</div></div>
+      <div class="eaco-item"><div class="k" data-i18n="ftCa">合约地址 (CA)</div><div class="v">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</div></div>
+      <div class="eaco-item"><div class="k" data-i18n="ftEcnh">eCNH</div><div class="v" data-i18n="ftEcnhV">Solana SPL Token2022 · 生态内稳定结算凭证</div></div>
+      <div class="eaco-item"><div class="k" data-i18n="ftSite">官方主页</div><div class="v"><a target="_blank" rel="noopener" href="https://ucoingroup.github.io/earths-best-coin/">ucoingroup.github.io/earths-best-coin/</a></div></div>
+      <div class="eaco-item"><div class="k" data-i18n="ftFaucet">EACO Faucet</div><div class="v"><a target="_blank" rel="noopener" href="https://ucoingroup.github.io/eaco-faucet/">ucoingroup.github.io/eaco-faucet/</a></div></div>
+      <div class="eaco-item"><div class="k" data-i18n="ftRate">EACO 50 Rate</div><div class="v"><a target="_blank" rel="noopener" href="https://ucoingroup.github.io/eaco50rate/">ucoingroup.github.io/eaco50rate/</a></div></div>
+      <div class="eaco-item"><div class="k" data-i18n="ftLang">Linguistic Capital</div><div class="v"><a target="_blank" rel="noopener" href="https://ucoingroup.github.io/linguistic-capital/">ucoingroup.github.io/linguistic-capital/</a></div></div>
+      <div class="eaco-item"><div class="k" data-i18n="ftMail">联系邮箱</div><div class="v">eaco2cc@gmail.com</div></div>
+    </div>
+    <div class="disclaimer" data-i18n="ftDisclaimer">
+      免责声明：本页面为文化与市场调研参考资料，所有城市分级、监管判断均基于公开信息整理，可能随政策变化而调整，不构成投资、签证、税务或法律建议。加密资产相关活动须严格遵守所在国家和地区的法律法规；页面中的科技叙事、量子与文化隐喻仅用于品牌表达，不构成任何价格保证或收益承诺。页面为单文件离线版本，语言与风格偏好保存在本机浏览器中。
+    </div>
+    <div class="disclaimer" data-i18n="verLabel">版本 v0.1 · 离线参考资料</div>
+  </div>
+</footer>
+
+<script>
+/* ================= 双语字典 ================= */
+const I18N = {
+  zh:{
+    brandTitle:"东南亚华夏文化节点", brandSub:"EACO · 海上丝路 × Web3 落地指南",
+    navOverview:"概览原则", navCities:"重点城市", navHeritage:"华夏古迹", navTech:"古蜀科技", navPlaybook:"落地打法", navCompliance:"合规提醒",
+    heroKicker:"SOUTHEAST ASIA · CHINESE HERITAGE · WEB3",
+    heroTitle:"沿海上丝路，串联东南亚华夏文化节点<br>共建安全、友好、合规的 Web3 落地网络",
+    heroLead:"本指南汇总东南亚适合华人旅游、工作、生活与外贸的国家和城市，梳理各地华人会馆、庙宇、义山等文化遗存，并结合古蜀三星堆科技叙事，为 EACO 生态在东南亚的文化教育、匠人联盟、研学与 RWA 落地提供参考。",
+    heroStat1:"重点国家/地区", heroStat2:"代表城市", heroStat3:"古蜀科技方向", heroStat4:"华夏视觉风格",
+    ovEyebrow:"01 · PRINCIPLES", ovTitle:"筛选原则：安全、华人友好、外贸成熟、Web3 友好",
+    ovDesc:"安全优先不等于完全无风险，核心看城区日常治安、法治稳定与诈骗/绑架风险；Web3 友好分两层：有明确监管牌照框架（合规）与社群活跃、数字游民聚集（氛围好）。越南、柬埔寨等属于受限或高风险区域，不适合作为合规 Web3 主体落地。",
+    ovP1t:"安全治安", ovP1a:"城区犯罪率、法治与医疗教育稳定性", ovP1b:"避开边境、偏远与电诈高发区域",
+    ovP2t:"华人友好", ovP2a:"华人社群、商会、会馆、庙宇与中文流通度", ovP2b:"便于文化研学、互助与熟人网络对接",
+    ovP3t:"外贸与生活", ovP3a:"制造业、供应链、跨境电商与旅游成熟度", ovP3b:"居留成本、房租人力与签证便利度",
+    ovP4t:"Web3 友好度", ovP4a:"有无专门数字资产监管框架与持牌机构", ovP4b:"社群活跃度、开发者与线下聚会生态",
+    ovNoteT:"口径说明：", ovNoteD:"以下分级为公开市场与监管趋势的参考判断，不构成投资、签证或法律建议；任何加密相关业务须按当地持牌规则执行，并同时遵守来源国相关法规。",
+    ctEyebrow:"02 · CITIES", ctTitle:"东南亚重点国家与城市对比",
+    ctDesc:"按综合安全、华人文化、外贸成熟度与 Web3 友好度排序，每个国家标注代表城市、定位、优势与短板。",
+    ctCol1:"国家/地区", ctCol2:"代表城市", ctCol3:"安全与生活", ctCol4:"华人文化 / 外贸", ctCol5:"Web3 定位与等级", ctCol6:"主要短板",
+    ctRisk1t:"风险偏高 · 谨慎选择", ctRisk1d:"柬埔寨、老挝、缅甸部分城市外贸机会存在，但电信诈骗、人身拘禁与灰产风险高，Web3 多处于灰色地带，不适合正规文化 + RWA 合规站点落地。",
+    ctRisk2t:"文莱", ctRisk2d:"治安极好、华人稳定，但市场体量小，Web3 生态薄弱，适合生活不适合业务扩张。",
+    ctRisk3t:"越南", ctRisk3d:"制造业供应链强、堤岸华人文化深厚，但加密法律地位受限、门槛高；适合实体外贸，不适合无牌 Web3 业务。",
+    htEyebrow:"03 · HERITAGE", htTitle:"东南亚华夏古迹与文化遗存",
+    htDesc:"东南亚遗存分三层：早期海上丝路出土的华夏器物、郑和相关遗迹，以及各地华人会馆、宗祠、庙宇、义山与古街。越南中北部还长期受汉文化体系影响。胡志明市核心遗存集中在堤岸（Chợ Lớn）华人老城区。",
+    htHcmc:"胡志明市（堤岸）主要会馆庙宇", htSea:"东南亚各国代表遗存",
+    htType1:"建筑工艺", htType1a:"闽南/广府木雕、石雕、剪粘、瓦脊陶塑", htType1b:"中式天井布局与会馆形制",
+    htType2:"信仰体系", htType2a:"妈祖、关帝、大伯公、本头公、玄天上帝", htType2b:"祖先祭祀与宗族传统",
+    htType3:"文字文献", htType3a:"汉字碑刻、对联、族谱、手抄本", htType3b:"华文旧学堂与商号档案",
+    htType4:"社群制度", htType4a:"方言会馆、宗亲公司、义山互助", htType4b:"同乡救助网络，早期海外华人互助体系",
+    tcEyebrow:"04 · SANXINGDUI", tcTitle:"古蜀三星堆科技 × EACO 地球叙事",
+    tcDesc:"以下为考古实证优先的工艺方向；不含外星玄学、现代机械类猜想。主线：三千年前古蜀先民已掌握一套完整的早期工程体系，今天用 AI + RWA 把这套文明知识重新开放给全球共建。",
+    pbEyebrow:"05 · PLAYBOOK", pbTitle:"EACO 东南亚落地打法",
+    pbDesc:"以华人社群为根基，向外辐射文化 IP、实体文创与文明对话；EACO 作为生态内贡献凭证、协作积分与 RWA 确权工具，eCNH 用于实体商品与服务的稳定结算。",
+    pbL1t:"海外华人内部市场（根基）", pbL1d:"华夏文明学院：青铜、金箔、玉石、古蜀建筑、丝绸、古天文课程；线上上课、提交作品，EACO 记录学习贡献，优秀学员兑换国内研学与非遗大师指导。全球华人手艺人复刻古蜀工艺，每件作品做 RWA 溯源登记，匠人信息、材料与工艺步骤上链留痕。",
+    pbL2t:"文化 IP 与数字内容（破圈）", pbL2d:"开放三星堆工艺知识图谱，AI 网关生成多语种科普；二创授权覆盖短视频、插画、3D 模型与游戏场景，创作者获得 EACO 贡献奖励；数字藏品定位为工艺学习证书、虚拟工坊入场券与线下体验兑换权，而非炒作标的。",
+    pbL3t:"实体文创、教具与文旅 RWA（现金流）", pbL3d:"标准化工艺教具包、授权文创与研学线路；研学营、大师营打包为可拆分、可转让的体验权益。联动光伏 RWA：文化园区与研学基地屋顶光伏产出，部分收益持续供养文明教育基金，形成绿色能源养文化的闭环。",
+    pbL4t:"文明对话与公益（建立信任）", pbL4d:"面向考古爱好者、艺术院校与博物馆做文明互鉴：古蜀与印加、古埃及、玛雅冶金对比。翻译、论文整理、数字修复、免费展览志愿者均可记录贡献，兑换后续学术交流与参访资格。",
+    pbRouteT:"分阶段路线", pbR1w:"短期 3–6 个月", pbR1d:"华人社群打底：10 节三星堆古科技双语课程，进入海外华文学校与华人社群；开放简易工坊体验，EACO 用于学习打卡与讲师激励。",
+    pbR2w:"中期 6–18 个月", pbR2d:"工艺匠人联盟 + 跨境文创：招募全球华人手艺人，建立工艺溯源档案；对接博物馆数字巡展与艺术教育机构，把教具与复刻作品销往全球。",
+    pbR3w:"长期 1–3 年", pbR3d:"地球文明知识网络：把古蜀科技与其他古文明冶金、建筑、纺织知识打通，形成开放的人类早期工程知识库，EACO 作为开放知识网络的协作凭证。",
+    pbPartnerT:"区域合伙人打法：", pbPartnerD:"每洲先发展 1–2 位文化合伙人，以本地华人商会、华文学校、中文书店为线下触点；落地古科技体验沙龙，先做教育再做文创交易；配套多语言翻译、本地合规与本地支付 + eCNH/EACO 结算通道。考核指标为课程人数、匠人入驻数量、活动场次与公益传播量，而非单纯代币炒作。",
+    cpEyebrow:"06 · COMPLIANCE", cpTitle:"合规红线与风险提示",
+    cp1t:"业务分开", cp1a:"文化教育、互助社群、实体文创与加密资产业务分开资质", cp1b:"避免被整体认定为纯加密项目",
+    cp2t:"EACO 定位", cp2a:"生态贡献凭证、协作积分、RWA 权益凭证，不是文物代币", cp2b:"用于课程解锁、匠人激励、志愿者奖励与基金记账",
+    cp3t:"结算与合规", cp3a:"实体商品、研学服务优先走 eCNH 与正规持牌换汇通道", cp3b:"重大决策前咨询当地律师，本指南仅作参考",
+    navFaq:"常见问答", fqEyebrow:"07 · FAQ", fqTitle:"本专题最常见的 20 个问答",
+    fqDesc:"围绕东南亚安全选址、华人文化、Web3 友好度、古迹遗存、古蜀科技叙事与 EACO 落地合规，整理高频疑问；点击问题展开答案。",
+    topBack:"回到顶部", verLabel:"版本 v0.1 · 离线参考资料",
+    ftTitle:"EACO · 地球最好的文明共建共识",
+    ftToken:"Solana 经典 SPL Token · 总量 13.5 亿枚 · LP 10% 永久锁定",
+    ftCa:"合约地址 (CA)", ftEcnh:"eCNH", ftEcnhV:"Solana SPL Token2022 · 生态内稳定结算凭证",
+    ftSite:"官方主页", ftFaucet:"EACO Faucet", ftRate:"EACO 50 Rate", ftLang:"Linguistic Capital", ftMail:"联系邮箱",
+    ftDisclaimer:"免责声明：本页面为文化与市场调研参考资料，所有城市分级、监管判断均基于公开信息整理，可能随政策变化而调整，不构成投资、签证、税务或法律建议。加密资产相关活动须严格遵守所在国家和地区的法律法规；页面中的科技叙事、量子与文化隐喻仅用于品牌表达，不构成任何价格保证或收益承诺。页面为单文件离线版本，语言与风格偏好保存在本机浏览器中。"
+  },
+  en:{
+    brandTitle:"SE Asian Chinese Heritage Nodes", brandSub:"EACO · Maritime Silk Road × Web3 Playbook",
+    navOverview:"Principles", navCities:"Key Cities", navHeritage:"Heritage", navTech:"Shu Tech", navPlaybook:"Playbook", navCompliance:"Compliance",
+    heroKicker:"SOUTHEAST ASIA · CHINESE HERITAGE · WEB3",
+    heroTitle:"Connecting Chinese Heritage Nodes Along the Maritime Silk Road<br>Building a Safe, Friendly and Compliant Web3 Network",
+    heroLead:"This guide covers Southeast Asian countries and cities suitable for Chinese travel, work, living and trade. It reviews clan associations, temples and cemetery heritage, and links the Sanxingdui ancient Shu narrative to EACO's cultural education, artisan alliances, study tours and RWA rollout in the region.",
+    heroStat1:"Key markets", heroStat2:"Representative cities", heroStat3:"Ancient Shu tech fields", heroStat4:"Chinese visual styles",
+    ovEyebrow:"01 · PRINCIPLES", ovTitle:"Selection: Safety, Chinese-Friendly, Trade-Ready, Web3-Friendly",
+    ovDesc:"Safety first does not mean zero risk: assess urban law and order, stability, and fraud/kidnap exposure. Web3 friendliness has two layers: clear licensing frameworks (compliant) and active communities with digital nomads (vibrant vibe). Vietnam and Cambodia are restricted or high-risk and are unsuitable as compliant Web3 entities.",
+    ovP1t:"Safety & Order", ovP1a:"Urban crime rate, rule of law, medical and education stability", ovP1b:"Avoid borders, remote areas and scam hotspots",
+    ovP2t:"Chinese-Friendly", ovP2a:"Clans, chambers, associations, temples and Chinese-language use", ovP2b:"Easy study-tour, mutual aid and network connections",
+    ovP3t:"Trade & Living", ovP3a:"Manufacturing, supply chain, cross-border e-commerce and tourism maturity", ovP3b:"Residence cost, rent, labor and visa convenience",
+    ovP4t:"Web3 Friendliness", ovP4a:"Dedicated digital-asset framework and licensed entities", ovP4b:"Community, developers and offline meetups",
+    ovNoteT:"Note: ", ovNoteD:"Ratings reflect public market and regulatory trends for reference only; they are not investment, visa or legal advice. Any crypto activity must follow local licensing rules and the regulations of the origin country.",
+    ctEyebrow:"02 · CITIES", ctTitle:"Key Southeast Asian Countries & Cities",
+    ctDesc:"Ranked by overall safety, Chinese culture, trade maturity and Web3 friendliness, with representative cities, strengths and weaknesses.",
+    ctCol1:"Country/Region", ctCol2:"Cities", ctCol3:"Safety & Life", ctCol4:"Chinese Culture / Trade", ctCol5:"Web3 Position & Tier", ctCol6:"Main Weaknesses",
+    ctRisk1t:"High Risk · Proceed With Care", ctRisk1d:"Some cities in Cambodia, Laos and Myanmar offer trade opportunities, but telecom fraud, detention and grey-industry risk are high; Web3 is mostly in a grey zone and unsuitable for formal culture + RWA compliant sites.",
+    ctRisk2t:"Brunei", ctRisk2d:"Excellent order and stable Chinese community, but a small market with a weak Web3 ecosystem; good for living, not expansion.",
+    ctRisk3t:"Vietnam", ctRisk3d:"Strong manufacturing supply chain and deep Cholon Chinese culture, but crypto legal status is restricted with high barriers; fit for physical trade, not unlicensed Web3.",
+    htEyebrow:"03 · HERITAGE", htTitle:"Chinese Heritage Sites in Southeast Asia",
+    htDesc:"Heritage falls into three layers: early maritime Silk Road artifacts, Zheng He-related sites, and clan associations, ancestral halls, temples, cemeteries and old streets. North-central Vietnam was long under a Han cultural system. Ho Chi Minh City's core heritage sits in the Chợ Lớn Chinese old quarter.",
+    htHcmc:"Ho Chi Minh City (Cholon) Main Associations & Temples", htSea:"Representative Heritage by Country",
+    htType1:"Crafts", htType1a:"Hokkien/Cantonese woodcarving, stone carving, mosaic and ridge pottery", htType1b:"Chinese courtyard layout and association architecture",
+    htType2:"Beliefs", htType2a:"Mazu, Guandi, Tua Pek Kong, Pun To Kong, Xuan Tian Shang Di", htType2b:"Ancestor worship and clan traditions",
+    htType3:"Texts", htType3a:"Chinese steles, couplets, genealogies and manuscripts", htType3b:"Old Chinese schools and merchant archives",
+    htType4:"Community Institutions", htType4a:"Dialect associations, clan companies, mutual-aid cemeteries", htType4b:"Hometown relief networks, early overseas Chinese mutual aid",
+    tcEyebrow:"04 · SANXINGDUI", tcTitle:"Ancient Shu Tech × EACO Earth Narrative",
+    tcDesc:"Craft directions prioritizing archaeological evidence; no alien mysticism or modern-machine speculation. Main thread: three thousand years ago Shu people held a complete early engineering system; today AI + RWA reopen this knowledge for global co-building.",
+    pbEyebrow:"05 · PLAYBOOK", pbTitle:"EACO Southeast Asia Playbook",
+    pbDesc:"Rooted in Chinese communities, radiating into cultural IP, physical merchandise and civilizational dialogue. EACO acts as contribution voucher, collaboration points and RWA certification; eCNH settles physical goods and services.",
+    pbL1t:"Overseas Chinese Market (Foundation)", pbL1d:"A Chinese civilization academy: bronze, gold foil, jade, Shu architecture, silk and ancient astronomy courses. EACO records learning contributions; top students redeem domestic study tours and master guidance. Global artisans replicate Shu crafts, each with an RWA traceability record of artisan, materials and steps.",
+    pbL2t:"Cultural IP & Digital Content (Breakout)", pbL2d:"Open the Sanxingdui craft knowledge graph; an AI gateway produces multilingual science content. Derivative licensing covers short video, illustration, 3D models and game scenes, with EACO rewards for creators. Digital collectibles are learning certificates, workshop passes and experience vouchers — not speculation.",
+    pbL3t:"Merchandise, Kits & Tourism RWA (Cash Flow)", pbL3d:"Standardized craft kits, licensed merchandise and study tours; camps and masterclasses packaged as splittable, transferable experience rights. Linked to solar RWA: rooftop PV at cultural parks and study bases funds the civilization education foundation, closing a green-energy-culture loop.",
+    pbL4t:"Civilizational Dialogue & Public Good (Trust)", pbL4d:"Comparative exchanges for archaeology enthusiasts, art schools and museums: Shu vs Inca, Ancient Egypt and Maya metallurgy. Translation, paper work, digital restoration and volunteer exhibition work earn recorded contributions redeemable for academic exchanges.",
+    pbRouteT:"Phased Roadmap", pbR1w:"Short Term · 3–6 Months", pbR1d:"Community foundation: 10 bilingual Sanxingdui tech courses into overseas Chinese schools and communities; simple workshop experiences; EACO for check-ins and instructor rewards.",
+    pbR2w:"Mid Term · 6–18 Months", pbR2d:"Artisan alliance + cross-border merchandise: recruit global Chinese artisans with traceability archives; connect museum digital tours and art institutions to sell kits and replicas worldwide.",
+    pbR3w:"Long Term · 1–3 Years", pbR3d:"Earth civilization knowledge network: connect Shu tech with metallurgy, architecture and textile knowledge of other ancient civilizations into an open early-engineering knowledge base, with EACO as collaboration voucher.",
+    pbPartnerT:"Regional partners: ", pbPartnerD:"Start with 1–2 cultural partners per continent, using local Chinese chambers, Chinese schools and bookstores as offline touchpoints. Host tech-experience salons: education first, then merchandise. Provide multilingual translation, local compliance, local payments and eCNH/EACO settlement. KPIs are course attendees, artisan sign-ups, event count and public-good reach — not token speculation.",
+    cpEyebrow:"06 · COMPLIANCE", cpTitle:"Compliance Red Lines & Risk Notes",
+    cp1t:"Separate Business Lines", cp1a:"Keep education, mutual aid, merchandise and crypto assets under separate licenses", cp1b:"Avoid being treated as a pure crypto project",
+    cp2t:"EACO Positioning", cp2a:"Ecosystem contribution voucher, collaboration points, RWA rights voucher — not an artifact token", cp2b:"Used for course access, artisan incentives, volunteer rewards and fund accounting",
+    cp3t:"Settlement & Compliance", cp3a:"Physical goods and tours use eCNH and licensed FX channels first", cp3b:"Consult local lawyers before major decisions; this guide is reference only",
+    navFaq:"FAQ", fqEyebrow:"07 · FAQ", fqTitle:"20 Most Common Questions on This Topic",
+    fqDesc:"High-frequency questions on safe location, Chinese culture, Web3 friendliness, heritage, ancient Shu narrative and EACO compliance. Click a question to expand the answer.",
+    topBack:"Back to top", verLabel:"Version v0.1 · Offline reference",
+    ftTitle:"EACO · Earth's Best Civilization Co-Build Consensus",
+    ftToken:"Solana classic SPL Token · 1.35B total supply · 10% LP permanently locked",
+    ftCa:"Contract Address (CA)", ftEcnh:"eCNH", ftEcnhV:"Solana SPL Token2022 · in-ecosystem stable settlement voucher",
+    ftSite:"Official Site", ftFaucet:"EACO Faucet", ftRate:"EACO 50 Rate", ftLang:"Linguistic Capital", ftMail:"Contact Email",
+    ftDisclaimer:"Disclaimer: This page is cultural and market research reference. City tiers and regulatory judgments are compiled from public information and may change with policy; they are not investment, visa, tax or legal advice. Crypto activities must comply strictly with the laws of the country and region. Tech narratives and cultural metaphors are brand expression only and do not guarantee any price or return. This is a single-file offline page; language and theme preferences are stored locally in your browser."
+  }
+};
+
+/* ================= 城市数据 ================= */
+const CITIES = [
+  {
+    flag:"🇸🇬", zh:{c:"新加坡", city:"新加坡市", safe:"全球顶尖治安，法治严明、犯罪率极低；医疗教育稳定", cn:"华人占比高，商会会馆成熟；东南亚顶级金融、港口与跨境结算枢纽", web3:"S 级：MAS 明确 DPT 牌照体系，适合合规机构、区域总部与 RWA 试点", weak:"成本高，房租人力与合规门槛高"},
+    en:{c:"Singapore", city:"Singapore", safe:"Top-tier safety, strict rule of law, very low crime; stable medical and education", cn:"High Chinese population, mature chambers and associations; leading finance, port and cross-border settlement hub", web3:"Tier S: clear MAS DPT licensing; fit for compliant institutions, regional HQ and RWA pilots", weak:"High cost; expensive rent, labor and compliance"}
+  },
+  {
+    flag:"🇲🇾", zh:{c:"马来西亚", city:"吉隆坡 · 槟城 · 马六甲", safe:"整体稳定；槟城华人密度高、宜居；注意飞车抢夺，避开沙巴东部沿海", cn:"闽南/广府/客家社群强，会馆义山庙宇丰富，中文流通好；制造业与进出口成熟", web3:"A 级：证监会数字资产框架，有 DAX 交易所与托管体系，社群活跃，适合中小型 Web3 与 RWA", weak:"行政效率参差，部分政务节奏慢"},
+    en:{c:"Malaysia", city:"Kuala Lumpur · Penang · Malacca", safe:"Generally stable; Penang is highly Chinese and livable; watch snatch theft, avoid east Sabah coast", cn:"Strong Hokkien/Cantonese/Hakka networks, rich associations, cemeteries and temples; mature manufacturing and trade", web3:"Tier A: SC digital-asset framework with DAX exchanges and custody; active community, fit for mid-small Web3 and RWA", weak:"Uneven administration; some paperwork moves slowly"}
+  },
+  {
+    flag:"🇹🇭", zh:{c:"泰国", city:"曼谷 · 清迈 · 普吉", safe:"清迈治安口碑很好；曼谷商圈尚可；务必避开泰缅、泰老边境电诈区", cn:"曼谷耀华力唐人街商会庙宇多，华人商贸网络强；旅游、农产品与制造业出口活跃", web3:"B→A 级：SEC 持牌交易所体系，零售加密开放，数字游民与 Web3 聚会多；发行仍需牌照", weak:"长期居留签证麻烦，政策变动频繁，旅游区陷阱多"},
+    en:{c:"Thailand", city:"Bangkok · Chiang Mai · Phuket", safe:"Chiang Mai has a strong safety record; Bangkok business districts okay; avoid Myanmar/Laos border scam zones", cn:"Yaowarat Chinatown has chambers and temples; strong Chinese trade network; active tourism, agriculture and manufacturing exports", web3:"Tier B→A: SEC-licensed exchanges, open retail crypto, many nomads and meetups; issuance still needs a license", weak:"Long-stay visas are hard; policy shifts; tourist-area scams"}
+  },
+  {
+    flag:"🇮🇩", zh:{c:"印度尼西亚", city:"雅加达 · 巴厘岛（仓古）· 三宝垄", safe:"大城市正常治安，巴厘岛游客区总体平和；避开偏远与冲突区", cn:"雅加达、三宝垄老华人商帮与会馆集中，海上丝路遗存强；内需庞大、大宗商品与制造业活跃", web3:"B 级：有监管框架，数字游民签证友好，巴厘岛是 Web3 线下聚会热点；合规流程复杂", weak:"法规多变，官僚流程长，本地含量要求多"},
+    en:{c:"Indonesia", city:"Jakarta · Bali (Canggu) · Semarang", safe:"Normal urban safety; Bali tourist areas generally calm; avoid remote and conflict zones", cn:"Old Chinese clans and associations in Jakarta and Semarang; strong Silk Road heritage; huge domestic demand, commodities and manufacturing", web3:"Tier B: regulatory framework, nomad visas friendly, Bali a Web3 meetup hotspot; compliance is complex", weak:"Changing rules, long bureaucracy, local-content requirements"}
+  },
+  {
+    flag:"🇵🇭", zh:{c:"菲律宾", city:"马卡蒂（Makati）· 宿务 · 达沃", safe:"Makati 商务区与宿务旅游区相对可控；马尼拉部分贫民区与南部部分地区风险高", cn:"马尼拉华人商会与老商贸网络深厚；劳务、跨境电商与服务外包发达", web3:"A 级：BSP/SEC 有 VASP 牌照规则，明确交易所与托管资质；适合持牌服务商", weak:"治安分层明显，本地诈骗产业密集，需格外谨慎"},
+    en:{c:"Philippines", city:"Makati · Cebu · Davao", safe:"Makati CBD and Cebu tourist areas relatively safe; some Manila slums and southern areas are high-risk", cn:"Deep Manila Chinese chambers and old trade networks; labor, cross-border e-commerce and outsourcing strong", web3:"Tier A: BSP/SEC VASP rules with clear exchange and custody licensing; fit for licensed providers", weak:"Safety is uneven; dense local scams, extra caution required"}
+  },
+  {
+    flag:"🇻🇳", zh:{c:"越南", city:"胡志明市 · 河内 · 岘港", safe:"城市整体尚可，飞车抢夺与交通风险突出；堤岸华人会馆文化深厚", cn:"制造业供应链转移热门，对华贸易量大；堤岸是明末以来明香华人遗存", web3:"B 级/受限：法律地位不明确，门槛高，外资限制多；适合实体外贸，不适合无牌 Web3", weak:"加密空间窄，政策管控导向强"},
+    en:{c:"Vietnam", city:"Ho Chi Minh City · Hanoi · Da Nang", safe:"Cities generally okay; snatch theft and traffic risks stand out; deep Cholon association culture", cn:"Hot manufacturing supply-chain relocation; large China trade; Cholon holds Ming-dynasty Minh Huong heritage", web3:"Tier B/restricted: unclear legal status, high barriers, foreign limits; fit for physical trade, not unlicensed Web3", weak:"Narrow crypto space; policy leans restrictive"}
+  }
+];
+
+/* ================= 古迹数据 ================= */
+const HCMC = [
+  {zh:{n:"穗城会馆（天后庙）", d:"广府华人 18 世纪始建，供奉天后；屋顶石湾风格梅山陶塑以三国、西游、八仙故事著称，国家级艺术遗迹"},en:{n:"Tuệ Thành Guildhall (Thiên Hậu Temple)", d:"Cantonese, founded 18th century, worships Mazu; famous Shiwan-style ridge pottery of Three Kingdoms, Journey to the West and Eight Immortals; national heritage"}},
+  {zh:{n:"义安会馆（关帝庙）", d:"潮州社群，供奉关公，俗称借富庙；潮州木雕与彩塑保存完整，关帝诞为传统大节庆，列入国家级遗迹"},en:{n:"Nghĩa An Guildhall (Guandi Temple)", d:"Teochew community, worships Guandi; well-preserved Teochew woodcarving and polychrome; Guandi birthday a major festival; national heritage"}},
+  {zh:{n:"二府会馆（本头公庙）", d:"泉漳二府共建，供奉本头公（福德正神）；龙鲤陶瓷浮雕与弧形屋顶，福建移民代表遗存"},en:{n:"Nhị Phủ Guildhall (Bồn Tẩu Công Temple)", d:"Jointly built by Quanzhou and Zhangzhou immigrants; dragon-carp ceramic reliefs and curved roof; representative Fujian heritage"}},
+  {zh:{n:"福安会馆 · 明乡嘉盛会馆", d:"明香人（明末移居越南、汉化群体）遗存；瓦脊梅山窑陶塑，是堤岸本地陶瓷产业证据"},en:{n:"Phúc An & Minh Hương Gia Thạnh Guildhalls", d:"Minh Huong descendants of Ming-era immigrants; ridge pottery evidences Cholon's local ceramic industry"}},
+  {zh:{n:"玉皇宫（玉皇殿）", d:"华人道教大庙，晚清陶瓷造像、神牌与碑刻丰富"},en:{n:"Ngọc Hoàng Palace", d:"Major Chinese Taoist temple with rich late-Qing ceramic statues, tablets and steles"}},
+  {zh:{n:"琼府会馆 · 三山会馆 · 华人义山", d:"海南、社群会馆与老华人墓园、碑刻、骑楼、华文旧校遗存，构成堤岸完整华人生活史"},en:{n:"Qion Fu · Tam Son Guildhalls & Chinese Cemetery", d:"Hainanese and other associations, old cemetery, steles, shophouses and former Chinese schools form Cholon's complete life history"}}
+];
+
+const SEA = [
+  {zh:{n:"越南 · 会安古城", d:"福建、广肇、潮州、琼府会馆群，世界遗产，南洋华人商埠标本；北越升龙皇城、文庙与汉字碑受汉文化体系影响"},en:{n:"Vietnam · Hoi An Ancient Town", d:"Fujian, Canton, Teochew, Hainanese guildhalls; World Heritage port city. Thăng Long citadel, temples and Chinese steles reflect Han cultural influence"}},
+  {zh:{n:"马来西亚 · 马六甲", d:"三宝山、三宝井、三宝庙；青云亭为马来西亚最古老华人庙宇，另有甲必丹制度遗存与华人义山"},en:{n:"Malaysia · Malacca", d:"Bukit Cina, Sam Po well and temple; Cheng Hoon Teng is Malaysia's oldest Chinese temple; Kapitan system heritage and Chinese cemetery"}},
+  {zh:{n:"马来西亚 · 槟城乔治市", d:"世界遗产：龙山堂邱公司、韩江家庙、广福宫观音亭与各大宗祠、骑楼，闽南石雕灰塑密集"},en:{n:"Malaysia · Penang George Town", d:"World Heritage: Khoo Kongsi, Han Jiang Ancestral Hall, Kwang Fu Kong Guanyin Temple and clan houses, shophouses, dense Hokkien stonework"}},
+  {zh:{n:"印尼 · 三宝垄", d:"三宝洞、三宝庙，郑和崇拜核心遗迹；雅加达旧巴达维亚大伯公庙、天后宫与古华人墓地碑刻"},en:{n:"Indonesia · Semarang", d:"Sam Po Kong cave and temple, core Zheng He worship; Jakarta old Batavia Tua Pek Kong, Tian Hou Temple and old Chinese cemetery steles"}},
+  {zh:{n:"泰国 · 曼谷 · 大城", d:"耀华力路唐人街、玄天上帝庙、观音庙、三宝庙；大城留有华人古寺遗存，半岛遗址出土汉式铜镜钱币"},en:{n:"Thailand · Bangkok · Ayutthaya", d:"Yaowarat Chinatown, Xuan Tian Shang Di, Guanyin and San Po temples; Ayutthaya has old Chinese temples; Han-style mirrors and coins found on the peninsula"}},
+  {zh:{n:"新加坡 · 武吉布朗 · 天福宫", d:"咖啡山华人义山藏大量清代墓碑与族谱线索；天福宫、双林寺与各大方言会馆、骑楼构成海岛华人社群"},en:{n:"Singapore · Bukit Brown · Thian Hock Keng", d:"Coffee Hill cemetery holds Qing-dynasty tombs and genealogy clues; Thian Hock Keng, Shuang Lin Monastery, dialect associations and shophouses"}},
+  {zh:{n:"菲律宾 · 马尼拉", d:"旧王城早期华人区与闽南工匠石雕；苏禄地区有郑和相关纪念庙宇"},en:{n:"Philippines · Manila", d:"Early Chinese quarter in Intramuros with Hokkien artisan stonework; Sulu region has Zheng He memorial temples"}},
+  {zh:{n:"缅甸 · 柬埔寨 · 老挝", d:"仰光、毛淡棉观音庙福德祠；金边、暹粒华人会馆与老唐人街；万象客家社群庙宇遗存"},en:{n:"Myanmar · Cambodia · Laos", d:"Rangoon/Moulmein Guanyin and Fujian shrines; Phnom Penh/Siem Reap associations and old Chinatown; Vientiane Hakka temple heritage"}}
+];
+
+/* ================= 科技数据 ================= */
+const TECH = [
+  {zh:{t:"青铜分铸 + 芯骨装配", d:"分铸为核心，搭配浑铸、锻造；独创芯骨与条形芯撑，解决细长枝杈塌芯变形，多构件套接铸接锁扣装配。", m:"对应今日全球模块化、分布式协作思维"},en:{t:"Bronze piece-molding & core assembly", d:"Piece-molding with integral casting and forging; core rods and strip chaplets prevent core collapse and deformation; components socket, cast and lock together.", m:"Maps to modern modular, distributed collaboration"}},
+  {zh:{t:"青铜合金配比与高温熔炼", d:"按器物需求调配铜、锡、铅比例，形成不同合金体系；稳定获得上千度高温，支撑大规模青铜浇铸。", m:"早期材料科学与实验精神"},en:{t:"Alloy ratios & high-temperature smelting", d:"Adjusted copper-tin-lead ratios for different alloys; sustained high heat for large-scale bronze casting.", m:"Early materials science and experimental spirit"}},
+  {zh:{t:"黄金锤鍱、錾刻与包镶", d:"利用金的延展性捶出极薄金箔，制作金面罩、金杖与金饰；掌握錾刻、镂空、包贴镶嵌与提纯熔炼。", m:"极致材料美学与轻量化精密加工"},en:{t:"Gold hammering, chasing & gilding", d:"Thin gold leaf for masks, staff and ornaments; chasing, openwork, overlay inlay and refining.", m:"Ultimate material aesthetics and lightweight precision"}},
+  {zh:{t:"玉石解玉砂线切割与钻孔", d:"绳线 + 解玉砂加水切割、管钻与磨抛，处理高硬度玉石，做出平整切面与精细纹饰，有专门作坊链条。", m:"不靠现代机床的高精度加工"},en:{t:"Jade abrasive sawing & drilling", d:"String with abrasive sand, tubular drilling and polishing for hard jade; flat sections and fine motifs with dedicated workshops.", m:"High precision without modern machine tools"}},
+  {zh:{t:"彩绘、朱砂与髹饰", d:"青铜器带朱砂与黑色颜料彩绘，属早期铜胎漆器；掌握颜料、漆料取材、调色与附着工艺。", m:"早期材料化学与色彩审美体系"},en:{t:"Pigment, cinnabar & lacquer", d:"Cinnabar and black paint on bronze, early bronze-body lacquer; pigment sourcing, mixing and adhesion.", m:"Early material chemistry and color system"}},
+  {zh:{t:"丝绸纺织与植物纤维加工", d:"祭祀坑出土丝绸残迹与织物印痕，证明养蚕缫丝与织造；同时加工其他植物纤维用于包裹、绳索与织物。", m:"供应链、纺织与文明纽带"},en:{t:"Silk weaving & plant fibers", d:"Silk traces and fabric imprints confirm sericulture and weaving; other fibers for wrapping, cordage and cloth.", m:"Supply chain, textiles and cultural bonds"}},
+  {zh:{t:"城址夯筑与水利选址", d:"三星堆古城有城墙与大型建筑台基，土方与夯筑技术成熟；选址兼顾防洪、取水与交通，含水文地形规划能力。", m:"早期生态城市与人居工程"},en:{t:"Rammed-earth city & water planning", d:"City walls and platform foundations with mature earthwork; site chosen for flood control, water access and transport.", m:"Early eco-city and human settlement engineering"}},
+  {zh:{t:"陶器标准化与慢轮修整", d:"大量陶器手制 + 慢轮修整，器型稳定，具标准化生产特征；陶土控温烧制同时支撑铸造产业。", m:"标准化量产与手工业分工雏形"},en:{t:"Standardized pottery & wheel trimming", d:"Hand-built with slow-wheel trimming, stable shapes and standardized production; controlled firing also supports casting.", m:"Standardized output and early craft division"}},
+  {zh:{t:"象牙骨器雕刻与微加工", d:"大量象牙与骨器可切割、打磨、刻纹，部分微雕细节精度高，代表硬质动物材料加工能力。", m:"硬质材料微加工与符号叙事"},en:{t:"Ivory & bone carving, micro-work", d:"Ivory and bone cut, polished and incised; some micro-carving shows high precision in hard animal materials.", m:"Hard-material micro-work and symbolic narrative"}},
+  {zh:{t:"农业资源管理与远程交换", d:"水稻栽培稳定粮食供给，支撑专业化手工业；跨区域获取铜、锡、金、玉、象牙，含长途贸易与资源调配体系，并有天文观测知识。", m:"文明生存底座与全球资源网络雏形"},en:{t:"Agriculture, resource trade & astronomy", d:"Rice farming fed specialized crafts; long-distance supply of copper, tin, gold, jade and ivory; trade and resource allocation plus observational knowledge.", m:"Civilization foundation and early global resource network"}}
+];
+
+/* ================= FAQ 数据 ================= */
+const FAQ = [
+  {zh:{q:"这个页面主要是做什么的？", a:"汇总东南亚适合华人旅游、工作、生活与外贸的国家和城市，梳理华人会馆、庙宇、义山等文化遗存，并结合古蜀三星堆科技叙事，为 EACO 生态在东南亚的文化教育、匠人联盟、研学与 RWA 落地提供参考。"},en:{q:"What is this page about?", a:"It summarizes Southeast Asian countries and cities fit for Chinese travel, work, living and trade; reviews Chinese associations, temples and cemetery heritage; and links the Sanxingdui ancient Shu narrative to EACO's cultural education, artisan alliances, study tours and RWA rollout."}},
+  {zh:{q:"挑选城市时最看重哪几点？", a:"四个维度：城区安全与法治稳定、华人社群与中文流通度、外贸与生活配套成熟度、Web3 监管友好度。四者兼顾的城市优先，边境与偏远地区单独规避。"},en:{q:"What matters most when picking a city?", a:"Four dimensions: urban safety and rule of law, Chinese community and Chinese-language use, trade and living amenities, and Web3 regulatory friendliness. Cities balancing all four come first; borders and remote areas are avoided."}},
+  {zh:{q:"东南亚哪个国家综合最安全？", a:"新加坡综合治安与法治最稳，犯罪率极低；马来西亚槟城、马六甲华人密度高、宜居；泰国清迈治安口碑好。安全是相对的，仍需避开当地治安薄弱区域。"},en:{q:"Which country is safest overall?", a:"Singapore has the most stable safety and rule of law with very low crime; Penang and Malacca in Malaysia are highly Chinese and livable; Chiang Mai in Thailand has a good safety record. Safety is relative, and local weak areas should still be avoided."}},
+  {zh:{q:"马来西亚为什么适合华人团队落地？", a:"闽南、广府、客家社群强，会馆义山庙宇丰富、中文流通好；制造业与进出口成熟，证监会有数字资产框架，既有社群基础又有合规空间，性价比突出。"},en:{q:"Why is Malaysia good for a Chinese team?", a:"Strong Hokkien/Cantonese/Hakka networks, rich associations and temples, good Chinese use; mature manufacturing and trade; an SC digital-asset framework. It offers both community base and compliant room at a balanced cost."}},
+  {zh:{q:"泰国适合数字游民和 Web3 吗？", a:"曼谷、清迈、普吉生活与旅游配套成熟，Web3 聚会和数字游民群体活跃，SEC 有持牌交易所体系；但长期居留签证较麻烦，政策变动频繁，项目发行仍需取得当地牌照。"},en:{q:"Is Thailand good for nomads and Web3?", a:"Bangkok, Chiang Mai and Phuket have mature living and tourism amenities, active Web3 meetups and nomad communities, with SEC-licensed exchanges. Long-stay visas are hard, policy shifts, and issuance still needs a local license."}},
+  {zh:{q:"印尼巴厘岛的 Web3 氛围怎么样？", a:"巴厘岛仓古一带是全球数字游民和 Web3 线下聚会热点，雅加达、三宝垄老华人商帮基础深；但印尼合规流程复杂、法规多变，落地前需完成本地注册与合规确认。"},en:{q:"How is Bali's Web3 vibe?", a:"Canggu is a global nomad and Web3 meetup hotspot; Jakarta and Semarang have deep old Chinese clans. But Indonesian compliance is complex and rules change; local registration and legal checks are needed before rollout."}},
+  {zh:{q:"菲律宾的 Web3 环境合规吗？", a:"BSP/SEC 有明确的 VASP 牌照规则，交易所与托管需持牌，属于 A 级市场；但治安分层明显、本地诈骗产业密集，只建议在 Makati、宿务等可控区域开展持牌业务。"},en:{q:"Is the Philippines Web3-compliant?", a:"BSP/SEC have clear VASP rules; exchanges and custody need licenses, making it a Tier-A market. Safety is uneven and local scams are dense; licensed work should stay in controlled areas like Makati and Cebu."}},
+  {zh:{q:"越南能不能做 Web3 业务？", a:"越南制造业供应链强、堤岸华人文化深厚，但加密法律地位受限、门槛高、外资限制多，更适合实体外贸与开发者内容传播；不建议在当地开展无牌 Web3 发行或运营。"},en:{q:"Can Web3 business be run in Vietnam?", a:"Strong manufacturing and deep Cholon Chinese culture, but crypto legal status is restricted with high barriers and foreign limits. It suits physical trade and developer content; unlicensed Web3 issuance or operation is not advised."}},
+  {zh:{q:"柬埔寨、老挝、缅甸为什么列入风险区？", a:"部分城市虽有外贸机会，但电信诈骗、人身拘禁与灰产风险高，Web3 多处于灰色地带，不适合正规文化 + RWA 合规站点落地；涉及边境区域应整体规避。"},en:{q:"Why are Cambodia, Laos and Myanmar flagged as risky?", a:"Despite some trade opportunities, telecom fraud, detention and grey-industry risk are high; Web3 sits mostly in a grey zone. They are unsuitable for formal culture + RWA compliant sites, and border areas should be avoided overall."}},
+  {zh:{q:"东南亚华人古迹主要分哪几类？", a:"四类：建筑工艺（木雕、石雕、剪粘、瓦脊陶塑、会馆形制）、信仰体系（妈祖、关帝、大伯公等）、文字文献（汉字碑刻、族谱、手抄本）、社群制度（方言会馆、宗亲公司、义山互助）。"},en:{q:"What are the main categories of Chinese heritage?", a:"Four: crafts (wood/stone carving, mosaic, ridge pottery, association architecture); beliefs (Mazu, Guandi, Tua Pek Kong etc.); texts (steles, genealogies, manuscripts); community institutions (dialect associations, clan companies, mutual-aid cemeteries)."}},
+  {zh:{q:"胡志明市堤岸有哪些代表会馆？", a:"穗城会馆（天后庙）、义安会馆（关帝庙）、二府会馆（本头公庙）、福安会馆与明乡嘉盛会馆、玉皇宫，以及琼府、三山等会馆和华人义山，构成完整的近代华人生活史。"},en:{q:"Which associations represent Cholon in HCMC?", a:"Tuệ Thành (Mazu), Nghĩa An (Guandi), Nhị Phủ (Bồn Tẩu Công), Phúc An and Minh Hương Gia Thạnh, Ngọc Hoàng Palace, plus Qion Fu, Tam Son associations and the Chinese cemetery, forming a complete modern Chinese life history."}},
+  {zh:{q:"会安、马六甲、槟城各自的文化价值是什么？", a:"会安是世界遗产南洋华人商埠标本；马六甲有青云亭、三宝山与甲必丹制度遗存；槟城乔治市保留邱公司、韩江家庙等密集闽南宗祠与骑楼，三地可串成海上丝路工艺线路。"},en:{q:"What are the values of Hoi An, Malacca and Penang?", a:"Hoi An is a World Heritage port-city model; Malacca has Cheng Hoon Teng, Bukit Cina and Kapitan heritage; Penang George Town keeps Khoo Kongsi, Han Jiang Hall and dense Hokkien clan houses and shophouses. They form a maritime Silk Road craft route."}},
+  {zh:{q:"页面里的三星堆科技有考古依据吗？", a:"所列方向以考古实证优先：分铸装配、合金配比、黄金锤鍱、玉石解玉砂切割、彩绘髹饰、丝绸纺织、城址夯筑、陶器标准化、骨牙雕刻、农业与远程交换；不含外星玄学或现代机械猜想。"},en:{q:"Are the Sanxingdui tech claims archaeologically supported?", a:"Directions prioritize evidence: piece-molding assembly, alloy ratios, gold hammering, jade abrasive sawing, pigment and lacquer, silk weaving, rammed-earth city, standardized pottery, bone/ivory carving, agriculture and long-distance trade. No alien mysticism or modern-machine speculation."}},
+  {zh:{q:"这些科技叙事算不算价格承诺？", a:"不算。古蜀科技与量子、波函数等隐喻只用于品牌和文化表达，不构成任何价格保证、收益承诺或投资建议；项目价值仍取决于合规落地、实际场景与基本面。"},en:{q:"Do these tech narratives guarantee a price?", a:"No. Ancient Shu tech and metaphors like quantum or wave functions are brand and cultural expression only; they do not guarantee price, return or constitute investment advice. Value depends on compliant rollout, real use cases and fundamentals."}},
+  {zh:{q:"EACO 在这个生态里到底是什么角色？", a:"它是生态内的贡献凭证、协作积分与 RWA 权益凭证，用于课程解锁、匠人激励、志愿者奖励和基金记账，不是文物代币，也不是短期炒作标的。"},en:{q:"What exactly is EACO's role in the ecosystem?", a:"It is an in-ecosystem contribution voucher, collaboration point and RWA rights voucher — used for course access, artisan incentives, volunteer rewards and fund accounting. It is not an artifact token or a short-term speculation target."}},
+  {zh:{q:"eCNH 和 EACO 有什么区别？", a:"EACO 是 Solana 经典 SPL Token；eCNH 是 Solana SPL Token2022，定位生态内稳定结算凭证。实体商品、研学服务优先走 eCNH 与正规持牌换汇通道，EACO 负责贡献与权益激励。"},en:{q:"What's the difference between eCNH and EACO?", a:"EACO is a Solana classic SPL Token; eCNH is a Solana SPL Token2022 designed as an in-ecosystem stable settlement voucher. Physical goods and tours use eCNH and licensed FX first; EACO handles contribution and rights incentives."}},
+  {zh:{q:"实体文创和研学怎么结合 RWA？", a:"工艺教具包、授权文创、研学营与大师营打包为可溯源、可拆分、可转让的体验权益；每件复刻作品登记匠人、材料与工艺步骤。可联动光伏 RWA，用绿色能源收益持续供养教育基金。"},en:{q:"How do merchandise and tours combine with RWA?", a:"Kits, licensed goods, camps and masterclasses become traceable, splittable, transferable experience rights; each replica records artisan, materials and steps. Solar RWA can fund the education foundation with green-energy returns."}},
+  {zh:{q:"做 Web3 落地有哪些合规红线？", a:"文化教育、互助社群、实体文创与加密资产业务分开资质；不在受限或禁止地区推广代币；实体交易走正规持牌换汇；重大决策前咨询当地律师，避免被整体认定为纯加密项目。"},en:{q:"What are the compliance red lines?", a:"Keep education, mutual aid, merchandise and crypto assets under separate licenses; do not promote tokens in restricted or banned regions; use licensed FX for physical deals; consult local lawyers before major decisions; avoid being treated as a pure crypto project."}},
+  {zh:{q:"页面信息能作为投资或签证依据吗？", a:"不能。城市分级与监管判断来自公开信息整理，可能随政策变化，不构成投资、签证、税务或法律建议；跨境决策请以当地官方法规和专业律师意见为准。"},en:{q:"Can this page be used as investment or visa basis?", a:"No. City tiers and regulatory judgments come from public information and may change; they are not investment, visa, tax or legal advice. Cross-border decisions should follow local official rules and professional counsel."}},
+  {zh:{q:"页面可以离线使用吗？语言和风格偏好保存在哪？", a:"可以。这是单文件离线 HTML，无外部网络依赖；选择的华语/English 与青玉书院/樱霞雅集风格保存在本机浏览器 localStorage 中，下次打开自动恢复。"},en:{q:"Does the page work offline, and where are preferences saved?", a:"Yes. It is a single-file offline HTML with no external network dependency. Language (Chinese/English) and theme (Jade/Sakura) are saved in your browser localStorage and restored on next open."}}
+];
+
+/* ================= 状态与渲染 ================= */
+let state = { lang:"zh", theme:"jade" };
+try{
+  const savedLang = localStorage.getItem("eaco-sea-lang");
+  const savedTheme = localStorage.getItem("eaco-sea-theme");
+  if(savedLang) state.lang = savedLang;
+  if(savedTheme) state.theme = savedTheme;
+}catch(e){}
+
+function t(key){ return (I18N[state.lang] && I18N[state.lang][key]) || I18N.zh[key] || key; }
+
+function applyLang(){
+  document.documentElement.lang = state.lang === "zh" ? "zh" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if(I18N[state.lang][k] !== undefined) el.innerHTML = I18N[state.lang][k];
+  });
+  renderCities(); renderHeritage(); renderTech(); renderFaq();
+  const tb=document.getElementById("toTop");
+  tb.setAttribute("title", t("topBack")); tb.setAttribute("aria-label", t("topBack"));
+  document.querySelectorAll("#langGroup .ctl-btn").forEach(b=>b.classList.toggle("active", b.dataset.lang===state.lang));
+  document.querySelectorAll("#themeGroup .ctl-btn").forEach(b=>b.classList.toggle("active", b.dataset.theme===state.theme));
+}
+
+function applyTheme(){
+  document.documentElement.setAttribute("data-theme", state.theme);
+  try{ localStorage.setItem("eaco-sea-theme", state.theme); }catch(e){}
+}
+
+function renderCities(){
+  const body = document.getElementById("cityBody");
+  body.innerHTML = CITIES.map(c=>{
+    const d = c[state.lang];
+    return `<tr>
+      <td><b>${c.flag} ${d.c}</b></td>
+      <td>${d.city}</td>
+      <td>${d.safe}</td>
+      <td>${d.cn}</td>
+      <td><span class="rate">${d.web3}</span></td>
+      <td>${d.weak}</td>
+    </tr>`;
+  }).join("");
+}
+
+function renderHeritage(){
+  const hcmc = document.getElementById("hcmcBody");
+  hcmc.innerHTML = HCMC.map(s=>`<div class="site-country"><ul><li><b>${s[state.lang].n}</b><span>${s[state.lang].d}</span></li></ul></div>`).join("");
+  const sea = document.getElementById("seaBody");
+  sea.innerHTML = SEA.map(s=>`<div class="site-country"><ul><li><b>${s[state.lang].n}</b><span>${s[state.lang].d}</span></li></ul></div>`).join("");
+}
+
+function renderTech(){
+  const body = document.getElementById("techBody");
+  body.innerHTML = TECH.map(x=>`<div class="tech-card"><h3>${x[state.lang].t}</h3><p>${x[state.lang].d}</p><div class="map">${x[state.lang].m}</div></div>`).join("");
+}
+
+function renderFaq(){
+  const body = document.getElementById("faqBody");
+  body.innerHTML = FAQ.map((f,i)=>`
+    <div class="faq-item">
+      <button class="faq-q" type="button"><span><span class="qnum">Q${i+1}</span>${f[state.lang].q}</span><span class="arrow">▾</span></button>
+      <div class="faq-a"><div class="faq-a-inner">${f[state.lang].a}</div></div>
+    </div>`).join("");
+  body.querySelectorAll(".faq-q").forEach(btn=>{
+    btn.addEventListener("click", ()=>btn.parentElement.classList.toggle("open"));
+  });
+}
+
+document.getElementById("langGroup").addEventListener("click", e=>{
+  const b = e.target.closest(".ctl-btn"); if(!b) return;
+  state.lang = b.dataset.lang;
+  try{ localStorage.setItem("eaco-sea-lang", state.lang); }catch(err){}
+  applyLang();
+});
+document.getElementById("themeGroup").addEventListener("click", e=>{
+  const b = e.target.closest(".ctl-btn"); if(!b) return;
+  state.theme = b.dataset.theme;
+  applyTheme();
+});
+
+/* 回到顶部 */
+const toTop = document.getElementById("toTop");
+window.addEventListener("scroll", ()=>{
+  toTop.classList.toggle("show", window.scrollY > 480);
+},{passive:true});
+toTop.addEventListener("click", ()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+applyTheme();
+applyLang();
+</script>
+</body>
+</html>
