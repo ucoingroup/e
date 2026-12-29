@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Bitcoin & Web3 High-Friendliness Countries — Compliance & Risk Notes (Offline)</title>
+<style>
+  :root, [data-theme="light"]{
+    --bg:#f5f7f9; --card:#ffffff; --text:#1c2330; --muted:#5b6573;
+    --line:#e4e8ee; --accent:#2f7d4f; --accent-soft:#e8f3ec;
+    --tag:#eef2f6; --hover:#fafbfc; --shadow:0 1px 3px rgba(20,30,50,.08);
+    --btn:#ffffff; --btn-border:#e4e8ee; --mask:rgba(20,30,50,.45);
+    --risk-bg:#fff7e6; --risk-line:#f0c36d; --risk-text:#6b5310;
+    --forbid-bg:#fbeaea; --forbid-line:#e6a3a8; --forbid-text:#7a2730;
+  }
+  [data-theme="dark"]{
+    --bg:#12151a; --card:#1d2229; --text:#ece6d6; --muted:#a79f8a;
+    --line:#2c333c; --accent:#c9a24b; --accent-soft:#2a2517;
+    --tag:#262c34; --hover:#222831; --shadow:0 1px 4px rgba(0,0,0,.4);
+    --btn:#1d2229; --btn-border:#333b45; --mask:rgba(0,0,0,.65);
+    --risk-bg:#3a2f14; --risk-line:#b98b20; --risk-text:#f0e3b8;
+    --forbid-bg:#3a1d20; --forbid-line:#9c4248; --forbid-text:#f2c6c9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+    padding:24px 16px 48px;transition:background .25s,color .25s;
+  }
+  [data-theme="dark"] body{font-family:Georgia,"Times New Roman",serif;}
+  .wrap{max-width:1120px;margin:0 auto}
+  .topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .topbar h1{font-size:22px;font-weight:700}
+  .controls{display:flex;gap:8px;flex-wrap:wrap}
+  .seg{display:flex;border:1px solid var(--btn-border);border-radius:9px;overflow:hidden;background:var(--btn)}
+  .seg button{border:none;background:transparent;color:var(--muted);padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit;transition:background .2s,color .2s}
+  .seg button.active{background:var(--accent);color:#fff}
+
+  .meta{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .note{background:var(--accent-soft);border-left:3px solid var(--accent);padding:12px 14px;border-radius:8px;font-size:13px;margin:14px 0 20px}
+  .redline{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--forbid-text);font-weight:600}
+
+  section.block{margin-top:28px}
+  section.block h2{font-size:18px;font-weight:700;margin-bottom:6px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+
+  .risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .risk-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .risk-card h4{font-size:14px;color:var(--accent);margin-bottom:8px}
+  .risk-card p{font-size:13px;color:var(--text)}
+  .risk-card.redline{border-color:var(--forbid-line);background:var(--forbid-bg)}
+  .risk-card.redline h4{color:var(--forbid-text)}
+
+  .check-list{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+  .check-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 16px 56px;position:relative}
+  .check-card::before{counter-increment:step;content:counter(step);position:absolute;left:16px;top:16px;width:26px;height:26px;border-radius:8px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .check-card h4{font-size:14px;color:var(--accent);margin-bottom:6px}
+  .check-card p{font-size:13px;color:var(--text)}
+  .check-note{margin-top:14px;background:var(--risk-bg);border:1px solid var(--risk-line);color:var(--risk-text);border-radius:10px;padding:12px 14px;font-size:13px}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+  .toolbar input[type="text"],.toolbar select{
+    padding:9px 12px;border:1px solid var(--line);border-radius:8px;
+    background:var(--card);font-size:14px;color:var(--text);min-width:150px;font-family:inherit;
+  }
+  .toolbar input[type="text"]{flex:1;min-width:200px}
+  .count{margin-left:auto;color:var(--muted);font-size:13px}
+  .table-wrap{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse}
+  thead th{background:var(--hover);text-align:left;font-size:13px;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  tbody td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  .continent{display:inline-block;background:var(--tag);border-radius:6px;padding:2px 10px;font-size:12px;color:var(--muted);white-space:nowrap}
+  .country{font-weight:600}
+  .code{color:var(--muted);font-size:12px}
+  .desc{color:var(--muted)}
+  .empty{padding:30px;text-align:center;color:var(--muted);font-size:14px}
+
+  .token-ref{margin-top:14px;background:var(--hover);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--muted);line-height:1.8}
+  .token-ref .ca{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+  .token-ref .orb{margin-top:6px}
+
+  footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.7}
+  footer a{color:var(--accent);text-decoration:none}
+
+  @media (max-width:720px){
+    body{padding:16px 10px 32px}
+    .topbar h1{font-size:18px}
+    .hide-sm{display:none}
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%}
+    tbody tr{background:var(--card);margin-bottom:10px;border-radius:10px;box-shadow:var(--shadow);padding:6px 0}
+    tbody td{border-bottom:none;padding:8px 14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <h1 id="title"></h1>
+    <div class="controls">
+      <div class="seg" id="langSeg" role="group" aria-label="Language">
+        <button data-lang="en" class="active">EN</button>
+        <button data-lang="zh">华语</button>
+      </div>
+      <div class="seg" id="themeSeg" role="group" aria-label="Theme">
+        <button data-theme="light" class="active">Light</button>
+        <button data-theme="dark">Dark</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="meta" id="subtitle"></div>
+  <div class="note" id="note"></div>
+
+  <section class="block">
+    <h2 id="riskTitle"></h2>
+    <div class="sub" id="riskSub"></div>
+    <div class="risk-grid" id="riskGrid"></div>
+  </section>
+
+  <section class="block">
+    <h2 id="checkTitle"></h2>
+    <div class="sub" id="checkSub"></div>
+    <div class="check-list" id="checkList"></div>
+    <div class="check-note" id="checkNote"></div>
+  </section>
+
+  <section class="block">
+    <h2 id="overviewTitle"></h2>
+    <div class="sub" id="overviewSub"></div>
+    <div class="toolbar">
+      <input type="text" id="search">
+      <select id="continent"></select>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:100px" id="thContinent"></th>
+            <th style="width:170px" id="thCountry"></th>
+            <th class="hide-sm" style="width:160px" id="thCurrency"></th>
+            <th class="hide-sm" id="thLang"></th>
+            <th id="thPolicy"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty" style="display:none"></div>
+
+    <div class="token-ref">
+      <div><span class="k" id="eacoLabel"></span> <span class="ca">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</span></div>
+      <div><span class="k" id="eCNHLabel"></span> <span class="ca">7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5</span></div>
+      <div class="orb" id="orbNote"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div id="disclaimer"></div>
+    <div style="margin-top:8px">
+      EACO (Earth's Best Coin) · <span id="motto"></span> ·
+      <span id="officialLabel"></span>：<a href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener">ucoingroup.github.io/earths-best-coin</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ===== 39 entries (bilingual) ===== */
+const DATA = [
+  {continent:"Asia|亚洲",country:"Singapore|新加坡",currency:"Singapore Dollar|新加坡元",code:"SGD",lang:"English, Malay, Chinese, Tamil|英语、马来语、华语、泰米尔语",policy:"Clear crypto regulation, licensing framework, Web3 friendly with compliance focus|监管清晰，持牌制度完善，Web3 友好，重视合规"},
+  {continent:"Asia|亚洲",country:"United Arab Emirates|阿联酋",currency:"UAE Dirham|阿联酋迪拉姆",code:"AED",lang:"Arabic, English widely used|阿拉伯语，英语广泛通用",policy:"Dubai and Abu Dhabi set up crypto regulatory frameworks, issue licenses and actively attract Web3 companies and investment.|迪拜、阿布扎比设立加密监管框架，发放牌照，积极吸引 Web3 企业与投资。"},
+  {continent:"Asia|亚洲",country:"Malaysia|马来西亚",currency:"Malaysian Ringgit|林吉特",code:"MYR",lang:"Malay; English and Chinese widely used|马来语；英语、华语广泛使用",policy:"Classified regulation for crypto assets, supports blockchain innovation and attracts Web3 projects in selected regions.|对加密资产分类监管，支持区块链创新，部分地区积极吸引 Web3 项目。"},
+  {continent:"Asia|亚洲",country:"Thailand|泰国",currency:"Thai Baht|泰铢",code:"THB",lang:"Thai|泰语",policy:"Established crypto licensing system, allows compliant trading and supports blockchain and Web3 innovation.|建立加密资产牌照体系，允许合规交易，支持区块链、Web3 创新。"},
+  {continent:"Asia|亚洲",country:"Japan|日本",currency:"Japanese Yen|日元",code:"JPY",lang:"Japanese|日语",policy:"Licensed crypto exchanges, policy incentives for Web3, NFT and blockchain innovation; national digital strategy promotion.|加密交易所持牌监管，政策鼓励 Web3、NFT、区块链创新，国家层面推动数字战略。"},
+  {continent:"Asia|亚洲",country:"Georgia|格鲁吉亚",currency:"Georgian Lari|格鲁吉亚拉里",code:"GEL",lang:"Georgian|格鲁吉亚语",policy:"Blockchain friendly, low business barriers, attracts crypto mining and Web3 startups with evolving regulation.|对区块链友好，营商门槛低，吸引加密挖矿与 Web3 创业，监管逐步完善。"},
+  {continent:"Asia|亚洲",country:"Kazakhstan|哈萨克斯坦",currency:"Kazakhstani Tenge|坚戈",code:"KZT",lang:"Kazakh, Russian|哈萨克语、俄语",policy:"Formerly popular for crypto mining, building digital asset regulation and supporting blockchain R&D.|曾是加密挖矿热门地，逐步建立数字资产监管框架，支持区块链技术研发。"},
+  {continent:"Asia|亚洲",country:"Kyrgyzstan|吉尔吉斯斯坦",currency:"Kyrgyz Som|索姆",code:"KGS",lang:"Kyrgyz, Russian|吉尔吉斯语、俄语",policy:"Relatively open toward crypto, active grassroots usage, regulation under continuous adjustment.|对加密态度相对开放，民间使用活跃，监管持续调整。"},
+  {continent:"Asia|亚洲",country:"Uzbekistan|乌兹别克斯坦",currency:"Uzbekistani Som|苏姆",code:"UZS",lang:"Uzbek|乌兹别克语",policy:"Early digital asset legislation, encourages blockchain adoption and gradually standardizes crypto markets.|较早出台数字资产法规，鼓励区块链技术落地，逐步规范加密市场。"},
+  {continent:"Asia|亚洲",country:"Hong Kong SAR, China|中国香港（特别行政区）",currency:"Hong Kong Dollar|港币",code:"HKD",lang:"Chinese (Cantonese), English|中文（粤语）、英语",policy:"VASP licensing regime, compliant exchanges permitted, supporting Web3 ecosystem development.|推出虚拟资产服务提供者发牌制度，合规交易所可运营，支持 Web3 生态发展。"},
+  {continent:"Asia|亚洲",country:"Vietnam|越南",currency:"Vietnamese Dong|越南盾",code:"VND",lang:"Vietnamese|越南语",policy:"High grassroots crypto adoption, active blockchain projects, regulation under ongoing review and adjustment.|民间加密使用热度高，区块链项目活跃，监管持续研究、动态调整。"},
+  {continent:"Asia|亚洲",country:"Indonesia|印度尼西亚",currency:"Indonesian Rupiah|印尼盾",code:"IDR",lang:"Indonesian|印度尼西亚语",policy:"Allows crypto trading on regulated commodity futures platforms, supports blockchain technology and improves regulation step by step.|允许合规商品期货交易平台交易加密资产，扶持区块链技术，监管逐步完善。"},
+  {continent:"Africa|非洲",country:"Nigeria|尼日利亚",currency:"Nigerian Naira|奈拉",code:"NGN",lang:"English|英语",policy:"One of Africa’s largest crypto user bases, active peer-to-peer trading, regulators exploring suitable frameworks.|非洲加密用户体量巨大，民间交易活跃，监管机构持续探索合适框架。"},
+  {continent:"Africa|非洲",country:"South Africa|南非",currency:"South African Rand|兰特",code:"ZAR",lang:"English, Zulu, Afrikaans and others|英语、祖鲁语、阿非利卡语等",policy:"Regulators recognize crypto as financial products, issue relevant licenses and host a mature Web3 community.|监管机构认可加密资产为金融产品，发放相关牌照，Web3 社区成熟。"},
+  {continent:"Africa|非洲",country:"Kenya|肯尼亚",currency:"Kenyan Shilling|肯尼亚先令",code:"KES",lang:"Swahili, English|斯瓦希里语、英语",policy:"Strong mobile payment foundation, active blockchain and crypto innovation with cautious regulatory exploration.|移动支付基础极强，区块链与加密创新活跃，监管谨慎探索。"},
+  {continent:"Africa|非洲",country:"Ghana|加纳",currency:"Ghanaian Cedi|塞地",code:"GHS",lang:"English|英语",policy:"Actively building blockchain and digital asset policy frameworks, aiming to become an African digital finance hub.|积极推动区块链、数字资产政策框架，希望成为非洲数字金融中心。"},
+  {continent:"Africa|非洲",country:"Mauritius|毛里求斯",currency:"Mauritian Rupee|毛里求斯卢比",code:"MUR",lang:"English, French commonly used|英语、法语（事实通用）",policy:"International offshore financial center, blockchain and digital asset friendly with supporting legislation.|国际离岸金融中心，对区块链、数字资产友好，配套监管法案。"},
+  {continent:"Africa|非洲",country:"Seychelles|塞舌尔",currency:"Seychellois Rupee|塞舌尔卢比",code:"SCR",lang:"Creole, English, French|克里奥尔语、英语、法语",policy:"Friendly offshore registration, popular for blockchain company incorporation, regulation improving continuously.|离岸注册友好，区块链公司注册热门，监管持续完善。"},
+  {continent:"Africa|非洲",country:"Tanzania|坦桑尼亚",currency:"Tanzanian Shilling|坦桑尼亚先令",code:"TZS",lang:"Swahili, English|斯瓦希里语、英语",policy:"Grassroots crypto usage exists; government studies blockchain technology with dynamically changing policies.|民间加密使用存在，政府对区块链技术持研究态度，政策动态变化。"},
+  {continent:"Europe|欧洲",country:"Switzerland|瑞士",currency:"Swiss Franc|瑞士法郎",code:"CHF",lang:"German, French, Italian, Romansh|德语、法语、意大利语、罗曼什语",policy:"Traditionally crypto-friendly with clear regulation, hosting many blockchain and Web3 institutions and foundations.|传统加密友好地区，监管清晰，大量区块链、Web3 机构、基金会落地。"},
+  {continent:"Europe|欧洲",country:"Malta|马耳他",currency:"Euro|欧元",code:"EUR",lang:"Maltese, English|马耳他语、英语",policy:"Once known as a blockchain island hub, with digital asset regulatory framework and continuously updated compliance standards.|曾是区块链“岛国枢纽”，拥有数字资产监管框架，持续调整合规标准。"},
+  {continent:"Europe|欧洲",country:"Estonia|爱沙尼亚",currency:"Euro|欧元",code:"EUR",lang:"Estonian|爱沙尼亚语",policy:"Digital nation benchmark, once issued many crypto licenses, regulation tightened and optimized over time.|数字国家标杆，曾大量发放加密牌照，监管持续收紧优化。"},
+  {continent:"Europe|欧洲",country:"Portugal|葡萄牙",currency:"Euro|欧元",code:"EUR",lang:"Portuguese|葡萄牙语",policy:"Favorable tax treatment for personal crypto transactions, many blockchain startup incentives, popular for European digital nomads.|对加密个人交易税负友好，区块链创业扶持政策较多，欧洲数字移民热门。"},
+  {continent:"Europe|欧洲",country:"Liechtenstein|列支敦士登",currency:"Swiss Franc|瑞士法郎",code:"CHF",lang:"German|德语",policy:"Clear legislation, supports tokens and blockchain assets, suitable for institutional compliant solutions.|法律清晰，支持代币、区块链资产，适合合规机构方案落地。"},
+  {continent:"Europe|欧洲",country:"Netherlands|荷兰",currency:"Euro|欧元",code:"EUR",lang:"Dutch|荷兰语",policy:"Compliant regulation within EU framework, encourages blockchain innovation with active Web3 communities.|欧盟框架下合规监管，鼓励区块链创新，Web3 社区活跃。"},
+  {continent:"Europe|欧洲",country:"Germany|德国",currency:"Euro|欧元",code:"EUR",lang:"German|德语",policy:"Strict licensed regulation, recognizes crypto financial attributes with mature institutional market.|持牌监管严格，认可加密资产金融属性，机构市场成熟。"},
+  {continent:"Europe|欧洲",country:"Austria|奥地利",currency:"Euro|欧元",code:"EUR",lang:"German|德语",policy:"Regulated under EU compliance framework, supports blockchain research and development with a steady approach.|欧盟合规框架内监管，支持区块链研发，态度稳健。"},
+  {continent:"Europe|欧洲",country:"Poland|波兰",currency:"Polish Zloty|兹罗提",code:"PLN",lang:"Polish|波兰语",policy:"Active crypto community, innovation-friendly tendency with continuously refined regulation.|加密社区活跃，政策偏向鼓励创新，监管持续细化。"},
+  {continent:"Europe|欧洲",country:"Slovenia|斯洛文尼亚",currency:"Euro|欧元",code:"EUR",lang:"Slovenian|斯洛文尼亚语",policy:"EU member with stable regulation and friendly environment for blockchain startups.|欧盟成员，监管稳健，区块链创业环境友好。"},
+  {continent:"Europe|欧洲",country:"Andorra|安道尔",currency:"Euro|欧元",code:"EUR",lang:"Catalan|加泰罗尼亚语",policy:"Low-tax microstate, inclusive toward digital asset innovation with regulation aligned with EU trends.|低税小国，对数字资产创新包容，监管跟随欧盟趋势。"},
+  {continent:"South America|南美洲",country:"El Salvador|萨尔瓦多",currency:"US Dollar, Bitcoin as legal tender|美元，比特币为法定货币",code:"USD",lang:"Spanish|西班牙语",policy:"The world’s first nation to make Bitcoin legal tender, with supporting regulation and national promotion plans.|全球首个将比特币列为法定货币的国家，配套监管与国家推广计划。"},
+  {continent:"South America|南美洲",country:"Argentina|阿根廷",currency:"Argentine Peso|阿根廷比索",code:"ARS",lang:"Spanish|西班牙语",policy:"High inflation drives widespread grassroots crypto adoption; policies shift frequently with dynamic regulation.|通胀高企，民间加密使用广泛，政策反复，监管动态调整。"},
+  {continent:"South America|南美洲",country:"Brazil|巴西",currency:"Brazilian Real|雷亚尔",code:"BRL",lang:"Portuguese|葡萄牙语",policy:"Dedicated digital asset regulator, allows compliant trading; the largest crypto market in Latin America.|有专门数字资产监管机构，允许合规交易，市场体量在拉美最大。"},
+  {continent:"South America|南美洲",country:"Paraguay|巴拉圭",currency:"Paraguayan Guarani|瓜拉尼",code:"PYG",lang:"Spanish, Guarani|西班牙语、瓜拉尼语",policy:"Low electricity costs attract crypto mining attention; regulatory framework is under construction.|电力成本低，加密挖矿受关注，监管框架正在建立。"},
+  {continent:"North America|北美洲",country:"Canada|加拿大",currency:"Canadian Dollar|加元",code:"CAD",lang:"English, French|英语、法语",policy:"Clear regulation, compliant exchanges and funds can register; mature Web3 startup ecosystem.|监管清晰，合规交易所、基金可以注册，Web3 创业生态成熟。"},
+  {continent:"North America|北美洲",country:"United States|美国",currency:"US Dollar|美元",code:"USD",lang:"English (de facto)|英语（事实通用）",policy:"Dual federal and state regulation; some states are friendly; institutional market depth leads globally.|联邦与州双层监管，部分州友好，机构市场深度全球领先。"},
+  {continent:"North America|北美洲",country:"Barbados|巴巴多斯",currency:"Barbadian Dollar|巴巴多斯元",code:"BBD",lang:"English|英语",policy:"Actively promotes digital assets and digital identity; friendly toward Web3 projects.|积极推动数字资产、离岸数字身份，对 Web3 项目友好。"},
+  {continent:"Oceania|大洋洲",country:"Australia|澳大利亚",currency:"Australian Dollar|澳元",code:"AUD",lang:"English|英语",policy:"Well-developed regulatory framework, clear classification for crypto assets, supports blockchain innovation.|监管框架完善，加密资产归类明确，支持区块链创新。"},
+  {continent:"Oceania|大洋洲",country:"New Zealand|新西兰",currency:"New Zealand Dollar|新西兰元",code:"NZD",lang:"English, Māori|英语、毛利语",policy:"Relatively friendly regulation, active blockchain startups and inclusive toward digital innovation.|监管相对友好，区块链创业活跃，对数字创新包容。"}
+];
+
+/* ===== Risk notes (bilingual) ===== */
+const RISK_NOTES = [
+  {title:"Investor Eligibility|投资者适当性", body:"In most mature jurisdictions, token private placement is limited to accredited institutions and high-net-worth investors; the retail public may not participate in unregistered token offerings.|多数成熟辖区的代币私募仅向合格机构与高净值投资者开放，普通零售公众不得参与未注册的代币公开发售。"},
+  {title:"KYC / AML|KYC / AML 反洗钱", body:"Compliant entities must complete identity verification, source-of-funds checks and record retention; transactions bypassing KYC/AML carry extreme risk.|合规机构须完成身份核验、资金来源审查与交易记录留存；绕过身份与反洗钱审查的交易风险极高。"},
+  {title:"Token Classification|代币法律定性", body:"Tokens may be payment, utility or security; if deemed a security, local securities law, filing and disclosure rules apply.|代币可能被归类为支付型、工具型或证券型；一旦被认定为证券，即受当地证券法、发行备案与信息披露约束。"},
+  {title:"Block Explorer Scope|区块浏览器边界", body:"Block explorers such as orbmarkets.io only show on-chain addresses, transfers and contract data; they do not provide fundraising, matching, custody or fiat exchange.|orbmarkets.io 等区块浏览器仅用于查询链上地址、转账与合约数据，不提供募资、私募、撮合、托管或法币兑换功能。"},
+  {title:"Due Diligence|项目尽调清单", body:"Verify whitepaper, independent audit, local licenses, entity and team background, contract security and liquidity before any involvement; treat missing or opaque information as a warning.|参与前应核查白皮书、独立审计报告、属地牌照、项目主体与团队背景、合约安全与流动性；信息缺失或不透明须高度警惕。"},
+  {title:"Key Risks|主要风险", body:"Token prices are highly volatile; risks include contract bugs, hacks, abandonment and liquidity collapse; digital assets are generally not covered by deposit insurance or investor protection funds.|代币价格波动剧烈；存在合约漏洞、黑客攻击、项目跑路、流动性枯竭风险；数字资产通常不受存款保险或投资者保护基金保障。"},
+  {title:"Fiat & FX|法币与外汇", body:"Fiat exchange and cross-border remittance should go through licensed banks or payment providers; mixing tokens with fiat is subject to local FX, tax and AML rules.|本币兑换与跨境汇款应通过持牌银行或支付机构；代币与法币的混同兑换受当地外汇、税务与反洗钱规则约束。"},
+  {title:"Regulation Changes|政策与法律变动", body:"Crypto and Web3 regulation evolves continuously; classification and restrictions differ by jurisdiction. Rely on latest local regulator notices and professional legal advice.|各国加密与 Web3 政策持续调整，同一项目在不同辖区定性与限制可能不同；落地前须以当地监管最新公告与专业法律意见为准。"},
+  {title:"Compliance Red Line|合规红线", body:"Token issuance financing, crowdsale, private placement and related solicitation are illegal financial activities in Mainland China; do not solicit such business from Mainland residents.|中国内地代币发行融资、众筹、私募及相关导流属非法金融活动；不得向中国内地居民招揽此类业务。", redline:true}
+];
+
+/* ===== Compliance checklist (bilingual) ===== */
+const CHECKLIST = [
+  {title:"Check your jurisdiction|确认辖区许可", body:"Confirm whether the activity you are considering is permitted, restricted or prohibited under the law where you live. Rules differ widely by country and region.|确认你所在辖区法律对相关活动是允许、限制还是禁止，各国与地区规则差异很大。"},
+  {title:"Confirm investor eligibility|确认投资者资格", body:"Determine whether you qualify as an accredited or institutional investor under local rules. Retail restrictions on unregistered token offerings apply in most mature jurisdictions.|判断你是否符合当地规则下的合格投资者或机构投资者资格；多数成熟辖区对未注册代币公开发售有散户限制。"},
+  {title:"Verify the project|核查项目", body:"Review the entity and team, whitepaper, independent security audit, any local license, contract security and liquidity. Absence of transparent information should be treated as a warning sign.|核查项目主体与团队、白皮书、独立安全审计、属地牌照、合约安全与流动性；信息不透明应视为风险信号。"},
+  {title:"Obtain professional advice|获取专业意见", body:"Consult a licensed local lawyer, tax advisor and the relevant regulator before any action. This page cannot replace professional legal or tax opinions.|采取任何行动前，咨询当地持牌律师、税务顾问与监管机构；本页不能替代专业法律或税务意见。"},
+  {title:"Assess capacity and safeguards|评估风险与保全", body:"Consider your risk tolerance, custody arrangements and the absence of deposit insurance. Volatility, bugs, hacks and project abandonment can lead to total loss.|评估自身风险承受能力、资产保管安排，以及无存款保险的事实；波动、漏洞、黑客攻击与项目跑路可能导致全部损失。"},
+  {title:"Respect FX, AML and tax rules|遵守外汇、AML 与税务规则", body:"Any fiat or cross-border route must use licensed local banks or payment providers and comply with local foreign-exchange, tax and anti-money-laundering requirements.|任何法币或跨境渠道都必须通过持牌本地银行或支付机构，并遵守当地外汇、税务与反洗钱要求。"}
+];
+
+const I18N = {
+  en:{
+    title:"Global Bitcoin & Web3 High-Friendliness Countries",
+    subtitle:"39 high-friendliness countries/regions · Offline single-file · Updated 2026-12-29",
+    note:"<strong>Classification:</strong> “High-friendliness” means a clear VASP / digital asset licensing regime suitable for compliant exchanges, RWA, institutional Web3 and custody. This page is a public-information and compliance-awareness summary only and <strong>does not constitute investment, legal, tax or cross-border compliance advice</strong>, and does not instruct anyone to participate in fundraising, private placement, crowdsale or fiat exchange.<div class=\"redline\">Token private placement and crowdsale are illegal financial activities in Mainland China; do not solicit such business from Mainland residents. Hong Kong is a Special Administrative Region of China.</div>",
+    riskTitle:"Compliance & Risk Notes",
+    riskSub:"General educational notes for the 39 countries/regions. This section is risk and compliance awareness only; it is not an operational guide to any fundraising, private placement or fiat exchange.",
+    checkTitle:"Compliance Decision Checklist",
+    checkSub:"Before any involvement, work through these compliance checks with licensed local professionals. These are eligibility and legality checks — not purchase, swap, cash-out or currency-conversion steps.",
+    checkNote:"This checklist does not describe how to buy, sell, swap, cash out or convert tokens into local currency. Any fiat or cross-border route must use licensed local banks or payment providers and follow local FX, tax and anti-money-laundering rules. Tokens eaco / eCNH are on-chain contracts without unified global regulatory filing.",
+    overviewTitle:"Countries / Regions Overview",
+    overviewSub:"Search by country, currency, language or keyword, or filter by continent.",
+    search:"Search country, region or keyword (e.g. RWA, offshore, EUR)…",
+    allContinent:"All continents",
+    thContinent:"Continent", thCountry:"Country / Region", thCurrency:"Currency", thLang:"Language", thPolicy:"Policy Highlights",
+    count:"{n} entries", empty:"No entries match. Please adjust filters.",
+    eacoLabel:"eaco Contract:", eCNHLabel:"eCNH Contract:",
+    orbNote:"orbmarkets.io is a Solana block explorer for on-chain data only; it provides no fundraising, private placement, crowdsale, matching, custody or fiat exchange function.",
+    disclaimer:"<strong>Disclaimer:</strong> Crypto-asset and Web3 regulation changes frequently; check the latest local regulator announcements and consult a licensed local lawyer and tax advisor before acting.",
+    motto:"Positive energy × Positive attitude × Global collaboration × Continuous improvement",
+    officialLabel:"Website"
+  },
+  zh:{
+    title:"全球比特币 & Web3 高度友好国家清单",
+    subtitle:"39 个高度友好国家/地区 · 单文件离线版 · 数据更新于 2026-12-29",
+    note:"<strong>分类说明：</strong>“高度友好”指具备明确 VASP / 数字资产牌照体系，适合合规交易所、RWA、机构 Web3、托管等业务。本页为公开信息与合规常识汇总，<strong>不构成投资、法律、税务或跨境合规建议</strong>，也不指导任何人参与募资、私募、众筹或法币兑换。<div class=\"redline\">中国内地代币私募、众筹属于非法金融活动；不得向内地居民招揽此类业务。香港为中国特别行政区。</div>",
+    riskTitle:"合规与风险常识",
+    riskSub:"面向 39 个国家/地区的通用科普提示；本板块仅为风险与合规常识，不构成任何参与募资、私募或兑换法币的操作指南。",
+    checkTitle:"合规前置核查清单",
+    checkSub:"在采取任何动作前，先与当地持牌专业人士逐项完成以下合规核查。这些是“是否合法、是否合规”的资格核查，不是买入、兑换、提现或法币换算步骤。",
+    checkNote:"本清单不说明如何买入、卖出、兑换、提现或把代币换算为本国货币。任何法币或跨境渠道都必须通过持牌本地银行或支付机构，并遵守当地外汇、税务与反洗钱规则。eaco / eCNH 为链上合约，无全球统一监管备案。",
+    overviewTitle:"国家 / 地区速览",
+    overviewSub:"按国家、货币、语言或关键词搜索，或按大洲筛选。",
+    search:"搜索国家、地区或关键词（如：RWA、离岸、欧元）…",
+    allContinent:"全部大洲",
+    thContinent:"大洲", thCountry:"国家 / 地区", thCurrency:"货币", thLang:"语言", thPolicy:"政策要点",
+    count:"共 {n} 条", empty:"未匹配到任何条目，请调整筛选条件。",
+    eacoLabel:"eaco 合约：", eCNHLabel:"eCNH 合约：",
+    orbNote:"orbmarkets.io 为 Solana 区块浏览器，仅查询链上数据，不提供募资、私募、众筹、撮合、托管或法币兑换功能。",
+    disclaimer:"<strong>免责声明：</strong>加密资产与 Web3 监管政策随时调整，落地前请以当地监管机构最新公告及持牌律师、税务顾问的专业意见为准。",
+    motto:"正能量 × 积极态度 × 全球协作 × 持续优化",
+    officialLabel:"官网"
+  }
+};
+
+const $ = id => document.getElementById(id);
+const search=$("search"), continent=$("continent"), tbody=$("tbody"), empty=$("empty"), count=$("count");
+let lang="en", theme="light";
+
+function loadPref(){try{lang=localStorage.getItem("eaco_bi_lang")||"en";theme=localStorage.getItem("eaco_bi_theme")||"light";}catch(e){}}
+function savePref(){try{localStorage.setItem("eaco_bi_lang",lang);localStorage.setItem("eaco_bi_theme",theme);}catch(e){}}
+
+function applyTheme(){
+  document.documentElement.setAttribute("data-theme",theme);
+  document.querySelectorAll("#themeSeg button").forEach(b=>b.classList.toggle("active",b.dataset.theme===theme));
+}
+
+function bi(str){return str.split("|")[lang==="zh"?1:0];}
+
+function renderRisk(){
+  $("riskGrid").innerHTML=RISK_NOTES.map(n=>`
+    <div class="risk-card${n.redline?" redline":""}">
+      <h4>${bi(n.title)}</h4><p>${bi(n.body)}</p>
+    </div>`).join("");
+}
+function renderChecklist(){
+  $("checkList").innerHTML=CHECKLIST.map(n=>`
+    <div class="check-card"><h4>${bi(n.title)}</h4><p>${bi(n.body)}</p></div>`).join("");
+}
+
+function buildContinentOptions(){
+  const opts=["",...new Set(DATA.map(d=>bi(d.continent)))];
+  continent.innerHTML=opts.map(c=>`<option value="${c}">${c||I18N[lang].allContinent}</option>`).join("");
+}
+
+function render(){
+  const t=I18N[lang];
+  const q=search.value.trim().toLowerCase();
+  const c=continent.value;
+  const rows=DATA.filter(d=>{
+    const okC=!c||bi(d.continent)===c;
+    const hay=[d.country,d.currency,d.code,d.lang,d.policy,d.continent].join(" ").toLowerCase();
+    const okQ=!q||hay.includes(q);
+    return okC&&okQ;
+  });
+  tbody.innerHTML=rows.map(d=>`
+    <tr>
+      <td><span class="continent">${bi(d.continent)}</span></td>
+      <td class="country">${bi(d.country)}</td>
+      <td class="hide-sm">${bi(d.currency)}<div class="code">${d.code}</div></td>
+      <td class="hide-sm">${bi(d.lang)}</td>
+      <td class="desc">${bi(d.policy)}</td>
+    </tr>`).join("");
+  empty.style.display=rows.length?"none":"block";
+  count.textContent=t.count.replace("{n}",rows.length);
+}
+
+function applyI18N(){
+  const t=I18N[lang];
+  document.documentElement.setAttribute("data-lang",lang);
+  document.documentElement.setAttribute("lang",lang==="zh"?"zh-CN":"en");
+  $("title").textContent=t.title;
+  $("subtitle").textContent=t.subtitle;
+  $("note").innerHTML=t.note;
+  $("riskTitle").textContent=t.riskTitle;
+  $("riskSub").textContent=t.riskSub;
+  $("checkTitle").textContent=t.checkTitle;
+  $("checkSub").textContent=t.checkSub;
+  $("checkNote").textContent=t.checkNote;
+  $("overviewTitle").textContent=t.overviewTitle;
+  $("overviewSub").textContent=t.overviewSub;
+  $("search").placeholder=t.search;
+  $("thContinent").textContent=t.thContinent;
+  $("thCountry").textContent=t.thCountry;
+  $("thCurrency").textContent=t.thCurrency;
+  $("thLang").textContent=t.thLang;
+  $("thPolicy").textContent=t.thPolicy;
+  $("empty").textContent=t.empty;
+  $("eacoLabel").textContent=t.eacoLabel;
+  $("eCNHLabel").textContent=t.eCNHLabel;
+  $("orbNote").textContent=t.orbNote;
+  $("disclaimer").innerHTML=t.disclaimer;
+  $("motto").textContent=t.motto;
+  $("officialLabel").textContent=t.officialLabel;
+  document.querySelectorAll("#langSeg button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+  buildContinentOptions();render();renderRisk();renderChecklist();
+}
+
+$("langSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.lang;savePref();applyI18N();});
+$("themeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;theme=b.dataset.theme;savePref();applyTheme();});
+search.addEventListener("input",render);
+continent.addEventListener("change",render);
+
+loadPref();applyTheme();applyI18N();
+</script>
+</body>
+</html>
