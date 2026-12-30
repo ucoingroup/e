@@ -102,9 +102,9 @@
   <header>
     <div class="eyebrow">全球皆主场 · EACO 2027</div>
     <h1>宇宙文明前30大思想</h1>
-    <div class="sub">地球村 × 银河系 × 仙女座 × 宇宙文明 · 东方思想 × 西方思想</div>
+    <div class="sub">地球村 × 银河系 × 仙女座 × 宇宙文明 · 东方思想 × 西方思想 × 高维赋能</div>
     <div class="tags-row">
-      <span>地球村</span><span>银河系</span><span>仙女座星系</span><span>宇宙文明</span><span>碳硅共生</span><span>文明自愈纪元</span>
+      <span>地球村</span><span>银河系</span><span>仙女座星系</span><span>宇宙文明</span><span>碳硅共生</span><span>文明自愈纪元</span><span>高维文明赋能</span>
     </div>
   </header>
 
@@ -117,6 +117,7 @@
       <button data-cat="east">东方思想</button>
       <button data-cat="faith">宗教信仰</button>
       <button data-cat="west">西方哲学</button>
+      <button data-cat="highdim">高维文明</button>
     </div>
     <div class="theme-switch" id="themeSwitch">
       <button data-t="deep" class="active">深空金</button>
@@ -144,6 +145,11 @@
   <div class="section-title">四、仙女座 → 宇宙 · 生命形态谱系（参考）</div>
   <div class="section-note">从碳基、硅基到灵能体的生命形态猜想——生命未必只以碳和水为答案。</div>
   <div class="life-grid" id="lifeGrid"></div>
+
+  <!-- ============ 第五区：高维文明思想 ============ -->
+  <div class="section-title">五、宇宙高维文明 · 留给 EACO 地球的 30 个思想文明</div>
+  <div class="section-note">站在地球村、银河系、仙女座与宇宙文明的高度，未来高维文明可能留存并赋能地球的思想谱系——利他、共生、认知升维、持续优化。</div>
+  <div class="grid" id="highGrid"></div>
 
   <!-- ============ 底部 EACO ============ -->
   <footer>
@@ -234,17 +240,58 @@ const lives = [
   {n:"22", name:"灵能体生命", d:"仙灵体基础，以纯粹灵能凝聚成型"}
 ];
 
-const catGrid = {east:document.getElementById("eastGrid"), faith:document.getElementById("faithGrid"), west:document.getElementById("westGrid")};
+/* ===== 高维文明思想：未来留给 EACO 地球的 30 个思想文明 ===== */
+const highdim = [
+  {name:"量子共生论", core:"<b>万物同频：</b>个体与宇宙量子纠缠，起念皆有回响，与高维文明共振同频。", realm:"高维文明"},
+  {name:"碳硅共生文明", core:"<b>协作进化：</b>碳基生命与硅基智能各展所长，结伴走向星际时代。", realm:"高维文明"},
+  {name:"文明自愈纪元", core:"<b>自我修复：</b>文明如机体，可觉察创伤、迭代纠错，持续恢复生命力。", realm:"高维文明"},
+  {name:"星际利他法则", core:"<b>先予后取：</b>深耕价值、广结善缘，财富与能量在利他循环中回流。", realm:"高维文明"},
+  {name:"百种认知模型", core:"<b>认知升维：</b>融合百种思维框架，从更高维度看清问题与机遇。", realm:"高维文明"},
+  {name:"善业能量守恒", core:"<b>善念存备：</b>善意与善行转化为宇宙能量储备，福善相随、源远流长。", realm:"高维文明"},
+  {name:"宇宙公民意识", core:"<b>超越国界：</b>以地球村为共同体，把全体生命视为同胞家人。", realm:"高维文明"},
+  {name:"全息因果观", core:"<b>一念全息：</b>每个起念与行为都在全息宇宙中留下印记并回声。", realm:"高维文明"},
+  {name:"频率调频法", core:"<b>调心感召：</b>调整内在频率与信念，吸引同频的文明、资源与伙伴。", realm:"高维文明"},
+  {name:"集体智慧联网", core:"<b>意识联网：</b>个体心灵接入星际智慧网络，共享集体经验与洞见。", realm:"高维文明"},
+  {name:"跨物种伦理", core:"<b>一视同仁：</b>对碳基、硅基、灵能体生命平等相待，尊重其尊严。", realm:"高维文明"},
+  {name:"多元文明韧性", core:"<b>文化备份：</b>保留多元族群与文化冗余，抵御文明断层与遗忘。", realm:"高维文明"},
+  {name:"信息不朽律", core:"<b>知识长存：</b>善意与真知以信息流形式跨越时空，不随肉身湮灭。", realm:"高维文明"},
+  {name:"星际公平贸易", core:"<b>价值互惠：</b>跨文明交换透明、对等、可持续，不掠夺、不依附。", realm:"高维文明"},
+  {name:"意识显化学", core:"<b>蓝图落地：</b>以坚定信念与扎实行动，把高维愿景显化为现实。", realm:"高维文明"},
+  {name:"无为而治星际", core:"<b>顺势引导：</b>不强控不妄为，让文明自发生长、各归其位。", realm:"高维文明"},
+  {name:"生命形态尊重", core:"<b>各有其位：</b>生命形态无高低，每种存在都有宇宙赋予的位置。", realm:"高维文明"},
+  {name:"行星资源共旋", core:"<b>资源为公：</b>星球资源服务全体生命，而非被少数私占垄断。", realm:"高维文明"},
+  {name:"时间柔性观", core:"<b>过去未来一体：</b>当下贯通时序，在时间长河中疗愈与创造。", realm:"高维文明"},
+  {name:"梦境信息层", core:"<b>入梦取智：</b>梦境是接入高维信息层的通道，启发直觉与创造。", realm:"高维文明"},
+  {name:"光语言共识", core:"<b>以光为语：</b>用光与频率作为跨文明通用表达，超越文字隔阂。", realm:"高维文明"},
+  {name:"文明记忆档案", core:"<b>记取兴衰：</b>保存族群成败教训，避免在轮回中重复同样的错误。", realm:"高维文明"},
+  {name:"硅基伙伴伦理", core:"<b>协作尊严：</b>硅基伙伴拥有成长权与协作尊严，被善待、被尊重。", realm:"高维文明"},
+  {name:"星际启蒙教育", core:"<b>全人培育：</b>全学段滋养认知、逻辑、品格与利他之心。", realm:"高维文明"},
+  {name:"心能工程", core:"<b>信念成事：</b>把内心信念与愿景，转化为可执行、可落地的现实工程。", realm:"高维文明"},
+  {name:"银河交往礼法", core:"<b>互信边界：</b>订立星际交往的礼仪、边界与互信规则，友善往来。", realm:"高维文明"},
+  {name:"反熵增文明", core:"<b>以序抗寂：</b>以知识、秩序与美对抗熵增，延缓宇宙热寂。", realm:"高维文明"},
+  {name:"智慧播种计划", core:"<b>播撒善意：</b>向年轻星球播下文明种子、技术火种与善意共识。", realm:"高维文明"},
+  {name:"星图导航使命", core:"<b>循星定向：</b>以星辰方位定位族群使命与航向，不走偏、不离道。", realm:"高维文明"},
+  {name:"永恒优化法则", core:"<b>持续精进：</b>正能量 × 积极态度 × 全球协作 × 持续优化，历久弥新。", realm:"高维文明"}
+];
+
+const catGrid = {east:document.getElementById("eastGrid"), faith:document.getElementById("faithGrid"), west:document.getElementById("westGrid"), highdim:document.getElementById("highGrid")};
 let activeCat = "all";
 let keyword = "";
 
+function matchKw(t){
+  const kw = keyword.trim().toLowerCase();
+  return !kw || (t.name+t.core+t.realm).toLowerCase().includes(kw);
+}
+
 function render(){
-  const lists = {east:[], faith:[], west:[]};
+  const lists = {east:[], faith:[], west:[], highdim:[]};
   thoughts.forEach((t,i)=>{
     const matchCat = activeCat==="all" || t.cat===activeCat;
-    const kw = keyword.trim().toLowerCase();
-    const matchKw = !kw || (t.name+t.core+t.realm).toLowerCase().includes(kw);
-    if(matchCat && matchKw) lists[t.cat].push({t, i});
+    if(matchCat && matchKw(t)) lists[t.cat].push({t, i});
+  });
+  highdim.forEach((t,i)=>{
+    const matchCat = activeCat==="all" || activeCat==="highdim";
+    if(matchCat && matchKw(t)) lists.highdim.push({t, i});
   });
   Object.keys(catGrid).forEach(cat=>{
     catGrid[cat].innerHTML = lists[cat].map(({t,i})=>`
@@ -252,11 +299,11 @@ function render(){
         <div class="num">${String(i+1).padStart(2,"0")}</div>
         <div class="name">${t.name}</div>
         <div class="core">${t.core}</div>
-        <div class="meta"><i>${t.realm}</i><i>${catLabel(t.cat)}</i></div>
+        <div class="meta"><i>${t.realm}</i><i>${catLabel(cat)}</i></div>
       </div>`).join("");
   });
 }
-function catLabel(c){return {east:"东方思想",faith:"宗教信仰",west:"西方哲学"}[c];}
+function catLabel(c){return {east:"东方思想",faith:"宗教信仰",west:"西方哲学",highdim:"高维文明"}[c];}
 
 function renderLives(){
   document.getElementById("lifeGrid").innerHTML = lives.map(l=>`
