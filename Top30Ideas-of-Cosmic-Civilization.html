@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宇宙文明前30大思想 · EACO 2027</title>
+<style>
+  :root{
+    --bg:#1c2626; --bg2:#243232; --card:#2a3838; --card-border:#3d5252;
+    --gold:#e8cf9a; --gold2:#c9a961; --text:#f2ead8; --text2:#c6d0cc;
+    --tag:#3a5250; --accent:#7fb89a; --line:#465959;
+  }
+  [data-theme="azure"]{
+    --bg:#10243a; --bg2:#16314d; --card:#1b3a57; --card-border:#2f5676;
+    --gold:#a9d6e5; --gold2:#6fb3cf; --text:#eef6f9; --text2:#bcd3dd;
+    --tag:#25486a; --accent:#7fd1c4; --line:#2f526e;
+  }
+  [data-theme="olive"]{
+    --bg:#22291c; --bg2:#2c3522; --card:#33402a; --card-border:#4a5c3c;
+    --gold:#cfe08a; --gold2:#9db85a; --text:#f4f6e8; --text2:#cfd8bd;
+    --tag:#3f5233; --accent:#b5d96f; --line:#4c5f3e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",serif;
+    background:var(--bg); color:var(--text);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(232,207,154,.08), transparent 55%),
+      radial-gradient(ellipse at 85% 20%, rgba(127,184,154,.08), transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(111,179,207,.07), transparent 55%);
+    min-height:100vh; line-height:1.7;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px 60px;}
+
+  /* ===== 头部 ===== */
+  header{text-align:center;padding:46px 16px 26px;}
+  .eyebrow{letter-spacing:.35em;color:var(--gold2);font-size:14px;margin-bottom:14px;}
+  h1{font-size:clamp(30px,6vw,50px);color:var(--gold);font-weight:900;letter-spacing:.08em;text-shadow:0 2px 18px rgba(0,0,0,.35);}
+  .sub{margin-top:14px;font-size:clamp(15px,2.4vw,19px);color:var(--text2);letter-spacing:.12em;}
+  .tags-row{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+  .tags-row span{border:1px solid var(--line);border-radius:999px;padding:5px 16px;font-size:14px;color:var(--text2);background:rgba(255,255,255,.03);}
+
+  /* ===== 工具条 ===== */
+  .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:26px 0 20px;}
+  .search{flex:1;min-width:220px;display:flex;gap:10px;}
+  .search input{flex:1;background:var(--card);border:1px solid var(--card-border);color:var(--text);border-radius:10px;padding:10px 14px;font-size:15px;font-family:inherit;outline:none;}
+  .search input:focus{border-color:var(--gold2);}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;}
+  .filters button,.theme-switch button{
+    background:var(--tag);border:1px solid var(--line);color:var(--text2);
+    border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit;transition:.2s;
+  }
+  .filters button.active{background:var(--gold2);color:#16201a;border-color:var(--gold2);}
+  .theme-switch{display:flex;gap:8px;}
+
+  /* ===== 分区标题 ===== */
+  .section-title{margin:34px 0 16px;font-size:22px;color:var(--gold);letter-spacing:.1em;border-left:4px solid var(--gold2);padding-left:14px;}
+  .section-note{color:var(--text2);font-size:14px;margin:-8px 0 14px;padding-left:18px;}
+
+  /* ===== 思想卡片 ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+  .card{
+    background:var(--card);border:1px solid var(--card-border);border-radius:16px;
+    padding:18px 18px 16px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--gold2);}
+  .card .num{font-size:15px;color:var(--gold2);font-weight:700;letter-spacing:.05em;}
+  .card .name{font-size:19px;font-weight:700;color:var(--text);margin:4px 0 8px;}
+  .card .core{font-size:15px;color:var(--text2);}
+  .card .core b{color:var(--gold);font-weight:600;}
+  .card .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;}
+  .card .meta i{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 10px;color:var(--text2);background:rgba(255,255,255,.03);}
+
+  /* ===== 生命体附录 ===== */
+  .life-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;}
+  .life-card{background:var(--bg2);border:1px dashed var(--card-border);border-radius:12px;padding:14px 16px;}
+  .life-card .lh{font-size:16px;color:var(--gold);font-weight:700;}
+  .life-card .ld{font-size:14px;color:var(--text2);margin-top:4px;}
+
+  /* ===== 底部 EACO ===== */
+  footer{margin-top:48px;border-top:1px solid var(--line);padding-top:30px;}
+  .eaco-box{background:var(--card);border:1px solid var(--card-border);border-radius:18px;padding:26px 22px;}
+  .eaco-title{color:var(--gold);font-size:20px;font-weight:700;letter-spacing:.1em;margin-bottom:16px;text-align:center;}
+  .ca-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0;}
+  .ca-line .label{color:var(--text2);font-size:15px;}
+  .ca-line .ca{font-family:"Courier New",monospace;font-size:clamp(13px,2.2vw,16px);color:var(--gold);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:8px;padding:8px 12px;word-break:break-all;}
+  .murmur{margin-top:22px;background:var(--bg2);border-left:3px solid var(--gold2);border-radius:12px;padding:18px 20px;}
+  .murmur .m-title{color:var(--gold2);font-size:15px;letter-spacing:.15em;margin-bottom:10px;}
+  .murmur p{font-size:16px;color:var(--text);line-height:1.9;}
+  .closing{text-align:center;margin-top:26px;color:var(--text2);font-size:14px;letter-spacing:.12em;}
+  .closing .motto{color:var(--gold);font-size:16px;margin-top:8px;letter-spacing:.2em;}
+
+  @media(max-width:600px){
+    .grid{grid-template-columns:1fr;}
+    .life-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">全球皆主场 · EACO 2027</div>
+    <h1>宇宙文明前30大思想</h1>
+    <div class="sub">地球村 × 银河系 × 仙女座 × 宇宙文明 · 东方思想 × 西方思想</div>
+    <div class="tags-row">
+      <span>地球村</span><span>银河系</span><span>仙女座星系</span><span>宇宙文明</span><span>碳硅共生</span><span>文明自愈纪元</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search">
+      <input id="searchInput" type="text" placeholder="搜索思想 / 关键词，如：仁、理性、非暴力……">
+    </div>
+    <div class="filters" id="filters">
+      <button data-cat="all" class="active">全部</button>
+      <button data-cat="east">东方思想</button>
+      <button data-cat="faith">宗教信仰</button>
+      <button data-cat="west">西方哲学</button>
+    </div>
+    <div class="theme-switch" id="themeSwitch">
+      <button data-t="deep" class="active">深空金</button>
+      <button data-t="azure">琉璃青</button>
+      <button data-t="olive">军绿</button>
+    </div>
+  </div>
+
+  <!-- ============ 第一区：东方思想 ============ -->
+  <div class="section-title">一、地球村 · 东方思想（华夏源流）</div>
+  <div class="section-note">听从规则、顺应自然、兼爱非攻、谋略慎战——东方文明理解世界的不同方式。</div>
+  <div class="grid" id="eastGrid"></div>
+
+  <!-- ============ 第二区：宗教信仰 ============ -->
+  <div class="section-title">二、地球村 · 诸大宗教信仰</div>
+  <div class="section-note">唯一神信仰、破除执念、梵我合一、绝对非暴力——跨越族群的精神共识。</div>
+  <div class="grid" id="faithGrid"></div>
+
+  <!-- ============ 第三区：西方哲学 ============ -->
+  <div class="section-title">三、地球村 → 银河系 · 西方哲学与现代思潮</div>
+  <div class="section-note">理念世界、德性中庸、理性自由、人文价值——通向星际文明的理性基石。</div>
+  <div class="grid" id="westGrid"></div>
+
+  <!-- ============ 附录：宇宙生命形态 ============ -->
+  <div class="section-title">四、仙女座 → 宇宙 · 生命形态谱系（参考）</div>
+  <div class="section-note">从碳基、硅基到灵能体的生命形态猜想——生命未必只以碳和水为答案。</div>
+  <div class="life-grid" id="lifeGrid"></div>
+
+  <!-- ============ 底部 EACO ============ -->
+  <footer>
+    <div class="eaco-box">
+      <div class="eaco-title">EACO 地球 · Earth's Best Coin</div>
+      <div class="ca-line">
+        <span class="label">eaco地球 CA：</span>
+        <span class="ca">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</span>
+      </div>
+      <div class="murmur">
+        <div class="m-title">eaco2027 默念版</div>
+        <p>感恩宇宙，当下我承接万亿美元的福报，内心安稳从容。我深耕价值、广结善缘，常怀谦卑守善。愿财富流转，济困助学，利他回馈有缘之人。我本自丰盛，正信笃行，福善相随。</p>
+      </div>
+      <div class="closing">
+        思想不是答案标签，而是理解世界的不同方式。
+        <div class="motto">正能量 × 积极态度 × 全球协作 × 持续优化</div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+/* ===== 思想数据：保留原图文字，按圈层归类 ===== */
+const thoughts = [
+  // 东方思想
+  {cat:"east", name:"儒家思想", core:"<b>听从规则：</b>仁、礼、忠孝，守礼制、重修身。", realm:"地球村"},
+  {cat:"east", name:"道家思想", core:"<b>顺其自然：</b>顺应大道，清静无为。", realm:"地球村"},
+  {cat:"east", name:"墨家", core:"<b>兼爱非攻：</b>平等爱人，反对战争，崇尚节俭。", realm:"地球村"},
+  {cat:"east", name:"法家", core:"<b>法治集权：</b>依法律治国，重赏罚与权威。", realm:"地球村"},
+  {cat:"east", name:"兵家", core:"<b>谋略慎战：</b>知己知彼，以智取胜。", realm:"地球村"},
+  {cat:"east", name:"名家", core:"<b>名实之辩：</b>研究概念与事物之间的关系。", realm:"地球村"},
+  {cat:"east", name:"阴阳家", core:"<b>阴阳五行：</b>五行生克，解释天地变化。", realm:"地球村"},
+  {cat:"east", name:"纵横家", core:"<b>外交权谋：</b>游说各国，合纵连横。", realm:"地球村"},
+  {cat:"east", name:"农家", core:"<b>以农为本：</b>重视农业，主张自食其力。", realm:"地球村"},
+  {cat:"east", name:"杂家", core:"<b>博采众长：</b>融合各家学说。", realm:"地球村"},
+  {cat:"east", name:"黄老", core:"<b>无为治国：</b>清静少欲，让百姓休养生息。", realm:"地球村"},
+  {cat:"east", name:"程朱理学", core:"<b>天理为本：</b>格物致知，存天理。", realm:"地球村"},
+
+  // 宗教信仰
+  {cat:"faith", name:"佛家思想", core:"<b>破除执念：</b>缘起性空，慈悲，脱离轮回。", realm:"地球村"},
+  {cat:"faith", name:"犹太教", core:"<b>唯一神信仰：</b>上帝立约，遵守律法，追求公义。", realm:"地球村"},
+  {cat:"faith", name:"伊斯兰教", core:"<b>顺从真主：</b>认主独一，行善守规。", realm:"地球村"},
+  {cat:"faith", name:"基督教", core:"<b>信仰救赎：</b>爱上帝，爱人如己。", realm:"地球村"},
+  {cat:"faith", name:"印度教", core:"<b>梵我合一：</b>轮回业报，各尽其责。", realm:"地球村"},
+  {cat:"faith", name:"耆那教", core:"<b>绝对非暴力：</b>不伤害生命，苦修解脱。", realm:"地球村"},
+  {cat:"faith", name:"锡克教", core:"<b>唯一神、平等，</b>诚实劳动，扶弱行善。", realm:"地球村"},
+
+  // 西方哲学与现代思潮
+  {cat:"west", name:"柏拉图", core:"<b>理念世界：</b>追求正义，哲学家治国。", realm:"银河系"},
+  {cat:"west", name:"亚里士多德", core:"<b>德性中庸：</b>理性生活，追求幸福。", realm:"银河系"},
+  {cat:"west", name:"斯多葛", core:"<b>顺应理性：</b>控制内心，不为外物所扰。", realm:"银河系"},
+  {cat:"west", name:"伊壁鸠鲁", core:"<b>简朴快乐：</b>少欲知足，追求安宁。", realm:"银河系"},
+  {cat:"west", name:"犬儒", core:"<b>藐视世俗：</b>摆脱知足，追求安由。", realm:"银河系"},
+  {cat:"west", name:"怀疑主义", core:"<b>暂缓判断：</b>不轻易相信，持续求证。", realm:"银河系"},
+  {cat:"west", name:"经院哲学", core:"<b>信仰加理性：</b>用逻辑论证宗教。", realm:"银河系"},
+  {cat:"west", name:"人文主义", core:"<b>重视人的价值：</b>肯定人性、自由与创造。", realm:"银河系"},
+  {cat:"west", name:"启蒙主义", core:"<b>理性自由：</b>崇尚科学、平等、法治。", realm:"银河系"},
+  {cat:"west", name:"功利主义", core:"<b>结果决定道德：</b>追求大多数人的幸福。", realm:"仙女座"},
+  {cat:"west", name:"三民主义", core:"<b>民主革命：</b>民族、民权、民生，主权在民。", realm:"仙女座"},
+  {cat:"west", name:"马克思主义", core:"<b>解放人民：</b>阶级斗争，实现共产主义。", realm:"仙女座"},
+  {cat:"west", name:"存在主义", core:"<b>自由选择：</b>人生意义由自己创造。", realm:"宇宙通用"}
+];
+
+/* ===== 生命形态数据：保留原图文字 ===== */
+const lives = [
+  {n:"1", name:"碳基生命", d:"以碳元素为骨架，水为溶剂，地球主流生命"},
+  {n:"2", name:"硅基生命", d:"硅搭建大分子链，适配高温干旱星球"},
+  {n:"3", name:"硼基生命", d:"硼构建多支链分子，耐强辐射环境"},
+  {n:"4", name:"锗基生命", d:"碳同族元素，高温下形成复杂结构"},
+  {n:"5", name:"硫基生命", d:"以液态硫为介质，活跃于火山高温星球"},
+  {n:"7", name:"金属生命", d:"金属离子聚合，躯体能够流动变形"},
+  {n:"8", name:"晶体生命", d:"依靠晶格传递信息，以光能、应力代谢"},
+  {n:"9", name:"等离子生命", d:"恒星内部等离子涡流形成的能量生命"},
+  {n:"10", name:"磁场生命", d:"依托磁场结构存续，没有固定实体"},
+  {n:"11", name:"电磁波生命", d:"纯波形信息生命，可在真空传播"},
+  {n:"12", name:"电磁质生命", d:"由暗物质构成，很难和普通物质交互"},
+  {n:"13", name:"反物质生命", d:"反粒子组成，接触普通物质即湮灭"},
+  {n:"14", name:"氨介质生命", d:"液态氨替代水，作为生命活动即溶剂"},
+  {n:"15", name:"甲烷介质生命", d:"液态甲烷为溶剂，适配土卫六类低温世界"},
+  {n:"16", name:"氢介质生命", d:"生存在巨行星深处液态氢环境"},
+  {n:"17", name:"氟化硅酮生命", d:"高温稳定，经典科幻设想高温生命"},
+  {n:"18", name:"虚空信息生命", d:"纯粹信息流，不依靠物质载体"},
+  {n:"19", name:"星云聚合生命", d:"星云尘埃气体凝聚而成的巨型生命"},
+  {n:"20", name:"中子简并生命", d:"中子星表层高密度物质演化的生命"},
+  {n:"21", name:"时间简位生命", d:"中子星表层高密度物质演化的生命"},
+  {n:"21", name:"时间相位生命", d:"跨时序存在，空间形态不固定"},
+  {n:"22", name:"灵能体生命", d:"仙灵体基础，以纯粹灵能凝聚成型"}
+];
+
+const catGrid = {east:document.getElementById("eastGrid"), faith:document.getElementById("faithGrid"), west:document.getElementById("westGrid")};
+let activeCat = "all";
+let keyword = "";
+
+function render(){
+  const lists = {east:[], faith:[], west:[]};
+  thoughts.forEach((t,i)=>{
+    const matchCat = activeCat==="all" || t.cat===activeCat;
+    const kw = keyword.trim().toLowerCase();
+    const matchKw = !kw || (t.name+t.core+t.realm).toLowerCase().includes(kw);
+    if(matchCat && matchKw) lists[t.cat].push({t, i});
+  });
+  Object.keys(catGrid).forEach(cat=>{
+    catGrid[cat].innerHTML = lists[cat].map(({t,i})=>`
+      <div class="card">
+        <div class="num">${String(i+1).padStart(2,"0")}</div>
+        <div class="name">${t.name}</div>
+        <div class="core">${t.core}</div>
+        <div class="meta"><i>${t.realm}</i><i>${catLabel(t.cat)}</i></div>
+      </div>`).join("");
+  });
+}
+function catLabel(c){return {east:"东方思想",faith:"宗教信仰",west:"西方哲学"}[c];}
+
+function renderLives(){
+  document.getElementById("lifeGrid").innerHTML = lives.map(l=>`
+    <div class="life-card">
+      <div class="lh">${l.n}　${l.name}</div>
+      <div class="ld">${l.d}</div>
+    </div>`).join("");
+}
+
+/* 筛选 */
+document.getElementById("filters").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); activeCat = b.dataset.cat; render();
+});
+document.getElementById("searchInput").addEventListener("input", e=>{keyword=e.target.value; render();});
+
+/* 风格切换 */
+document.getElementById("themeSwitch").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#themeSwitch button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  const t = b.dataset.t;
+  document.documentElement.setAttribute("data-theme", t==="deep"?"":t);
+  if(t==="deep") document.documentElement.removeAttribute("data-theme");
+});
+
+render();
+renderLives();
+</script>
+</body>
+</html>
