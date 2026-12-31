@@ -457,8 +457,8 @@ body[dir="rtl"] .gift-card{text-align:right}
 
 <script>
 const ASSETS=[
- {id:'EACO',symbol:'EACO',name:'Earth’s Best Coin',standard:'Solana 经典 SPL Token',mint:'DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH',decimals:4,color:'#f2c96d'},
- {id:'eCNH',symbol:'eCNH',name:'eCNH',standard:'Solana SPL Token-2022',mint:'7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5',decimals:null,color:'#7de2c2'},
+ {id:'EACO',symbol:'EACO',name:'Earth’s Best Coin',standard:'Solana 经典 SPL Token',mint:'DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH',decimals:9,color:'#f2c96d'},
+ {id:'eCNH',symbol:'eCNH',name:'eCNH',standard:'Solana SPL Token-2022',mint:'7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5',decimals:4,color:'#7de2c2'},
  {id:'SOL',symbol:'SOL',name:'Solana Native',standard:'原生资产；不是 SPL 合约代币',mint:'So11111111111111111111111111111111111111112（wSOL 包装地址）',decimals:9,color:'#9945ff'},
  {id:'USDT',symbol:'USDT',name:'Tether USD',standard:'SPL Token',mint:'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB',decimals:6,color:'#26a17b'},
  {id:'USDC',symbol:'USDC',name:'USD Coin',standard:'SPL Token',mint:'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',decimals:6,color:'#2775ca'},
@@ -515,7 +515,7 @@ const I18N={
 };
 const EACO_FAQ=[
  {qZh:'EACO 礼品卡是真实代币吗？',aZh:'不是。页面生成的是离线祝福贺卡，卡面数量、卡号和幸运编号只用于纪念与展示，不代表链上余额、代币所有权、兑付权或收益权。',qEn:'Is an EACO gift card a real token?',aEn:'No. It is an offline greeting card. The displayed amount, card number and lucky number are keepsake data only; they do not represent on-chain balances, ownership, redemption rights or yield.'},
- {qZh:'EACO 的合约信息是什么？',aZh:'EACO 按 Solana 经典 SPL Token 定义，mint 为 DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH，页面按小数位 4 展示；最终仍以链上 mint 与 Solscan 等浏览器显示为准。真实操作前应逐字符核对合约、符号、小数位和官方资料。',qEn:'What is the EACO contract information?',aEn:'EACO is defined as a classic Solana SPL Token with mint DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH. This page displays 4 decimals; always confirm the final value against the on-chain mint and a block explorer. Before any real operation, verify the mint, symbol, decimals and official sources.'},
+ {qZh:'EACO 的合约信息是什么？',aZh:'EACO 按 Solana 经典 SPL Token 定义，mint 为 DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH，页面按小数位 9 展示；最终仍以链上 mint 与 Solscan 等浏览器显示为准。真实操作前应逐字符核对合约、符号、小数位和官方资料。',qEn:'What is the EACO contract information?',aEn:'EACO is defined as a classic Solana SPL Token with mint DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH. This page displays 9 decimals; always confirm the final value against the on-chain mint and a block explorer. Before any real operation, verify the mint, symbol, decimals and official sources.'},
  {qZh:'eCNH 和 EACO 有什么区别？',aZh:'EACO 是经典 SPL Token；eCNH 是 SPL Token-2022，mint 为 7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5。Token-2022 可能包含转账费、扩展、hook 等机制，不能简单按普通 SPL 代币处理。',qEn:'How are eCNH and EACO different?',aEn:'EACO is a classic SPL Token, while eCNH is an SPL Token-2022 token with mint 7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5. Token-2022 may include transfer fees, extensions or hooks and should not be treated like a basic SPL token.'},
  {qZh:'生成贺卡会连接钱包或发起转账吗？',aZh:'不会。本页面不连接钱包、不读取余额、不请求签名、不广播交易，也不会自动划转 EACO、eCNH、SOL 或其他资产。',qEn:'Does generating a card connect a wallet or send a transfer?',aEn:'No. The page does not connect wallets, read balances, request signatures, broadcast transactions or automatically transfer EACO, eCNH, SOL or any other asset.'},
  {qZh:'如果想真实赠送 EACO，应该怎么做？',aZh:'由持币人在自己的官方钱包中手动操作，并先核对网络、合约、收款地址、小数位和手续费。本页面只提供祝福文案和纪念卡，不提供代转账、托管、撮合或自动兑付。',qEn:'How can EACO be sent for real?',aEn:'The holder must manually send it from an official wallet after verifying the network, mint, recipient address, decimals and fees. This page only creates greeting text and keepsake cards; it does not transfer, custody, match or redeem assets.'},
@@ -664,7 +664,7 @@ function renderEacoFaq(){
   const q=(extra&&extra[i]&&extra[i][0])||(lang==='en'?item.qEn:item.qZh);
   let a=(extra&&extra[i]&&extra[i][1])||(lang==='en'?item.aEn:item.aZh);
   if(i===1){
-    a += `<br><span style="color:var(--muted)">${t('decimals')}: 4 · ${t('decimalsUnknown')}</span>`;
+    a += `<br><span style="color:var(--muted)">${t('decimals')}: 9 · ${t('decimalsUnknown')}</span>`;
   }
   const d=document.createElement('details');
   if(i===0)d.open=true;
