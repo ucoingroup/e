@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana 多资产电子礼品卡 · 离线虚拟贺卡</title>
+<style>
+:root{
+  --bg:#0b1020; --panel:rgba(255,255,255,.08); --panel2:rgba(255,255,255,.13);
+  --text:#f7f4ea; --muted:#c9c4b8; --line:rgba(255,255,255,.18);
+  --accent:#f2c96d; --accent2:#ff7a59; --card1:#24143b; --card2:#7b2d46;
+  --shadow:0 24px 70px rgba(0,0,0,.35);
+}
+body[data-theme="jade"]{
+  --bg:#071a18; --panel:rgba(220,255,244,.08); --panel2:rgba(220,255,244,.14);
+  --text:#effff8; --muted:#b9d8cf; --line:rgba(210,255,240,.2);
+  --accent:#7de2c2; --accent2:#8cc7ff; --card1:#083b35; --card2:#12605a;
+}
+body[data-theme="snow"]{
+  --bg:#071526; --panel:rgba(220,238,255,.08); --panel2:rgba(220,238,255,.14);
+  --text:#f3f9ff; --muted:#b9cde0; --line:rgba(220,238,255,.2);
+  --accent:#9ed8ff; --accent2:#ff8fa3; --card1:#0b2f55; --card2:#8b1e3f;
+}
+body[data-theme="gold"]{
+  --bg:#171006; --panel:rgba(255,235,180,.08); --panel2:rgba(255,235,180,.14);
+  --text:#fff8e8; --muted:#d8c8a6; --line:rgba(255,235,180,.2);
+  --accent:#ffd873; --accent2:#ff9d5c; --card1:#3a1608; --card2:#8a4b12;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 15% 0%,rgba(242,201,109,.18),transparent 32%),radial-gradient(circle at 90% 10%,rgba(255,122,89,.16),transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 64px}
+header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 10px;letter-spacing:-.03em}
+.subtitle{color:var(--muted);font-size:15px;max-width:780px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 11px;font-size:12px;color:var(--text)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+.panel h2{font-size:19px;margin:0 0 14px}
+.field{margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--text);border-radius:13px;padding:11px 12px;font:inherit;outline:none}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:6px 10px;cursor:pointer;font-size:12px}
+.chip:hover{border-color:var(--accent)}
+button.primary{width:100%;border:0;border-radius:15px;padding:14px 16px;font-weight:800;font-size:16px;color:#1a1208;background:linear-gradient(135deg,var(--accent),var(--accent2));cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+button.secondary{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:700}
+.card-stage{display:grid;place-items:center;margin:24px 0}
+.gift-card{width:min(680px,100%);min-height:430px;border-radius:28px;position:relative;overflow:hidden;padding:clamp(22px,4vw,42px);background:linear-gradient(135deg,var(--card1),var(--card2));border:1px solid rgba(255,255,255,.25);box-shadow:var(--shadow);color:#fff;display:flex;flex-direction:column}
+.gift-card:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 120deg,transparent,rgba(255,255,255,.18),transparent 35%);transform:rotate(12deg);pointer-events:none}
+.gift-card:after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;border:34px solid rgba(255,255,255,.08);pointer-events:none}
+.card-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;position:relative;z-index:1}
+.token-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.18);border-radius:999px;padding:7px 12px;font-weight:800;flex:0 0 auto}
+.token-dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.card-title{font-size:clamp(18px,3vw,28px);font-weight:900;letter-spacing:-.02em;text-align:right;min-width:0;overflow-wrap:anywhere}
+.amount{font-size:clamp(42px,9vw,82px);line-height:1.04;font-weight:950;letter-spacing:-.05em;margin:22px 0 8px;position:relative;z-index:1;text-shadow:0 8px 28px rgba(0,0,0,.25);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.amount #cardAmount{display:inline-block;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.amount small{font-size:.34em;margin-left:0;letter-spacing:0;white-space:nowrap}
+.occasion{color:rgba(255,255,255,.86);font-weight:700;margin-bottom:0;position:relative;z-index:1}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative;z-index:1;margin-top:20px}
+.name-box{border-top:1px solid rgba(255,255,255,.28);padding-top:10px;min-width:0}
+.name-box span{display:block;font-size:12px;color:rgba(255,255,255,.72);margin-bottom:4px}
+.name-box b{font-size:17px;line-height:1.35;word-break:break-word;overflow-wrap:anywhere}
+.message{margin-top:18px;color:rgba(255,255,255,.92);font-size:14px;line-height:1.65;position:relative;z-index:1;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.card-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;line-height:1.5;color:rgba(255,255,255,.78);z-index:1}
+.card-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px}
+.info h3{margin:0 0 8px;font-size:16px}
+.info p{margin:0;color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:800}
+code{word-break:break-all;background:rgba(0,0,0,.25);padding:2px 5px;border-radius:6px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:800}
+details p,details li{color:var(--muted)}
+.notice{border-left:4px solid var(--accent);background:rgba(242,201,109,.1);border-radius:14px;padding:15px 17px;color:var(--text);margin:18px 0}
+.footer{margin-top:34px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:13px}
+.footer a{color:var(--accent);text-decoration:none;word-break:break-all}
+.fx-table th:nth-child(4),.fx-table th:nth-child(5),.fx-table td:nth-child(4),.fx-table td:nth-child(5){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx-table .cur-name{font-weight:700}
+.fx-table .cur-en{color:var(--muted);font-size:12px}
+.fx-note{font-size:12px;color:var(--muted);line-height:1.7}
+.lang{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;max-width:100%}
+.lang button,.theme button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:7px 11px;cursor:pointer;font-size:12px;white-space:nowrap;flex:0 0 auto}
+.lang button.active,.theme button.active{border-color:var(--accent);color:#111;background:var(--accent);font-weight:900}
+.occasion-emoji{position:absolute;right:24px;top:18px;font-size:clamp(58px,10vw,104px);opacity:.18;filter:drop-shadow(0 10px 20px rgba(0,0,0,.25));pointer-events:none;z-index:0}
+.quick .chip[data-group="other"]{border-color:rgba(255,143,163,.45)}
+.batch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.batch-item{border:1px solid var(--line);background:rgba(0,0,0,.18);border-radius:16px;padding:14px}
+.batch-item h4{margin:0 0 8px;font-size:15px}
+.batch-item p{margin:4px 0;color:var(--muted);font-size:13px;word-break:break-word}
+.batch-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mini-btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:7px 9px;font-size:12px;cursor:pointer}
+.table-wrap{overflow-x:auto}
+.table-wrap table{min-width:760px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:12px;color:var(--muted)}
+@media(max-width:820px){.controls,.grid3,.batch-grid{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.gift-card{aspect-ratio:auto;min-height:430px}.names{grid-template-columns:1fr}.card-foot{position:static;margin-top:22px}.occasion-emoji{right:14px;top:10px}}
+@media print{body{background:#fff;color:#111}.controls,.card-actions,.footer{display:none}.gift-card{box-shadow:none;break-inside:avoid;overflow:visible;min-height:auto}}
+body[dir="rtl"]{font-family:"Segoe UI",Tahoma,Arial,"Noto Sans Arabic",sans-serif}
+body[dir="rtl"] .names{direction:rtl}
+body[dir="rtl"] .gift-card{text-align:right}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1 data-i18n="title">Solana 多资产电子礼品卡</h1>
+    <div class="subtitle" data-i18n="subtitle">离线虚拟贺卡 · 不连接钱包 · 不发起链上交易 · 不代表真实代币划转</div>
+    <div class="badges">
+      <span class="badge">EACO · SPL</span><span class="badge">eCNH · SPL Token-2022</span><span class="badge">SOL</span><span class="badge">USDT / USDC</span><span class="badge">wBTC / wETH</span>
+    </div>
+  </div>
+  <div>
+    <div class="lang" id="langBar"></div>
+    <div class="theme" id="themeBar" style="margin-top:10px">
+      <button data-theme-set="cinnabar">朱砂鎏金</button>
+      <button data-theme-set="jade">墨青流光</button>
+      <button data-theme-set="snow">雪夜圣诞</button>
+      <button data-theme-set="gold">新年金辉</button>
+    </div>
+  </div>
+</header>
+
+<section class="controls">
+  <div class="panel">
+    <h2 data-i18n="formTitle">赠礼信息</h2>
+    <div class="field">
+      <label data-i18n="asset">资产 / 代币</label>
+      <select id="asset"></select>
+    </div>
+    <div class="field">
+      <label data-i18n="occasion">节日 / 场合</label>
+      <select id="occasion"></select>
+      <div class="quick" id="occasionQuick"></div>
+      <div style="margin-top:8px"><button class="secondary" id="randomOccasion" type="button" data-i18n="randomOccasion">随机选一个节日</button></div>
+    </div>
+    <div class="field">
+      <label data-i18n="wishStyle">祝福风格</label>
+      <select id="wishStyle">
+        <option value="warm" data-i18n="styleWarm">温暖完整</option>
+        <option value="formal" data-i18n="styleFormal">正式得体</option>
+        <option value="short" data-i18n="styleShort">简短一句话</option>
+      </select>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label data-i18n="amount">面额</label>
+        <input id="amount" type="number" min="0" step="any" placeholder="例如 100">
+      </div>
+      <div class="field">
+        <label data-i18n="sender">赠礼人昵称</label>
+        <input id="sender" placeholder="例：华夏村民">
+      </div>
+    </div>
+    <div class="field">
+      <label data-i18n="receiver">收礼人昵称</label>
+      <input id="receiver" placeholder="例：远方的朋友">
+    </div>
+    <div class="field">
+      <label data-i18n="message">祝福语</label>
+      <textarea id="message"></textarea>
+    </div>
+    <button class="primary" id="generate" data-i18n="generate">🎁 生成随机礼品卡</button>
+  </div>
+
+  <div class="panel">
+    <h2 data-i18n="howTitle">离线赠送方式</h2>
+    <div class="grid3" style="margin-top:0">
+      <div class="info"><h3>1. <span data-i18n="m1t">私信赠礼</span></h3><p data-i18n="m1d">把贺卡文案或截图私下发送给海外网友。</p></div>
+      <div class="info"><h3>2. <span data-i18n="m2t">社群抽签</span></h3><p data-i18n="m2d">发布随机卡号，由参与者抽取祝福。</p></div>
+      <div class="info"><h3>3. <span data-i18n="m3t">节日贺卡</span></h3><p data-i18n="m3d">把卡号与祝福附在节日电子贺卡中。</p></div>
+      <div class="info"><h3>4. <span data-i18n="m4t">随机祝福</span></h3><p data-i18n="m4d">随机选择一位在线好友送上心意。</p></div>
+      <div class="info"><h3>5. <span data-i18n="m5t">当面赠礼</span></h3><p data-i18n="m5d">线下展示页面，作为纪念与合影。</p></div>
+      <div class="info"><h3>6. <span data-i18n="m6t">截图分享</span></h3><p data-i18n="m6d">保存卡片截图，附说明后分享。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="card-stage">
+  <div>
+    <div class="gift-card" id="card">
+      <div class="occasion-emoji" id="occasionEmoji">🎁</div>
+      <div class="card-top">
+        <div class="token-pill"><span class="token-dot" id="dot"></span><span id="cardAsset">EACO</span></div>
+        <div class="card-title" id="cardTitle">Solana Digital Gift Card</div>
+      </div>
+      <div class="amount"><span id="cardAmount">0</span><small id="cardUnit">EACO</small></div>
+      <div class="occasion" id="cardOccasion">自定义祝福</div>
+      <div class="names">
+        <div class="name-box"><span data-i18n="from">赠礼人</span><b id="cardSender">—</b></div>
+        <div class="name-box"><span data-i18n="to">收礼人</span><b id="cardReceiver">—</b></div>
+      </div>
+      <div class="message" id="cardMessage"></div>
+      <div class="card-foot">
+        <span><span data-i18n="cardNo">礼品卡号</span>：<b id="cardNo">—</b></span>
+        <span><span data-i18n="luckNo">幸运编号</span>：<b id="luckNo">—</b></span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button class="secondary" id="copyText" data-i18n="copyText">复制贺卡文案</button>
+      <button class="secondary" id="copyImage" data-i18n="copyImage">复制卡片截图</button>
+      <button class="secondary" id="download" data-i18n="download">下载 SVG</button>
+      <button class="secondary" id="print" data-i18n="print">打印 / 保存 PDF</button>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 data-i18n="batchTitle">批量贺卡与导出</h2>
+  <p data-i18n="batchNote">每行一个收礼人昵称；留空时按数量生成“朋友 1、朋友 2”。批量结果只在当前页面内存中生成，不联网、不发送、不连接钱包。</p>
+  <div class="row2">
+    <div class="field">
+      <label data-i18n="batchRecipients">收礼人名单（每行一个）</label>
+      <textarea id="batchRecipients" style="min-height:110px" placeholder="Alice&#10;Bob&#10;华夏朋友"></textarea>
+    </div>
+    <div>
+      <div class="field">
+        <label data-i18n="batchCount">无名单时生成数量</label>
+        <input id="batchCount" type="number" min="1" max="50" value="5">
+      </div>
+      <div class="field">
+        <label data-i18n="batchMessage">统一祝福语（留空则按节日自动生成）</label>
+        <textarea id="batchMessage" style="min-height:90px"></textarea>
+      </div>
+      <button class="primary" id="generateBatch" type="button" data-i18n="generateBatch">生成批量贺卡</button>
+      <div class="card-actions" style="justify-content:flex-start;margin-top:10px">
+        <button class="secondary" id="copyBatch" type="button" data-i18n="copyBatch">复制全部文案</button>
+        <button class="secondary" id="exportJson" type="button" data-i18n="exportJson">导出 JSON</button>
+        <button class="secondary" id="exportCsv" type="button" data-i18n="exportCsv">导出 CSV</button>
+      </div>
+    </div>
+  </div>
+  <div class="batch-grid" id="batchList"></div>
+</section>
+
+<section class="panel">
+  <h2 data-i18n="assetsTitle">资产与合约核验</h2>
+  <p data-i18n="assetsNote">页面只生成祝福贺卡，不连接钱包、不读取余额、不发起转账。以下地址用于真实操作前自行核验；名称和符号相同也可能是不同合约。</p>
+  <table>
+    <thead><tr><th data-i18n="assetCol">资产</th><th data-i18n="standardCol">标准 / 说明</th><th>Mint / 地址</th><th data-i18n="explorerCol">浏览器</th></tr></thead>
+    <tbody id="assetRows"></tbody>
+  </table>
+</section>
+
+<section class="panel" style="margin-top:18px">
+  <h2 data-i18n="calendarTitle">节日清单</h2>
+  <div class="grid3">
+    <div class="info"><h3 data-i18n="intlTitle">国际五大常见日</h3><p data-i18n="intlList">国际妇女节 3月8日；国际劳动节 5月1日；国际儿童节 6月1日；国际和平日 9月21日；世界儿童日 11月20日。“前五”为常见祝福口径，不是联合国官方排名。</p></div>
+    <div class="info"><h3 data-i18n="cnTitle">华夏五大节日</h3><p data-i18n="cnList">春节（农历正月初一）、清明节（农历清明当日）、端午节（农历五月初五）、中秋节（农历八月十五）、国庆节（10月1日）。其中春节、清明、端午、中秋为传统节日，国庆为现代法定纪念日。</p></div>
+    <div class="info"><h3 data-i18n="noteTitle">日期说明</h3><p data-i18n="noteText">国际儿童节在不同国家和地区日期可能不同；农历节日的公历日期每年变化，放假安排以国务院当年通知为准。</p></div>
+  </div>
+  <p data-i18n="topLangNote">语言按全球常用母语与总使用人口综合选择，非官方排名；页面同时保留部分地区节日名称。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th data-i18n="colGroup">分组</th><th data-i18n="colFestival">节日</th><th data-i18n="colDate">日期/口径</th><th data-i18n="colWishCurrent">当前语言祝福</th><th data-i18n="colWishEn">English blessing</th></tr></thead>
+      <tbody id="festivalRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel" style="margin-top:18px">
+  <h2 data-i18n="faqTitle">常见问题</h2>
+  <details open><summary data-i18n="q1">这张礼品卡代表真实资产吗？</summary><p data-i18n="a1">不代表。卡面数量、卡号和幸运编号均为本地随机生成，不对应链上余额，不构成权益、兑付、收益或转账承诺。</p></details>
+  <details><summary data-i18n="q2">可以兑换、提现或自动转账吗？</summary><p data-i18n="a2">不可以。本工具不提供兑换、撮合、托管、钱包连接、交易路由或自动转账。</p></details>
+  <details><summary data-i18n="q3">真实赠送应如何完成？</summary><p data-i18n="a3">真实划转须由持币人通过官方钱包在 Solana 主网自行操作，并逐字符核对合约、网络、符号、小数位和收款地址；本页面不提供交易步骤。</p></details>
+  <details><summary data-i18n="q4">支持哪些节日？</summary><p data-i18n="a4">内置国际妇女节、国际劳动节、国际儿童节、国际和平日、世界儿童日，以及圣诞、元旦、春节、生日、感恩和自定义祝福。国际儿童节在不同国家和地区的日期可能不同，本页仅作节日祝福，不代表统一法定假日。</p></details>
+  <details><summary data-i18n="q5">页面会收集个人信息吗？</summary><p data-i18n="a5">不会。所有输入仅保存在当前浏览器内存中，刷新后清除；页面不联网、不收集、不上传。</p></details>
+  <details><summary data-i18n="q6">如何一次生成多张节日贺卡？</summary><p data-i18n="a6">在“批量贺卡与导出”中每行填写一个收礼人，选择资产、节日、面额和祝福风格后生成；可复制全部文案，或导出 JSON/CSV。批量卡号和幸运编号仅为本地纪念编号，不代表链上权益。</p></details>
+</section>
+
+<section class="panel" style="margin-top:18px">
+  <h2 data-i18n="eacoFaqTitle">EACO 礼品卡常见 10 问</h2>
+  <p data-i18n="eacoFaqNote">以下为离线贺卡的使用说明与风险提示，不构成投资、募资、兑换、托管或收益承诺。</p>
+  <div id="eacoFaqList"></div>
+</section>
+
+<section class="notice">
+  <b data-i18n="riskTitle">合规与风险提示</b>
+  <p data-i18n="riskText">本页面为离线静态祝福工具，不构成投资、法律、税务、跨境合规建议，也不构成代币发行、募资、众筹、兑换、托管或收益承诺。不得向中国境内居民公开开展代币发行融资、兑换、交易、中介或相关金融产品营销。加密资产价格波动、智能合约、钓鱼、授权、流动性和跨境监管风险可能导致本金损失。</p>
+</section>
+
+<section class="panel" style="margin-top:18px">
+  <h2>Solana / EACO / eCNH 开源礼品卡与领取程序参考</h2>
+  <p>截至 2026-12-31 的公开检索：未核验到 10 个“已审计、可直接用于 EACO/eCNH 主网、成熟生产级”的专用礼品卡程序。下表是可参考的开源项目、托管/领取模板和批量分发工具，<b>不是官方排名，也不是投资、托管、兑付或合规背书</b>。</p>
+  <p>分类说明：A＝礼品卡/领取应用；B＝托管、领取或结算合约；C＝批量转账、空投或代币操作工具。EACO 是经典 SPL Token；eCNH 是 SPL Token-2022，接入前必须单独核验 mint、decimals、ATA、转账费、冻结、暂停、保密转账等扩展。</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>项目</th><th>类型</th><th>与 EACO / eCNH 的关系</th><th>可借鉴点与生产前检查</th><th>链接</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><b>banditesq/solana_gift_card_package</b></td>
+          <td>A｜SOL/SPL 礼品卡</td>
+          <td>README 称支持 SOL 与 SPL Token 创建、领取；EACO 经典 SPL 可作为改造方向。eCNH Token-2022 需单独验证。</td>
+          <td>适合研究“创建礼品卡—生成领取链接—领取”的交互。仓库明确写有“不建议用于生产”；需核验许可证、审计、私钥/链接泄露、过期退款、ATA、租金、转账费和重放风险。</td>
+          <td><a href="https://github.com/banditesq/solana_gift_card_package" target="_blank" rel="noreferrer">GitHub</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><b>ebeloded/cryptogifts</b></td>
+          <td>A｜可赎回加密礼品卡</td>
+          <td>支持以太坊系 ETH/ERC-20/NFT；Solana 侧公开说明为 SOL 与 NFT，未确认支持普通 SPL 代币，因此不能直接视为 EACO/eCNH 礼品卡。</td>
+          <td>可参考礼品合约、过期、领取时 gas 补贴和无钱包用户体验。若改造到 EACO/eCNH，需要重写 SPL/Token-2022 转账、账户校验、费用与退款逻辑。</td>
+          <td><a href="https://github.com/ebeloded/cryptogifts" target="_blank" rel="noreferrer">GitHub</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><b>MichaelKiran/grantnite-giftcard</b></td>
+          <td>A｜礼品卡 + 质押游戏全栈示例</td>
+          <td>包含 Rust 程序、Next.js 前端、邮件通知和 devnet 部署说明；当前重点是 SOL 礼品卡，USDC 等 SPL 支持仍在路线图中。</td>
+          <td>可参考邮件/链接、过期时间、前端状态和 RPC 重试。EACO/eCNH 接入需补 mint 精度、Token Program、ATA、余额校验、领取幂等、邮件链接防钓鱼和主网审计。</td>
+          <td><a href="https://github.com/MichaelKiran/grantnite-giftcard" target="_blank" rel="noreferrer">GitHub</a></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><b>NikhilRaikwar/SolPacket</b></td>
+          <td>A/B｜USDC 礼品与托管领取</td>
+          <td>公开说明为 Solana 上的 USDC 礼品、二维码/链接领取、escrow、过期回收，并提到 Token-2022 confidential transfers；未证明支持任意 EACO/eCNH mint。</td>
+          <td>可参考 PDA 托管、create/claim/recover 指令、二维码和隐私转账。生产前需确认 Token-2022 扩展、转账费、保密余额、ZK 证明、审计和主网部署。</td>
+          <td><a href="https://github.com/NikhilRaikwar/SolPacket" target="_blank" rel="noreferrer">GitHub</a></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><b>Se76/Q4_Sol_Se76（Solwish）</b></td>
+          <td>A｜教学型多 mint 礼品平台</td>
+          <td>公开资料显示为 Solana 礼品/愿望平台，采用动态 mint 等教学实现；不能据此认定已支持 EACO/eCNH 或具备生产安全性。</td>
+          <td>适合学习前端、钱包连接、礼品创建和领取流程。上线前必须重写或审计托管、权限、过期、退款、Token-2022 扩展和异常处理。</td>
+          <td><a href="https://github.com/Se76/Q4_Sol_Se76" target="_blank" rel="noreferrer">GitHub</a></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><b>EJ-Research/CryptoVoucher</b></td>
+          <td>C/A｜私钥券/离线兑换库</td>
+          <td>支持多语言生成和兑换“券码”，并出现 Solana 地址与 USDC ATA 检查示例；但它本质上是把私钥编码成券，不是链上托管礼品卡，也不能自动适配所有 EACO/eCNH 扩展。</td>
+          <td>可用于研究离线券码和余额检查。<b>完整券码等于私钥</b>，任何拿到券码的人都可能转走资产；不建议作为大额、长期、多人分发的生产方案。</td>
+          <td><a href="https://github.com/EJ-Research/CryptoVoucher/" target="_blank" rel="noreferrer">GitHub</a></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><b>solana-foundation/escrow</b></td>
+          <td>B｜官方托管模板</td>
+          <td>支持 mint 白名单、收据/PDA、时间锁、hook，并可拦截部分 Token-2022 扩展；可作为 EACO/eCNH 托管领取的底层模板，但不是现成礼品卡 UI。</td>
+          <td>适合设计“存款—生成领取收据—满足时间锁后领取”。仍需定制礼品 ID、一次性领取、过期退款、领取人校验、金额精度、转账费和 hook 风险；官方模板也需独立审计。</td>
+          <td><a href="https://github.com/solana-foundation/escrow" target="_blank" rel="noreferrer">GitHub</a></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><b>solana-foundation/dvp</b></td>
+          <td>B｜原子结算/交付与支付模板</td>
+          <td>每个交易腿可指定 token program，因此可混合经典 SPL 与 Token-2022；会拒绝部分会改变金额或不可转移的扩展，如 TransferFee、InterestBearing、NonTransferable 等。</td>
+          <td>可借鉴多资产原子结算、失败回收和扩展检查。它不是礼品卡；若用于 EACO/eCNH 领取，需要增加礼品码、领取资格、过期和退款状态机。</td>
+          <td><a href="https://github.com/solana-foundation/dvp" target="_blank" rel="noreferrer">GitHub</a></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><b>helius-labs/airship</b></td>
+          <td>C｜SPL 空投/批量分发工具</td>
+          <td>主要用于批量向钱包分发 SPL 代币，不是礼品卡托管或领取合约；EACO 经典 SPL 可参考批量分发，eCNH Token-2022 需验证。</td>
+          <td>适合运营批量空投、CSV 名单和交易监控。不能替代“领取码、过期、退款、防重复领取”的礼品卡逻辑；需检查 RPC 限流、失败重试、金额和 ATA 成本。</td>
+          <td><a href="https://github.com/helius-labs/airship" target="_blank" rel="noreferrer">GitHub</a></td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td><b>bark-community/solana-token-toolkit</b></td>
+          <td>C｜SPL/Token-2022 操作脚本</td>
+          <td>公开资料包含 SPL 与 Token-2022 的创建、转账、元数据等脚本，可作为 EACO/eCNH 运维工具参考；不是礼品卡领取程序。</td>
+          <td>适合核对 mint、ATA、转账、元数据和账户关闭。生产前应确认许可证、脚本版本、RPC、费用、签名安全和 Token-2022 扩展行为，避免误操作。</td>
+          <td><a href="https://github.com/bark-community/solana-token-toolkit" target="_blank" rel="noreferrer">GitHub</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin:18px 0 8px">如果要做真实链上领取，建议的最小架构</h3>
+  <ol style="margin:0 0 0 20px;line-height:1.75">
+    <li><b>离线贺卡与链上资产分离：</b>本页面只生成祝福、文案、二维码或领取说明，不连接钱包、不广播交易、不承诺兑付。</li>
+    <li><b>独立托管合约：</b>若未来做真实领取，应使用经过审计的 PDA vault、一次性领取、过期退款、领取人校验和事件日志，而不是把完整私钥写进礼品码。</li>
+    <li><b>逐 mint 核验：</b>EACO 按经典 SPL 处理；eCNH 按 Token-2022 处理。必须核验 decimals、ATA、转账费、冻结、暂停、永久委托、保密转账、元数据和 mint authority。</li>
+    <li><b>安全与运营：</b>多签、限额、白名单、RPC 冗余、幂等重试、防钓鱼、领取码熵值、客服流程、异常退款和独立安全审计。</li>
+    <li><b>合规边界：</b>不得向中国境内居民公开开展代币发行融资、兑换、交易、中介或相关金融产品营销；各地区的支付、证券、税务、反洗钱和跨境结算要求需由当地律师与持牌机构确认。</li>
+  </ol>
+  <p style="margin-top:12px;font-size:12px;color:var(--muted)">说明：项目许可证、审计报告、主网部署、EACO/eCNH 适配和转账费处理可能随版本变化；上线前应以各仓库最新 LICENSE、安全公告、审计报告和 Solana 官方文档为准。</p>
+</section>
+
+<section class="panel" id="fx-reference" style="margin-top:18px">
+  <h2>全球前 30 大货币汇率参考 <span style="font-size:13px;color:var(--muted);font-weight:500">Top 30 Currency Reference</span></h2>
+  <p class="fx-note">以下按提供的 30 个货币代码与参考汇率整理，不是官方排名，也不是实时报价；其中包含地区货币，不构成主权国家排名。页面仅使用 <b>CNH</b> 代码。实际兑换请以银行、持牌兑换商或合规平台的实时报价、点差、手续费、清算时间和当地监管要求为准。</p>
+  <p class="fx-note">口径：“1 USD ≈”表示 1 美元可兑换的表中货币数量；“1 CNH ≈”表示 1 CNH 可兑换的表中货币数量。CNH 参考价为 1 USD ≈ 6.6616 CNH、1 CNH ≈ 0.1501 USD。</p>
+  <div class="table-wrap">
+    <table class="fx-table">
+      <thead>
+        <tr><th>#</th><th>货币名称</th><th>代码</th><th>1 USD ≈</th><th>1 CNH ≈</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><span class="cur-name">美元</span><br><span class="cur-en">US Dollar</span></td><td><b>USD</b></td><td>1.0000</td><td>0.1501</td></tr>
+        <tr><td>2</td><td><span class="cur-name">欧元</span><br><span class="cur-en">Euro</span></td><td><b>EUR</b></td><td>0.9389</td><td>0.1409</td></tr>
+        <tr><td>3</td><td><span class="cur-name">日元</span><br><span class="cur-en">Japanese Yen</span></td><td><b>JPY</b></td><td>162.6783</td><td>24.420</td></tr>
+        <tr><td>4</td><td><span class="cur-name">英镑</span><br><span class="cur-en">British Pound</span></td><td><b>GBP</b></td><td>0.7837</td><td>0.1176</td></tr>
+        <tr><td>5</td><td><span class="cur-name">离岸人民币</span><br><span class="cur-en">Offshore RMB</span></td><td><b>CNH</b></td><td>6.6616</td><td>1.0000</td></tr>
+        <tr><td>6</td><td><span class="cur-name">瑞士法郎</span><br><span class="cur-en">Swiss Franc</span></td><td><b>CHF</b></td><td>0.8670</td><td>0.1301</td></tr>
+        <tr><td>7</td><td><span class="cur-name">澳元</span><br><span class="cur-en">Australian Dollar</span></td><td><b>AUD</b></td><td>1.5377</td><td>0.2308</td></tr>
+        <tr><td>8</td><td><span class="cur-name">加元</span><br><span class="cur-en">Canadian Dollar</span></td><td><b>CAD</b></td><td>1.4386</td><td>0.2159</td></tr>
+        <tr><td>9</td><td><span class="cur-name">港元</span><br><span class="cur-en">Hong Kong Dollar</span></td><td><b>HKD</b></td><td>7.8386</td><td>1.1767</td></tr>
+        <tr><td>10</td><td><span class="cur-name">新加坡元</span><br><span class="cur-en">Singapore Dollar</span></td><td><b>SGD</b></td><td>1.3004</td><td>0.1952</td></tr>
+        <tr><td>11</td><td><span class="cur-name">韩元</span><br><span class="cur-en">South Korean Won</span></td><td><b>KRW</b></td><td>1,331.3417</td><td>199.85</td></tr>
+        <tr><td>12</td><td><span class="cur-name">泰铢</span><br><span class="cur-en">Thai Baht</span></td><td><b>THB</b></td><td>33.9872</td><td>5.102</td></tr>
+        <tr><td>13</td><td><span class="cur-name">新西兰元</span><br><span class="cur-en">New Zealand Dollar</span></td><td><b>NZD</b></td><td>1.8636</td><td>0.2798</td></tr>
+        <tr><td>14</td><td><span class="cur-name">瑞典克朗</span><br><span class="cur-en">Swedish Krona</span></td><td><b>SEK</b></td><td>10.5494</td><td>1.5836</td></tr>
+        <tr><td>15</td><td><span class="cur-name">挪威克朗</span><br><span class="cur-en">Norwegian Krone</span></td><td><b>NOK</b></td><td>9.9921</td><td>1.5000</td></tr>
+        <tr><td>16</td><td><span class="cur-name">丹麦克朗</span><br><span class="cur-en">Danish Krone</span></td><td><b>DKK</b></td><td>7.0102</td><td>1.0524</td></tr>
+        <tr><td>17</td><td><span class="cur-name">墨西哥比索</span><br><span class="cur-en">Mexican Peso</span></td><td><b>MXN</b></td><td>19.8993</td><td>2.987</td></tr>
+        <tr><td>18</td><td><span class="cur-name">印度卢比</span><br><span class="cur-en">Indian Rupee</span></td><td><b>INR</b></td><td>93.6310</td><td>14.055</td></tr>
+        <tr><td>19</td><td><span class="cur-name">巴西雷亚尔</span><br><span class="cur-en">Brazilian Real</span></td><td><b>BRL</b></td><td>5.6797</td><td>0.8526</td></tr>
+        <tr><td>20</td><td><span class="cur-name">南非兰特</span><br><span class="cur-en">South African Rand</span></td><td><b>ZAR</b></td><td>17.8844</td><td>2.684</td></tr>
+        <tr><td>21</td><td><span class="cur-name">新台币</span><br><span class="cur-en">New Taiwan Dollar</span></td><td><b>TWD</b></td><td>33.0524</td><td>4.962</td></tr>
+        <tr><td>22</td><td><span class="cur-name">马来西亚林吉特</span><br><span class="cur-en">Malaysian Ringgit</span></td><td><b>MYR</b></td><td>4.1591</td><td>0.6243</td></tr>
+        <tr><td>23</td><td><span class="cur-name">菲律宾比索</span><br><span class="cur-en">Philippine Peso</span></td><td><b>PHP</b></td><td>64.3293</td><td>9.656</td></tr>
+        <tr><td>24</td><td><span class="cur-name">印尼盾</span><br><span class="cur-en">Indonesian Rupiah</span></td><td><b>IDR</b></td><td>18,470.5171</td><td>2,772.7</td></tr>
+        <tr><td>25</td><td><span class="cur-name">越南盾</span><br><span class="cur-en">Vietnamese Dong</span></td><td><b>VND</b></td><td>25,954.1544</td><td>3,896.0</td></tr>
+        <tr><td>26</td><td><span class="cur-name">波兰兹罗提</span><br><span class="cur-en">Polish Zloty</span></td><td><b>PLN</b></td><td>4.1663</td><td>0.6254</td></tr>
+        <tr><td>27</td><td><span class="cur-name">捷克克朗</span><br><span class="cur-en">Czech Koruna</span></td><td><b>CZK</b></td><td>23.0376</td><td>3.458</td></tr>
+        <tr><td>28</td><td><span class="cur-name">匈牙利福林</span><br><span class="cur-en">Hungarian Forint</span></td><td><b>HUF</b></td><td>342.9765</td><td>51.48</td></tr>
+        <tr><td>29</td><td><span class="cur-name">俄罗斯卢布</span><br><span class="cur-en">Russian Ruble</span></td><td><b>RUB</b></td><td>82.0579</td><td>12.319</td></tr>
+        <tr><td>30</td><td><span class="cur-name">土耳其里拉</span><br><span class="cur-en">Turkish Lira</span></td><td><b>TRY</b></td><td>51.7260</td><td>7.765</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fx-note">换算示例：100 USD ≈ 666.16 CNH；100 CNH ≈ 15.01 USD。跨境兑换、汇款和结算可能产生点差、手续费、中间行费用、汇率滑点与合规审核，不能把表中数值视为成交报价或收益承诺。</p>
+</section>
+
+<footer class="footer">
+  <h3 id="footerTitle">EACO 资料与常用链接</h3>
+  <p>官网：<a href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noreferrer">https://ucoingroup.github.io/earths-best-coin/</a></p>
+  <p>EACO 全球站：<a href="http://ucoingroup.github.io/e" target="_blank" rel="noreferrer">http://ucoingroup.github.io/e</a></p>
+  <p>EACO Agent 2024：<a href="https://ucoingroup.github.io/eacoagent/eaco2024e.html" target="_blank" rel="noreferrer">https://ucoingroup.github.io/eacoagent/eaco2024e.html</a></p>
+  <p>Solana 靓号生成：<a href="https://ucoingroup.github.io/eacoagent/solana-vanity.html" target="_blank" rel="noreferrer">https://ucoingroup.github.io/eacoagent/solana-vanity.html</a></p>
+  <p>EACO+SOL 众筹流程：<a href="https://ucoingroup.github.io/e/crowdfunding2025.html" target="_blank" rel="noreferrer">https://ucoingroup.github.io/e/crowdfunding2025.html</a></p>
+  <p>宇宙文明 30 个创意：<a href="https://ucoingroup.github.io/e/Top30Ideas-of-Cosmic-Civilization.html" target="_blank" rel="noreferrer">https://ucoingroup.github.io/e/Top30Ideas-of-Cosmic-Civilization.html</a></p>
+  <p>全球 Web3 友好国家：<a href="https://ucoingroup.github.io/e/global_web3_friendly_countries_en.html" target="_blank" rel="noreferrer">https://ucoingroup.github.io/e/global_web3_friendly_countries_en.html</a></p>
+  <p>EACO Solscan：<a href="https://solscan.io/token/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noreferrer">DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</a></p>
+  <p>eCNH Solscan：<a href="https://solscan.io/token/7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5" target="_blank" rel="noreferrer">7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5</a></p>
+  <p>Jupiter EACO：<a href="https://jup.ag/tokens/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noreferrer">https://jup.ag/tokens/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</a></p>
+  <p>DEX Screener：<a href="https://www.dexscreener.com/solana/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH" target="_blank" rel="noreferrer">https://www.dexscreener.com/solana/DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</a></p>
+  <p id="footerEmail">社区公益邮箱：<a href="mailto:eaco2cc@gmail.com">eaco2cc@gmail.com</a>（仅公益答疑，不提供募资、托管、兑换或投资建议）</p>
+</footer>
+</div>
+
+<script>
+const ASSETS=[
+ {id:'EACO',symbol:'EACO',name:'Earth’s Best Coin',standard:'Solana 经典 SPL Token',mint:'DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH',decimals:4,color:'#f2c96d'},
+ {id:'eCNH',symbol:'eCNH',name:'eCNH',standard:'Solana SPL Token-2022',mint:'7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5',decimals:null,color:'#7de2c2'},
+ {id:'SOL',symbol:'SOL',name:'Solana Native',standard:'原生资产；不是 SPL 合约代币',mint:'So11111111111111111111111111111111111111112（wSOL 包装地址）',decimals:9,color:'#9945ff'},
+ {id:'USDT',symbol:'USDT',name:'Tether USD',standard:'SPL Token',mint:'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB',decimals:6,color:'#26a17b'},
+ {id:'USDC',symbol:'USDC',name:'USD Coin',standard:'SPL Token',mint:'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',decimals:6,color:'#2775ca'},
+ {id:'wBTC',symbol:'wBTC',name:'Wrapped BTC（Portal）',standard:'Solana 桥接包装资产；不同 wBTC 合约不可混用',mint:'3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh',decimals:8,color:'#f7931a'},
+ {id:'wETH',symbol:'wETH',name:'Wrapped ETH（Portal）',standard:'Solana 桥接包装资产；不同 wETH 合约不可混用',mint:'7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs',decimals:8,color:'#627eea'}
+];
+const ASSET_STD_I18N={
+ EACO:{zh:'Solana 经典 SPL Token',en:'Classic Solana SPL Token',es:'SPL Token clásico de Solana',hi:'सोलाना क्लासिक SPL टोकन',ar:'رمز SPL كلاسيكي على Solana',pt:'SPL Token clássico da Solana',bn:'সোলানা ক্লাসিক SPL টোকেন',ru:'Классический SPL-токен Solana',ja:'Solana クラシック SPL トークン',fr:'Token SPL classique Solana',id:'Token SPL klasik Solana'},
+ eCNH:{zh:'Solana SPL Token-2022',en:'Solana SPL Token-2022',es:'SPL Token-2022 de Solana',hi:'सोलाना SPL Token-2022',ar:'SPL Token-2022 على Solana',pt:'SPL Token-2022 da Solana',bn:'সোলানা SPL Token-2022',ru:'SPL Token-2022 Solana',ja:'Solana SPL Token-2022',fr:'SPL Token-2022 Solana',id:'SPL Token-2022 Solana'},
+ SOL:{zh:'原生资产；不是 SPL 合约代币',en:'Native asset; not an SPL contract token',es:'Activo nativo; no es un token de contrato SPL',hi:'मूल संपत्ति; SPL कॉन्ट्रैक्ट टोकन नहीं',ar:'أصل أصلي؛ ليس رمز عقد SPL',pt:'Ativo nativo; não é um token de contrato SPL',bn:'নেটিভ সম্পদ; SPL কন্ট্রাক্ট টোকেন নয়',ru:'Нативный актив; не SPL-токен',ja:'ネイティブ資産。SPLコントラクトトークンではない',fr:'Actif natif ; pas un jeton de contrat SPL',id:'Aset native; bukan token kontrak SPL'},
+ USDT:{zh:'SPL Token',en:'SPL Token',es:'SPL Token',hi:'SPL टोकन',ar:'رمز SPL',pt:'SPL Token',bn:'SPL টোকেন',ru:'SPL-токен',ja:'SPLトークン',fr:'Token SPL',id:'Token SPL'},
+ USDC:{zh:'SPL Token',en:'SPL Token',es:'SPL Token',hi:'SPL टोकन',ar:'رمز SPL',pt:'SPL Token',bn:'SPL টোকেন',ru:'SPL-токен',ja:'SPLトークン',fr:'Token SPL',id:'Token SPL'},
+ wBTC:{zh:'Solana 桥接包装资产；不同 wBTC 合约不可混用',en:'Bridged wrapped asset on Solana; do not mix different wBTC contracts',es:'Activo envuelto puenteado en Solana; no mezclar contratos wBTC distintos',hi:'सोलाना पर ब्रिज्ड रैप्ड एसेट; अलग wBTC कॉन्ट्रैक्ट न मिलाएँ',ar:'أصل ملفوف مُجسّر على Solana؛ لا تخلط عقود wBTC مختلفة',pt:'Ativo embrulhado em ponte na Solana; não misture contratos wBTC diferentes',bn:'সোলানায় ব্রিজড র‍্যাপ্ড সম্পদ; ভিন্ন wBTC চুক্তি মিশ্রিত করবেন না',ru:'Обёрнутый мостовой актив Solana; не смешивайте разные контракты wBTC',ja:'Solana のブリッジ済みラップ資産。異なる wBTC コントラクトを混用しない',fr:'Actif enveloppé ponté sur Solana ; ne pas mélanger les contrats wBTC',id:'Aset terbungkus jembatan di Solana; jangan campur kontrak wBTC yang berbeda'},
+ wETH:{zh:'Solana 桥接包装资产；不同 wETH 合约不可混用',en:'Bridged wrapped asset on Solana; do not mix different wETH contracts',es:'Activo envuelto puenteado en Solana; no mezclar contratos wETH distintos',hi:'सोलाना पर ब्रिज्ड रैप्ड एसेट; अलग wETH कॉन्ट्रैक्ट न मिलाएँ',ar:'أصل ملفوف مُجسّر على Solana؛ لا تخلط عقود wETH مختلفة',pt:'Ativo embrulhado em ponte na Solana; não misture contratos wETH diferentes',bn:'সোলানায় ব্রিজড র‍্যাপ্ড সম্পদ; ভিন্ন wETH চুক্তি মিশ্রিত করবেন না',ru:'Обёрнутый мостовой актив Solana; не смешивайте разные контракты wETH',ja:'Solana のブリッジ済みラップ資産。異なる wETH コントラクトを混用しない',fr:'Actif enveloppé ponté sur Solana ; ne pas mélanger les contrats wETH',id:'Aset terbungkus jembatan di Solana; jangan campur kontrak wETH yang berbeda'}
+};
+function assetStandard(a){return (ASSET_STD_I18N[a.id]&&ASSET_STD_I18N[a.id][lang])||a.standard}
+const OCCASIONS=[
+ {group:'international',id:'women',zh:'国际妇女节',en:'International Women’s Day',es:'Día Internacional de la Mujer',fr:'Journée internationale des femmes',ru:'Международный женский день',ja:'国際女性デー',id:'Hari Perempuan Internasional',vi:'Ngày Quốc tế Phụ nữ',th:'วันสตรีสากล',ms:'Hari Wanita Antarabangsa',date:'03-08',wishZh:'愿每一位女性都被尊重、被看见，拥有选择、成长与发光的力量。',wishEn:'May every woman be respected, seen and empowered to choose, grow and shine.'},
+ {group:'international',id:'labor',zh:'国际劳动节',en:'International Labour Day',es:'Día Internacional del Trabajo',fr:'Fête du Travail',ru:'Международный день труда',ja:'国際労働者の日',id:'Hari Buruh Internasional',vi:'Ngày Quốc tế Lao động',th:'วันแรงงานสากล',ms:'Hari Pekerja Antarabangsa',date:'05-01',wishZh:'致敬每一份认真劳动，愿奋斗有回报，付出有尊严，生活有温度。',wishEn:'Honour every honest effort. May work bring fair reward, dignity and warmth.'},
+ {group:'international',id:'children',zh:'国际儿童节',en:'International Children’s Day',es:'Día Internacional del Niño',fr:'Journée internationale des enfants',ru:'Международный день защиты детей',ja:'国際児童デー',id:'Hari Anak Internasional',vi:'Ngày Quốc tế Thiếu nhi',th:'วันเด็กสากล',ms:'Hari Kanak-kanak Antarabangsa',date:'06-01',wishZh:'愿每个孩子都有安全的童年、明亮的教育和追逐梦想的勇气。',wishEn:'May every child have a safe childhood, bright education and courage to dream.'},
+ {group:'international',id:'peace',zh:'国际和平日',en:'International Day of Peace',es:'Día Internacional de la Paz',fr:'Journée internationale de la paix',ru:'Международный день мира',ja:'国際平和デー',id:'Hari Perdamaian Internasional',vi:'Ngày Quốc tế Hòa bình',th:'วันสันติภาพสากล',ms:'Hari Keamanan Antarabangsa',date:'09-21',wishZh:'愿世界少一些纷争，多一些理解；愿和平、善意与合作跨越山海。',wishEn:'May the world have less conflict and more understanding, with peace and cooperation across borders.'},
+ {group:'international',id:'worldchildren',zh:'世界儿童日',en:'World Children’s Day',es:'Día Mundial del Niño',fr:'Journée mondiale de l’enfant',ru:'Всемирный день ребёнка',ja:'世界子どもの日',id:'Hari Anak Sedunia',vi:'Ngày Trẻ em Thế giới',th:'วันเด็กโลก',ms:'Hari Kanak-kanak Sedunia',date:'11-20',wishZh:'愿儿童权利被守护，愿每个孩子都能被爱、被教育、被温柔以待。',wishEn:'May children’s rights be protected and every child be loved, educated and treated with kindness.'},
+ {group:'huaxia',id:'spring',zh:'春节',en:'Spring Festival',es:'Año Nuevo Chino',fr:'Nouvel An chinois',ru:'Китайский Новый год',ja:'春節',id:'Tahun Baru Imlek',vi:'Tết Nguyên Đán',th:'ตรุษจีน',ms:'Tahun Baru Cina',date:'农历正月初一',wishZh:'辞旧迎新，阖家安康；愿新岁平安顺遂、福暖四季、万事胜意。',wishEn:'Wishing you a joyful reunion, good health and a prosperous new year.'},
+ {group:'huaxia',id:'qingming',zh:'清明节',en:'Qingming Festival',es:'Festival Qingming',fr:'Fête de Qingming',ru:'Праздник Цинмин',ja:'清明節',id:'Festival Qingming',vi:'Tết Thanh Minh',th:'เทศกาลเชิงหมิง',ms:'Perayaan Qingming',date:'农历清明当日',wishZh:'慎终追远，敬祖感恩；愿春风拂暖，故人安好，生者常安。',wishEn:'Remember ancestors with gratitude; may spring bring peace and remembrance.'},
+ {group:'huaxia',id:'dragon',zh:'端午节',en:'Dragon Boat Festival',es:'Festival del Barco Dragón',fr:'Fête des Bateaux-Dragons',ru:'Праздник драконьих лодок',ja:'端午の節句',id:'Festival Perahu Naga',vi:'Tết Đoan Ngọ',th:'เทศกาลเรือมังกร',ms:'Perayaan Bot Naga',date:'农历五月初五',wishZh:'粽叶飘香，龙舟竞渡；愿安康常伴，顺遂无忧，家宅和宁。',wishEn:'May the Dragon Boat Festival bring health, harmony and good fortune.'},
+ {group:'huaxia',id:'midautumn',zh:'中秋节',en:'Mid-Autumn Festival',es:'Festival del Medio Otoño',fr:'Fête de la Lune',ru:'Праздник середины осени',ja:'中秋節',id:'Festival Pertengahan Musim Luruh',vi:'Tết Trung Thu',th:'เทศกาลไหว้พระจันทร์',ms:'Perayaan Pertengahan Musim Luruh',date:'农历八月十五',wishZh:'月满中秋，人圆家安；愿千里共婵娟，团圆喜乐，岁岁常相见。',wishEn:'May the full moon bring reunion, warmth and joy to you and your family.'},
+ {group:'huaxia',id:'national',zh:'国庆节',en:'National Day',es:'Día Nacional',fr:'Fête nationale',ru:'День образования КНР',ja:'国慶節',id:'Hari Nasional',vi:'Quốc khánh',th:'วันชาติ',ms:'Hari Kebangsaan',date:'10月1日',wishZh:'山河锦绣，国泰民安；愿家国兴旺，人民幸福，未来可期。',wishEn:'Wishing the motherland prosperity and its people peace, happiness and a bright future.'},
+ {group:'other',id:'christmas',zh:'圣诞节',en:'Christmas',es:'Navidad',fr:'Noël',ru:'Рождество',ja:'クリスマス',id:'Natal',vi:'Giáng sinh',th:'คริสต์มาส',ms:'Krismas',date:'12月25日',wishZh:'愿圣诞的温暖与星光，照亮你和家人的每一个日常。',wishEn:'May Christmas warmth and starlight brighten every day for you and your family.'},
+ {group:'other',id:'newyear',zh:'元旦',en:'New Year',es:'Año Nuevo',fr:'Nouvel An',ru:'Новый год',ja:'元旦',id:'Tahun Baru',vi:'Năm mới',th:'ปีใหม่',ms:'Tahun Baru',date:'1月1日',wishZh:'新岁启封，愿所愿皆成，所行皆坦途。',wishEn:'May the new year bring fulfilment, progress and peace.'},
+ {group:'other',id:'birthday',zh:'生日快乐',en:'Happy Birthday',es:'Feliz cumpleaños',fr:'Joyeux anniversaire',ru:'С днём рождения',ja:'お誕生日おめでとう',id:'Selamat ulang tahun',vi:'Chúc mừng sinh nhật',th:'สุขสันต์วันเกิด',ms:'Selamat Hari Jadi',wishZh:'愿你岁岁平安，年年欢喜，所有美好如期而至。',wishEn:'May every birthday bring health, joy and beautiful surprises.'},
+ {group:'other',id:'thanks',zh:'感恩致谢',en:'Thank You',es:'Gracias',fr:'Merci',ru:'Спасибо',ja:'ありがとう',id:'Terima kasih',vi:'Cảm ơn',th:'ขอบคุณ',ms:'Terima kasih',wishZh:'感谢一路同行与信任，愿善意循环，温暖常在。',wishEn:'Thank you for your trust and companionship. May kindness keep circulating.'},
+ {group:'other',id:'custom',zh:'自定义',en:'Custom',es:'Personalizado',fr:'Personnalisé',ru:'Свой',ja:'カスタム',id:'Kustom',vi:'Tùy chỉnh',th:'กำหนดเอง',ms:'Tersuai',wishZh:'愿这份祝福跨越距离，带来温暖、勇气与共同成长。',wishEn:'May this blessing cross distances and bring warmth, courage and shared growth.'}
+];
+const OCCASION_META={
+ women:{emoji:'🌸',colors:['#5b1740','#b84b86']},
+ labor:{emoji:'🛠️',colors:['#173b2e','#3d8b58']},
+ children:{emoji:'🎈',colors:['#173a63','#4f86d6']},
+ peace:{emoji:'🕊️',colors:['#183b52','#5d91a8']},
+ worldchildren:{emoji:'🧸',colors:['#4a2d12','#c98a3a']},
+ spring:{emoji:'🧧',colors:['#6d1010','#d14b2f']},
+ qingming:{emoji:'🌿',colors:['#173d2b','#5b8b68']},
+ dragon:{emoji:'🐉',colors:['#0f3d35','#2f8b72']},
+ midautumn:{emoji:'🌕',colors:['#20245c','#b98a2f']},
+ national:{emoji:'🇨🇳',colors:['#6b1010','#d13b32']},
+ christmas:{emoji:'🎄',colors:['#0b3b2e','#9b2440']},
+ newyear:{emoji:'🎆',colors:['#102a56','#b8860b']},
+ birthday:{emoji:'🎂',colors:['#4b1740','#d66a9b']},
+ thanks:{emoji:'🙏',colors:['#3d2b12','#b9823a']},
+ custom:{emoji:'🎁',colors:['#24143b','#7b2d46']}
+};
+const I18N={
+ zh:{title:'Solana 多资产电子礼品卡',subtitle:'离线虚拟贺卡 · 不连接钱包 · 不发起链上交易 · 不代表真实代币划转',formTitle:'赠礼信息',asset:'资产 / 代币',occasion:'节日 / 场合',amount:'面额',sender:'赠礼人昵称',receiver:'收礼人昵称',message:'祝福语',generate:'🎁 生成随机礼品卡',howTitle:'离线赠送方式',m1t:'私信赠礼',m1d:'把贺卡文案或截图私下发送给海外网友。',m2t:'社群抽签',m2d:'发布随机卡号，由参与者抽取祝福。',m3t:'节日贺卡',m3d:'把卡号与祝福附在节日电子贺卡中。',m4t:'随机祝福',m4d:'随机选择一位在线好友送上心意。',m5t:'当面赠礼',m5d:'线下展示页面，作为纪念与合影。',m6t:'截图分享',m6d:'保存卡片截图，附说明后分享。',assetsTitle:'资产与合约核验',assetsNote:'页面只生成祝福贺卡，不连接钱包、不读取余额、不发起转账。以下地址用于真实操作前自行核验；名称和符号相同也可能是不同合约。',assetCol:'资产',standardCol:'标准 / 说明',explorerCol:'浏览器',faqTitle:'常见问题',calendarTitle:'节日清单',intlTitle:'国际五大常见日',intlList:'国际妇女节 3月8日；国际劳动节 5月1日；国际儿童节 6月1日；国际和平日 9月21日；世界儿童日 11月20日。“前五”为常见祝福口径，不是联合国官方排名。',cnTitle:'华夏五大节日',cnList:'春节（农历正月初一）、清明节（农历清明当日）、端午节（农历五月初五）、中秋节（农历八月十五）、国庆节（10月1日）。其中春节、清明、端午、中秋为传统节日，国庆为现代法定纪念日。',noteTitle:'日期说明',noteText:'国际儿童节在不同国家和地区日期可能不同；农历节日的公历日期每年变化，放假安排以国务院当年通知为准。',q1:'这张礼品卡代表真实资产吗？',a1:'不代表。卡面数量、卡号和幸运编号均为本地随机生成，不对应链上余额，不构成权益、兑付、收益或转账承诺。',q2:'可以兑换、提现或自动转账吗？',a2:'不可以。本工具不提供兑换、撮合、托管、钱包连接、交易路由或自动转账。',q3:'真实赠送应如何完成？',a3:'真实划转须由持币人通过官方钱包在 Solana 主网自行操作，并逐字符核对合约、网络、符号、小数位和收款地址；本页面不提供交易步骤。',q4:'支持哪些节日？',a4:'国际五大常见日：国际妇女节、国际劳动节、国际儿童节、国际和平日、世界儿童日。华夏五大节日：春节、清明节、端午节、中秋节、国庆节。另含圣诞、元旦、生日、感恩和自定义祝福。国际儿童节日期在不同国家和地区可能不同；华夏节日按中国法定放假安排和传统节俗展示，具体公历日期以当年公告为准。',q5:'页面会收集个人信息吗？',a5:'不会。所有输入仅保存在当前浏览器内存中，刷新后清除；页面不联网、不收集、不上传。',q6:'如何一次生成多张节日贺卡？',a6:'在“批量贺卡与导出”中每行填写一个收礼人，选择资产、节日、面额和祝福风格后生成；可复制全部文案，或导出 JSON/CSV。批量卡号和幸运编号仅为本地纪念编号，不代表链上权益。',riskTitle:'合规与风险提示',riskText:'本页面为离线静态祝福工具，不构成投资、法律、税务、跨境合规建议，也不构成代币发行、募资、众筹、兑换、托管或收益承诺。不得向中国境内居民公开开展代币发行融资、兑换、交易、中介或相关金融产品营销。加密资产价格波动、智能合约、钓鱼、授权、流动性和跨境监管风险可能导致本金损失。',eacoFaqTitle:'EACO 礼品卡常见 10 问',eacoFaqNote:'以下为离线贺卡的使用说明与风险提示，不构成投资、募资、兑换、托管或收益承诺。',from:'赠礼人',to:'收礼人',cardNo:'礼品卡号',luckNo:'幸运编号',copyText:'复制贺卡文案',copyImage:'复制卡片截图',download:'下载 SVG',print:'打印 / 保存 PDF',cardTitle:'Solana Digital Gift Card',defaultMsg:'愿这份祝福跨越距离，带来温暖、勇气与共同成长。',amountPh:'例如 100',wishStyle:'祝福风格',styleWarm:'温暖完整',styleFormal:'正式得体',styleShort:'简短一句话',randomOccasion:'随机选一个节日',batchTitle:'批量贺卡与导出',batchNote:'每行一个收礼人昵称；留空时按数量生成“朋友 1、朋友 2”。批量结果只在当前页面内存中生成，不联网、不发送、不连接钱包。',batchRecipients:'收礼人名单（每行一个）',batchCount:'无名单时生成数量',batchMessage:'统一祝福语（留空则按节日自动生成）',generateBatch:'生成批量贺卡',copyBatch:'复制全部文案',exportJson:'导出 JSON',exportCsv:'导出 CSV',colGroup:'分组',colFestival:'节日',colDate:'日期/口径',colWishZh:'中文祝福',colWishEn:'English blessing',batchEmpty:'尚未生成批量贺卡。',batchCard:'贺卡',groupInternational:'国际',groupHuaxia:'华夏',groupOther:'其他',batchCopied:'已复制全部文案',jsonExported:'JSON 已导出',csvExported:'CSV 已导出',colWishCurrent:'当前语言祝福',topLangNote:'语言按全球常用母语与总使用人口综合选择，非官方排名；页面同时保留部分地区节日名称。',copied:'已复制',imageCopied:'卡片截图已复制；如浏览器不支持，将下载 SVG。',manualCopy:'请手动复制：',decimals:'小数位',decimalsUnknown:'小数位以链上 mint 为准',formalPrefix:'谨祝{name}安康顺遂。',currentWish:'当前语言祝福'},
+ en:{title:'Solana Multi-Asset Digital Gift Card',subtitle:'Offline virtual greeting card · No wallet connection · No on-chain transaction · No real token transfer',formTitle:'Gift details',asset:'Asset / token',occasion:'Occasion',amount:'Amount',sender:'Sender nickname',receiver:'Recipient nickname',message:'Blessing',generate:'🎁 Generate random gift card',howTitle:'Offline sharing methods',m1t:'Private message',m1d:'Send the card text or screenshot privately.',m2t:'Community draw',m2d:'Publish random card numbers for a blessing draw.',m3t:'Holiday card',m3d:'Attach the card number and blessing to a holiday card.',m4t:'Random blessing',m4d:'Choose an online friend and send a warm wish.',m5t:'In person',m5d:'Show the page offline as a keepsake or photo.',m6t:'Screenshot share',m6d:'Save the screenshot and share it with context.',assetsTitle:'Assets and contract verification',assetsNote:'This page only creates greeting cards. It does not connect wallets, read balances, or send transactions. Verify addresses before any real operation; similar names and symbols may be different contracts.',assetCol:'Asset',standardCol:'Standard / note',explorerCol:'Explorer',faqTitle:'FAQ',calendarTitle:'Holiday calendar',intlTitle:'Top five international observances',intlList:'International Women’s Day (Mar 8), International Labour Day (May 1), International Children’s Day (Jun 1), International Day of Peace (Sep 21), World Children’s Day (Nov 20). This is a common greeting selection, not an official UN ranking.',cnTitle:'Top five Chinese holidays',cnList:'Spring Festival (lunar Jan 1), Qingming Festival (Qingming day), Dragon Boat Festival (lunar May 5), Mid-Autumn Festival (lunar Aug 15), National Day (Oct 1). The first four are traditional festivals; National Day is a modern statutory commemoration.',noteTitle:'Date note',noteText:'Children’s Day dates vary by country. Lunar dates change each Gregorian year; holiday arrangements follow the State Council’s annual notice.',q1:'Does this card represent a real asset?',a1:'No. Amounts, card numbers and lucky numbers are generated locally and do not represent balances, rights, redemption, yield or transfers.',q2:'Can it be redeemed, withdrawn or transferred automatically?',a2:'No. The tool provides no redemption, matching, custody, wallet connection, routing or automatic transfer.',q3:'How can a real gift be sent?',a3:'A real transfer must be completed by the holder in an official wallet on Solana Mainnet after verifying the mint, network, symbol, decimals and recipient. This page does not provide transaction steps.',q4:'Which occasions are supported?',a4:'Top five international observances: International Women’s Day, International Labour Day, International Children’s Day, International Day of Peace and World Children’s Day. Top five Chinese holidays: Spring Festival, Qingming Festival, Dragon Boat Festival, Mid-Autumn Festival and National Day. Christmas, New Year, birthdays, thanks and custom messages are also included. Children’s Day dates vary by country; Chinese lunar dates and public-holiday arrangements follow the relevant annual notices.',q5:'Does the page collect personal data?',a5:'No. Inputs remain in browser memory and are cleared on refresh. The page does not use the network, collect data or upload information.',q6:'How do I create multiple holiday cards at once?',a6:'Enter one recipient per line in the batch section, choose asset, occasion, amount and message style, then generate. Copy all text or export JSON/CSV. Batch card and lucky numbers are local keepsake numbers, not on-chain rights.',riskTitle:'Compliance and risk notice',riskText:'This is an offline greeting tool, not investment, legal, tax or cross-border compliance advice, and not an offering, fundraising, exchange, custody or return promise. Do not market token issuance, exchange, trading, intermediation or related financial products to residents of mainland China. Crypto volatility, smart-contract, phishing, approval, liquidity and regulatory risks may cause loss of principal.',eacoFaqTitle:'EACO Gift Card: 10 Common Questions',eacoFaqNote:'The following explains the offline greeting tool and risks. It is not investment, fundraising, exchange, custody or return advice.',from:'From',to:'To',cardNo:'Card No.',luckNo:'Lucky No.',copyText:'Copy text',copyImage:'Copy screenshot',download:'Download SVG',print:'Print / PDF',cardTitle:'Solana Digital Gift Card',defaultMsg:'May this blessing cross distances and bring warmth, courage and shared growth.',amountPh:'e.g. 100',wishStyle:'Message style',styleWarm:'Warm and complete',styleFormal:'Formal and respectful',styleShort:'Short one-liner',randomOccasion:'Random occasion',batchTitle:'Batch cards and export',batchNote:'Enter one recipient per line. If blank, the tool creates Friend 1, Friend 2, etc. Batch results stay in browser memory; no network, sending or wallet connection.',batchRecipients:'Recipient list (one per line)',batchCount:'Count when list is blank',batchMessage:'Shared message (blank = auto blessing)',generateBatch:'Generate batch cards',copyBatch:'Copy all text',exportJson:'Export JSON',exportCsv:'Export CSV',colGroup:'Group',colFestival:'Festival',colDate:'Date / note',colWishZh:'Chinese blessing',colWishEn:'English blessing',batchEmpty:'No batch cards yet.',batchCard:'Card',groupInternational:'International',groupHuaxia:'Chinese',groupOther:'Other',batchCopied:'All text copied',jsonExported:'JSON exported',csvExported:'CSV exported',colWishCurrent:'Blessing in current language',topLangNote:'Languages are selected by common native and total speaker usage, not an official ranking. Some regional festival names are also retained.',copied:'Copied',imageCopied:'Card image copied; if unsupported, the SVG will be downloaded.',manualCopy:'Copy manually:',decimals:'Decimals',decimalsUnknown:'Decimals follow the on-chain mint',formalPrefix:'With sincere wishes for {name}.',currentWish:'Blessing in current language'}
+};
+const EACO_FAQ=[
+ {qZh:'EACO 礼品卡是真实代币吗？',aZh:'不是。页面生成的是离线祝福贺卡，卡面数量、卡号和幸运编号只用于纪念与展示，不代表链上余额、代币所有权、兑付权或收益权。',qEn:'Is an EACO gift card a real token?',aEn:'No. It is an offline greeting card. The displayed amount, card number and lucky number are keepsake data only; they do not represent on-chain balances, ownership, redemption rights or yield.'},
+ {qZh:'EACO 的合约信息是什么？',aZh:'EACO 按 Solana 经典 SPL Token 定义，mint 为 DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH，页面按小数位 4 展示；最终仍以链上 mint 与 Solscan 等浏览器显示为准。真实操作前应逐字符核对合约、符号、小数位和官方资料。',qEn:'What is the EACO contract information?',aEn:'EACO is defined as a classic Solana SPL Token with mint DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH. This page displays 4 decimals; always confirm the final value against the on-chain mint and a block explorer. Before any real operation, verify the mint, symbol, decimals and official sources.'},
+ {qZh:'eCNH 和 EACO 有什么区别？',aZh:'EACO 是经典 SPL Token；eCNH 是 SPL Token-2022，mint 为 7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5。Token-2022 可能包含转账费、扩展、hook 等机制，不能简单按普通 SPL 代币处理。',qEn:'How are eCNH and EACO different?',aEn:'EACO is a classic SPL Token, while eCNH is an SPL Token-2022 token with mint 7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5. Token-2022 may include transfer fees, extensions or hooks and should not be treated like a basic SPL token.'},
+ {qZh:'生成贺卡会连接钱包或发起转账吗？',aZh:'不会。本页面不连接钱包、不读取余额、不请求签名、不广播交易，也不会自动划转 EACO、eCNH、SOL 或其他资产。',qEn:'Does generating a card connect a wallet or send a transfer?',aEn:'No. The page does not connect wallets, read balances, request signatures, broadcast transactions or automatically transfer EACO, eCNH, SOL or any other asset.'},
+ {qZh:'如果想真实赠送 EACO，应该怎么做？',aZh:'由持币人在自己的官方钱包中手动操作，并先核对网络、合约、收款地址、小数位和手续费。本页面只提供祝福文案和纪念卡，不提供代转账、托管、撮合或自动兑付。',qEn:'How can EACO be sent for real?',aEn:'The holder must manually send it from an official wallet after verifying the network, mint, recipient address, decimals and fees. This page only creates greeting text and keepsake cards; it does not transfer, custody, match or redeem assets.'},
+ {qZh:'礼品卡可以兑换现金、USDT 或其他资产吗？',aZh:'不可以。页面不提供兑换、回购、提现、质押、收益、分红或兑付机制。任何声称“凭卡号必兑”“保本回购”或“固定收益”的说法，都应单独核验并警惕诈骗。',qEn:'Can the card be redeemed for cash, USDT or other assets?',aEn:'No. The page offers no redemption, buyback, withdrawal, staking, yield, dividend or payment mechanism. Claims of guaranteed redemption, principal protection or fixed returns should be independently verified and treated as high risk.'},
+ {qZh:'真实转账会产生哪些费用？',aZh:'Solana 转账通常需要网络手续费，部分代币或账户还可能涉及租金、代币账户创建、转账费或其他链上成本。具体费用以钱包和链上交易模拟结果为准，本页面不估算或代收费用。',qEn:'What fees may apply to a real transfer?',aEn:'Solana transfers generally require network fees, and some token accounts may involve rent, account creation, transfer fees or other on-chain costs. Actual fees depend on the wallet and transaction simulation; this page does not estimate or collect fees.'},
+ {qZh:'可以用礼品卡做众筹、募资或收益承诺吗？',aZh:'不可以。离线贺卡不是众筹凭证、投资份额、债权凭证、收益凭证或募资工具。不得向中国境内居民公开开展代币发行融资、兑换、交易、中介或相关金融产品营销；其他地区也应遵守当地法律。',qEn:'Can the card be used for crowdfunding or return promises?',aEn:'No. An offline greeting card is not a crowdfunding certificate, investment share, debt instrument, yield certificate or fundraising tool. Token issuance, exchange, trading, intermediation or related financial marketing must not be directed at mainland China residents; local laws apply elsewhere.'},
+ {qZh:'节日祝福和批量生成怎么用？',aZh:'可选择国际妇女节、劳动节、儿童节、和平日、世界儿童日，以及春节、清明、端午、中秋、国庆、圣诞、元旦等场合；批量模式可按收礼人名单生成，并导出 JSON/CSV。卡号仅为本地纪念编号。',qEn:'How do holiday blessings and batch generation work?',aEn:'Choose observances such as Women’s Day, Labour Day, Children’s Day, Peace Day and World Children’s Day, or Chinese festivals and Christmas/New Year. Batch mode creates cards from a recipient list and exports JSON/CSV. Card numbers are local keepsake IDs only.'},
+ {qZh:'页面会收集我的信息吗？如何防骗？',aZh:'输入内容只保存在当前浏览器内存中，刷新后清除，页面不联网上传。不要向任何人提供助记词、私钥、钱包授权或“领卡保证金”；收到陌生链接时，应通过官网和官方合约地址重新核验。',qEn:'Does the page collect my data, and how do I avoid scams?',aEn:'Inputs stay in browser memory and are cleared on refresh; the page does not upload them. Never share seed phrases, private keys, wallet approvals or “card deposit” payments. Verify unfamiliar links through the official website and contract addresses.'}
+];
+const UI_KEYS=["title","subtitle","formTitle","asset","occasion","amount","sender","receiver","message","generate","howTitle","m1t","m1d","m2t","m2d","m3t","m3d","m4t","m4d","m5t","m5d","m6t","m6d","assetsTitle","assetsNote","assetCol","standardCol","explorerCol","faqTitle","calendarTitle","intlTitle","intlList","cnTitle","cnList","noteTitle","noteText","q1","a1","q2","a2","q3","a3","q4","a4","q5","a5","q6","a6","riskTitle","riskText","eacoFaqTitle","eacoFaqNote","from","to","cardNo","luckNo","copyText","copyImage","download","print","cardTitle","defaultMsg","amountPh","wishStyle","styleWarm","styleFormal","styleShort","randomOccasion","batchTitle","batchNote","batchRecipients","batchCount","batchMessage","generateBatch","copyBatch","exportJson","exportCsv","colGroup","colFestival","colDate","colWishCurrent","colWishEn","batchEmpty","batchCard","groupInternational","groupHuaxia","groupOther","batchCopied","jsonExported","csvExported","topLangNote","copied","imageCopied","manualCopy","decimals","decimalsUnknown","formalPrefix","currentWish"];
+const UI_PACKS={
+es:["Tarjeta regalo digital multiactivo de Solana","Tarjeta virtual sin conexión · Sin conexión de billetera · Sin transacciones en cadena · No representa una transferencia real de tokens","Detalles del regalo","Activo / token","Ocasión","Importe","Apodo del remitente","Apodo del destinatario","Mensaje","🎁 Generar tarjeta aleatoria","Formas de envío sin conexión","Mensaje privado","Envía el texto o la captura de pantalla de forma privada.","Sorteo comunitario","Publica números de tarjeta para un sorteo de bendiciones.","Tarjeta festiva","Adjunta el número y el mensaje a una tarjeta festiva.","Bendición aleatoria","Elige a un amigo en línea y envía un deseo cálido.","En persona","Muestra la página sin conexión como recuerdo o foto.","Compartir captura","Guarda la captura y compártela con contexto.","Activos y verificación de contratos","La página solo crea tarjetas de felicitación. No conecta billeteras, no lee saldos ni envía transacciones. Verifica las direcciones antes de una operación real; nombres y símbolos similares pueden ser contratos distintos.","Activo","Estándar / nota","Explorador","Preguntas frecuentes","Calendario de festividades","Cinco fechas internacionales comunes","Día de la Mujer (8 mar), Día del Trabajo (1 may), Día del Niño (1 jun), Día Internacional de la Paz (21 sep), Día Mundial del Niño (20 nov). Es una selección común de felicitaciones, no una clasificación oficial de la ONU.","Cinco festividades chinas","Festival de Primavera (1er día lunar), Qingming (día de Qingming), Festival del Barco Dragón (5º día lunar), Festival del Medio Otoño (15º día lunar), Día Nacional (1 oct). Los cuatro primeros son tradicionales; el Día Nacional es una conmemoración moderna.","Nota sobre fechas","Las fechas del Día del Niño varían por país. Las fechas lunares cambian cada año gregoriano; los feriados siguen los avisos oficiales.","¿La tarjeta representa un activo real?","No. El importe, el número de tarjeta y el número de la suerte se generan localmente y no representan saldos, derechos, canje, rendimiento ni transferencias.","¿Se puede canjear, retirar o transferir automáticamente?","No. La herramienta no ofrece canje, coincidencia, custodia, conexión de billetera, enrutamiento ni transferencia automática.","¿Cómo se envía un regalo real?","El titular debe completar la transferencia desde una billetera oficial en Solana Mainnet tras verificar el mint, la red, el símbolo, los decimales y el destinatario. Esta página no proporciona pasos de transacción.","¿Qué ocasiones admite?","Cinco fechas internacionales: Día de la Mujer, Día del Trabajo, Día del Niño, Día de la Paz y Día Mundial del Niño. Cinco festividades chinas: Primavera, Qingming, Barco Dragón, Medio Otoño y Nacional. También incluye Navidad, Año Nuevo, cumpleaños, agradecimiento y mensajes personalizados.","¿La página recopila datos personales?","No. Las entradas permanecen en la memoria del navegador y se borran al recargar. La página no usa la red, no recopila datos ni los sube.","¿Cómo creo varias tarjetas a la vez?","Escribe un destinatario por línea en la sección de lotes, elige activo, ocasión, importe y estilo, y genera. Copia todo el texto o exporta JSON/CSV. Los números de lote son identificadores locales, no derechos en cadena.","Aviso de cumplimiento y riesgo","Esta es una herramienta de felicitación sin conexión; no es asesoramiento de inversión, legal, fiscal o de cumplimiento transfronterizo, ni una oferta de financiación, intercambio, custodia o promesa de rendimiento. No se debe comercializar emisión de tokens, intercambio, negociación, intermediación o productos financieros relacionados con residentes en China continental. La volatilidad, los contratos inteligentes, el phishing, las autorizaciones, la liquidez y los riesgos regulatorios pueden causar pérdidas.","Preguntas frecuentes de la tarjeta EACO: 10 preguntas","Las siguientes explicaciones son para la herramienta sin conexión y no constituyen asesoramiento de inversión, financiación, canje, custodia o rendimiento.","De","Para","N.º de tarjeta","N.º de suerte","Copiar texto","Copiar captura","Descargar SVG","Imprimir / PDF","Tarjeta digital Solana","Que esta bendición cruce distancias y traiga calidez, coraje y crecimiento compartido.","p. ej. 100","Estilo del mensaje","Cálido y completo","Formal y respetuoso","Una frase corta","Elegir ocasión al azar","Tarjetas en lote y exportación","Escribe un destinatario por línea. Si se deja en blanco, se crean Amigo 1, Amigo 2, etc. Los resultados permanecen en la memoria del navegador; no hay red, envío ni conexión de billetera.","Lista de destinatarios (uno por línea)","Cantidad si la lista está vacía","Mensaje compartido (vacío = bendición automática)","Generar tarjetas en lote","Copiar todo el texto","Exportar JSON","Exportar CSV","Grupo","Festividad","Fecha / nota","Bendición en el idioma actual","Bendición en inglés","Aún no hay tarjetas en lote.","Tarjeta","Internacional","China","Otro","Todo el texto copiado","JSON exportado","CSV exportado","Los idiomas se seleccionan por uso común de hablantes nativos y totales, no por clasificación oficial. También se conservan algunos nombres regionales.","Copiado","Imagen copiada; si no se admite, se descargará el SVG.","Copia manualmente:","Decimales","Los decimales siguen el mint en cadena","Deseamos sinceros votos por {name}.","Bendición en el idioma actual"],
+hi:["सोलाना मल्टी-एसेट डिजिटल गिफ्ट कार्ड","ऑफ़लाइन वर्चुअल ग्रीटिंग कार्ड · वॉलेट कनेक्शन नहीं · ऑन-चेन लेनदेन नहीं · वास्तविक टोकन हस्तांतरण नहीं","उपहार विवरण","एसेट / टोकन","अवसर","राशि","भेजने वाले का उपनाम","प्राप्तकर्ता का उपनाम","संदेश","🎁 यादृच्छिक गिफ्ट कार्ड बनाएँ","ऑफ़लाइन भेजने के तरीके","निजी संदेश","कार्ड का टेक्स्ट या स्क्रीनशॉट निजी रूप से भेजें।","समुदाय ड्रॉ","आशीर्वाद ड्रॉ के लिए यादृच्छिक कार्ड नंबर प्रकाशित करें।","त्योहार कार्ड","कार्ड नंबर और आशीर्वाद को त्योहार कार्ड में जोड़ें।","यादृच्छिक आशीर्वाद","किसी ऑनलाइन मित्र को चुनकर गर्मजोशी भरी शुभकामना भेजें।","आमने-सामने","कार्ड को स्मृति या फोटो के रूप में ऑफ़लाइन दिखाएँ।","स्क्रीनशॉट साझा करें","स्क्रीनशॉट सहेजें और संदर्भ के साथ साझा करें।","एसेट और अनुबंध सत्यापन","यह पृष्ठ केवल शुभकामना कार्ड बनाता है। यह वॉलेट कनेक्ट नहीं करता, बैलेंस नहीं पढ़ता और लेनदेन नहीं भेजता। वास्तविक ऑपरेशन से पहले पते सत्यापित करें; समान नाम और प्रतीक अलग अनुबंध हो सकते हैं।","एसेट","मानक / नोट","एक्सप्लोरर","अक्सर पूछे जाने वाले प्रश्न","त्योहार कैलेंडर","पाँच प्रमुख अंतर्राष्ट्रीय दिवस","अंतर्राष्ट्रीय महिला दिवस (8 मार्च), अंतर्राष्ट्रीय श्रम दिवस (1 मई), अंतर्राष्ट्रीय बाल दिवस (1 जून), अंतर्राष्ट्रीय शांति दिवस (21 सितंबर), विश्व बाल दिवस (20 नवंबर)। यह सामान्य शुभकामना चयन है, संयुक्त राष्ट्र की आधिकारिक रैंकिंग नहीं।","पाँच प्रमुख चीनी त्योहार","वसंत महोत्सव (चंद्र वर्ष का पहला दिन), किंगमिंग, ड्रैगन बोट महोत्सव (चंद्र पाँचवाँ दिन), मध्य शरद महोत्सव (चंद्र पंद्रहवाँ दिन), राष्ट्रीय दिवस (1 अक्टूबर)। पहले चार पारंपरिक हैं; राष्ट्रीय दिवस आधुनिक स्मरण दिवस है।","तिथि नोट","बाल दिवस की तिथि देश के अनुसार भिन्न होती है। चंद्र तिथियाँ हर ग्रेगोरियन वर्ष बदलती हैं; छुट्टियाँ आधिकारिक सूचनाओं के अनुसार होती हैं।","क्या यह कार्ड वास्तविक संपत्ति का प्रतिनिधित्व करता है?","नहीं। राशि, कार्ड नंबर और लकी नंबर स्थानीय रूप से बनाए जाते हैं और ऑन-चेन बैलेंस, अधिकार, रिडेम्प्शन, आय या हस्तांतरण का प्रतिनिधित्व नहीं करते।","क्या इसे रिडीम, निकासी या स्वतः हस्तांतरित किया जा सकता है?","नहीं। यह टूल रिडेम्प्शन, मैचिंग, कस्टडी, वॉलेट कनेक्शन, रूटिंग या स्वतः हस्तांतरण प्रदान नहीं करता।","वास्तविक उपहार कैसे भेजें?","धारक को मिंट, नेटवर्क, प्रतीक, दशमलव और प्राप्तकर्ता की जाँच के बाद आधिकारिक वॉलेट से सोलाना मेननेट पर स्वयं हस्तांतरण पूरा करना होगा। यह पृष्ठ लेनदेन चरण नहीं देता।","कौन से अवसर समर्थित हैं?","पाँच अंतर्राष्ट्रीय दिवस: महिला दिवस, श्रम दिवस, बाल दिवस, शांति दिवस और विश्व बाल दिवस। पाँच चीनी त्योहार: वसंत, किंगमिंग, ड्रैगन बोट, मध्य शरद और राष्ट्रीय दिवस। क्रिसमस, नया साल, जन्मदिन, धन्यवाद और कस्टम संदेश भी शामिल हैं।","क्या पृष्ठ व्यक्तिगत डेटा एकत्र करता है?","नहीं। इनपुट ब्राउज़र मेमोरी में रहते हैं और रिफ्रेश पर हट जाते हैं। पृष्ठ नेटवर्क का उपयोग नहीं करता, डेटा एकत्र नहीं करता और अपलोड नहीं करता।","एक साथ कई कार्ड कैसे बनाएँ?","बैच सेक्शन में प्रति पंक्ति एक प्राप्तकर्ता लिखें, एसेट, अवसर, राशि और शैली चुनें, फिर बनाएँ। सभी टेक्स्ट कॉपी करें या JSON/CSV निर्यात करें। बैच नंबर केवल स्थानीय स्मृति नंबर हैं।","अनुपालन और जोखिम सूचना","यह ऑफ़लाइन शुभकामना टूल है; निवेश, कानूनी, कर या सीमापार अनुपालन सलाह नहीं, और न ही पेशकश, फंडरेज़िंग, एक्सचेंज, कस्टडी या रिटर्न वादा है। मुख्य भूमि चीन के निवासियों को टोकन जारी, एक्सचेंज, ट्रेडिंग, मध्यस्थता या संबंधित वित्तीय उत्पादों का विपणन नहीं करना चाहिए। क्रिप्टो अस्थिरता, स्मार्ट कॉन्ट्रैक्ट, फ़िशिंग, अनुमोदन, तरलता और नियामक जोखिम नुकसान कर सकते हैं।","EACO गिफ्ट कार्ड: 10 सामान्य प्रश्न","ये स्पष्टीकरण ऑफ़लाइन टूल के लिए हैं; निवेश, फंडरेज़िंग, रिडेम्प्शन, कस्टडी या रिटर्न सलाह नहीं हैं।","भेजने वाला","प्राप्तकर्ता","कार्ड नंबर","लकी नंबर","टेक्स्ट कॉपी करें","स्क्रीनशॉट कॉपी करें","SVG डाउनलोड करें","प्रिंट / PDF","सोलाना डिजिटल गिफ्ट कार्ड","यह आशीर्वाद दूरियाँ पार करे और गर्मजोशी, साहस व साझा विकास लाए।","जैसे 100","संदेश शैली","गर्म और पूर्ण","औपचारिक और सम्मानजनक","एक छोटा वाक्य","यादृच्छिक अवसर चुनें","बैच कार्ड और निर्यात","प्रति पंक्ति एक प्राप्तकर्ता लिखें। खाली छोड़ने पर मित्र 1, मित्र 2 बनेंगे। परिणाम केवल ब्राउज़र मेमोरी में रहते हैं; नेटवर्क, भेजना या वॉलेट कनेक्शन नहीं।","प्राप्तकर्ता सूची (प्रति पंक्ति एक)","सूची खाली होने पर संख्या","साझा संदेश (खाली = स्वतः आशीर्वाद)","बैच कार्ड बनाएँ","सभी टेक्स्ट कॉपी करें","JSON निर्यात करें","CSV निर्यात करें","समूह","त्योहार","तिथि / नोट","वर्तमान भाषा में आशीर्वाद","अंग्रेज़ी आशीर्वाद","अभी कोई बैच कार्ड नहीं।","कार्ड","अंतर्राष्ट्रीय","चीनी","अन्य","सभी टेक्स्ट कॉपी हो गया","JSON निर्यात हुआ","CSV निर्यात हुआ","भाषाएँ सामान्य मातृभाषा और कुल उपयोगकर्ता संख्या के आधार पर चुनी गई हैं; यह आधिकारिक रैंकिंग नहीं है। कुछ क्षेत्रीय त्योहार नाम भी रखे गए हैं।","कॉपी हो गया","छवि कॉपी हुई; समर्थन न हो तो SVG डाउनलोड होगा।","मैनुअल कॉपी करें:","दशमलव","दशमलव ऑन-चेन मिंट के अनुसार","{name} के लिए हार्दिक शुभकामनाएँ।","वर्तमान भाषा में आशीर्वाद"],
+ar:["بطاقة هدية رقمية متعددة الأصول على Solana","بطاقة تهنئة افتراضية دون اتصال · لا ربط للمحفظة · لا معاملات على السلسلة · لا تمثل تحويلًا حقيقيًا للرموز","تفاصيل الهدية","الأصل / الرمز","المناسبة","المبلغ","لقب المُرسل","لقب المستلم","الرسالة","🎁 إنشاء بطاقة عشوائية","طرق الإهداء دون اتصال","رسالة خاصة","أرسل نص البطاقة أو لقطة الشاشة بشكل خاص.","سحب المجتمع","انشر أرقام بطاقات عشوائية لسحب التمنيات.","بطاقة العطلة","أرفق رقم البطاقة والتمنية ببطاقة العطلة.","تمنية عشوائية","اختر صديقًا عبر الإنترنت وأرسل تمنية دافئة.","إهداء شخصي","اعرض الصفحة دون اتصال كتذكار أو صورة.","مشاركة لقطة","احفظ لقطة الشاشة وشاركها مع السياق.","الأصول والتحقق من العقود","تنشئ الصفحة بطاقات تهنئة فقط. لا تربط المحافظ أو تقرأ الأرصدة أو ترسل المعاملات. تحقق من العناوين قبل أي عملية حقيقية؛ فقد تكون الأسماء والرموز المتشابهة عقودًا مختلفة.","الأصل","المعيار / ملاحظة","المستكشف","الأسئلة الشائعة","تقويم المناسبات","خمسة أيام دولية شائعة","اليوم الدولي للمرأة (8 مارس)، يوم العمال (1 مايو)، يوم الطفل (1 يونيو)، اليوم الدولي للسلام (21 سبتمبر)، اليوم العالمي للطفل (20 نوفمبر). هذا اختيار شائع للتمنيات وليس ترتيبًا رسميًا للأمم المتحدة.","خمسة أعياد صينية","عيد الربيع (أول يوم قمري)، تشينغ مينغ، مهرجان قوارب التنين (خامس يوم قمري)، منتصف الخريف (خامس عشر يومًا قمريًا)، اليوم الوطني (1 أكتوبر). الأربعة الأولى أعياد تقليدية؛ اليوم الوطني ذكرى حديثة.","ملاحظة التواريخ","تختلف تواريخ يوم الطفل حسب الدولة. تتغير التواريخ القمرية كل عام ميلادي؛ تتبع العطلات الإشعارات الرسمية.","هل تمثل البطاقة أصلًا حقيقيًا؟","لا. المبلغ ورقم البطاقة ورقم الحظ تُنشأ محليًا ولا تمثل أرصدة أو حقوقًا أو استردادًا أو عائدًا أو تحويلات.","هل يمكن الاسترداد أو السحب أو التحويل التلقائي؟","لا. لا توفر الأداة استردادًا أو مطابقة أو حفظًا أو ربط محفظة أو توجيهًا أو تحويلًا تلقائيًا.","كيف تُرسل هدية حقيقية؟","يجب على المالك إتمام التحويل من محفظة رسمية على Solana Mainnet بعد التحقق من العقد والشبكة والرمز والكسور وعنوان المستلم. لا تقدم الصفحة خطوات المعاملة.","ما المناسبات المدعومة؟","خمسة أيام دولية: المرأة والعمال والطفل والسلام والطفل العالمي. خمسة أعياد صينية: الربيع وتشينغ مينغ وقوارب التنين ومنتصف الخريف والوطني. تشمل أيضًا عيد الميلاد ورأس السنة وأعياد الميلاد والشكر والرسائل المخصصة.","هل تجمع الصفحة بيانات شخصية؟","لا. تبقى المدخلات في ذاكرة المتصفح وتُمسح عند التحديث. لا تستخدم الصفحة الشبكة ولا تجمع بيانات ولا ترفعها.","كيف أنشئ عدة بطاقات دفعة واحدة؟","اكتب مستلمًا واحدًا لكل سطر في قسم الدفعات، واختر الأصل والمناسبة والمبلغ والنمط، ثم أنشئ. انسخ كل النص أو صدّر JSON/CSV. أرقام الدفعات معرفات محلية فقط وليست حقوقًا على السلسلة.","تنبيه الامتثال والمخاطر","هذه أداة تهنئة دون اتصال، وليست استشارة استثمارية أو قانونية أو ضريبية أو امتثال عبر الحدود، ولا عرض تمويل أو تبادل أو حفظ أو وعد بعائد. لا يجوز تسويق إصدار الرموز أو التبادل أو التداول أو الوساطة أو المنتجات المالية ذات الصلة لسكان الصين البر الرئيسي. قد تؤدي تقلبات العملات المشفرة والعقود الذكية والتصيد والتفويض والسيولة والمخاطر التنظيمية إلى خسارة رأس المال.","بطاقة EACO: 10 أسئلة شائعة","الشروحات التالية لأداة دون اتصال وليست استشارة استثمار أو تمويل أو استرداد أو حفظ أو عائد.","من","إلى","رقم البطاقة","رقم الحظ","نسخ النص","نسخ الصورة","تنزيل SVG","طباعة / PDF","بطاقة Solana الرقمية","قد تعبر هذه التمنية المسافات وتجلب الدفء والشجاعة والنمو المشترك.","مثال: 100","نمط الرسالة","دافئ وكامل","رسمي ومحترم","جملة قصيرة","اختر مناسبة عشوائية","البطاقات الجماعية والتصدير","اكتب مستلمًا واحدًا لكل سطر. عند الترك فارغًا تُنشأ صديق 1 وصديق 2. تبقى النتائج في ذاكرة المتصفح؛ لا شبكة أو إرسال أو ربط محفظة.","قائمة المستلمين (واحد لكل سطر)","العدد عند فراغ القائمة","رسالة مشتركة (فارغ = تمنية تلقائية)","إنشاء البطاقات الجماعية","نسخ كل النص","تصدير JSON","تصدير CSV","المجموعة","المناسبة","التاريخ / ملاحظة","التمنية باللغة الحالية","التمنية بالإنجليزية","لا توجد بطاقات جماعية بعد.","بطاقة","دولي","صيني","أخرى","تم نسخ كل النص","تم تصدير JSON","تم تصدير CSV","تُختار اللغات حسب الاستخدام الشائع للمتحدثين الأصليين وإجمالي المستخدمين، وليس ترتيبًا رسميًا. تُحتفظ أيضًا ببعض أسماء المناسبات الإقليمية.","تم النسخ","تم نسخ الصورة؛ وإذا لم يدعم المتصفح ذلك فسيُنزَّل SVG.","انسخ يدويًا:","الكسور","تتبع الكسور عقد السلسلة","أطيب التمنيات بـ {name}.","التمنية باللغة الحالية"],
+pt:["Cartão-presente digital multiativos da Solana","Cartão virtual offline · Sem conexão de carteira · Sem transação na blockchain · Não representa transferência real de tokens","Detalhes do presente","Ativo / token","Ocasião","Valor","Apelido do remetente","Apelido do destinatário","Mensagem","🎁 Gerar cartão aleatório","Formas de envio offline","Mensagem privada","Envie o texto ou a captura de tela em particular.","Sorteio comunitário","Publique números aleatórios para um sorteio de bênçãos.","Cartão de feriado","Anexe o número e a mensagem a um cartão de feriado.","Bênção aleatória","Escolha um amigo online e envie um desejo caloroso.","Pessoalmente","Mostre a página offline como lembrança ou foto.","Compartilhar captura","Salve a captura e compartilhe com contexto.","Ativos e verificação de contratos","A página apenas cria cartões de felicitações. Não conecta carteiras, não lê saldos e não envia transações. Verifique os endereços antes de qualquer operação real; nomes e símbolos semelhantes podem ser contratos diferentes.","Ativo","Padrão / nota","Explorador","Perguntas frequentes","Calendário de datas","Cinco datas internacionais comuns","Dia da Mulher (8 mar), Dia do Trabalho (1 mai), Dia da Criança (1 jun), Dia Internacional da Paz (21 set), Dia Mundial da Criança (20 nov). É uma seleção comum de felicitações, não uma classificação oficial da ONU.","Cinco feriados chineses","Festival da Primavera (1º dia lunar), Qingming, Festival do Barco-Dragão (5º dia lunar), Festival do Meio do Outono (15º dia lunar), Dia Nacional (1 out). Os quatro primeiros são tradicionais; o Dia Nacional é uma comemoração moderna.","Nota sobre datas","As datas do Dia da Criança variam por país. As datas lunares mudam a cada ano gregoriano; os feriados seguem os avisos oficiais.","O cartão representa um ativo real?","Não. Valor, número do cartão e número da sorte são gerados localmente e não representam saldos, direitos, resgate, rendimento ou transferências.","Pode ser resgatado, sacado ou transferido automaticamente?","Não. A ferramenta não oferece resgate, correspondência, custódia, conexão de carteira, roteamento ou transferência automática.","Como enviar um presente real?","O titular deve concluir a transferência em uma carteira oficial na Solana Mainnet após verificar o mint, a rede, o símbolo, os decimais e o destinatário. Esta página não fornece etapas de transação.","Quais ocasiões são suportadas?","Cinco datas internacionais: Mulher, Trabalho, Criança, Paz e Criança Mundial. Cinco feriados chineses: Primavera, Qingming, Barco-Dragão, Meio do Outono e Nacional. Também inclui Natal, Ano Novo, aniversários, agradecimento e mensagens personalizadas.","A página coleta dados pessoais?","Não. As entradas permanecem na memória do navegador e são apagadas ao atualizar. A página não usa a rede, não coleta dados nem os envia.","Como criar vários cartões de uma vez?","Insira um destinatário por linha na seção de lote, escolha ativo, ocasião, valor e estilo, e gere. Copie todo o texto ou exporte JSON/CSV. Os números de lote são identificadores locais, não direitos na blockchain.","Aviso de conformidade e risco","Esta é uma ferramenta de felicitação offline, não aconselhamento de investimento, jurídico, fiscal ou de conformidade transfronteiriça, nem oferta de captação, câmbio, custódia ou promessa de retorno. Não é permitido comercializar emissão de tokens, câmbio, negociação, intermediação ou produtos financeiros relacionados a residentes da China continental. Volatilidade, contratos inteligentes, phishing, aprovações, liquidez e riscos regulatórios podem causar perdas.","Cartão-presente EACO: 10 perguntas comuns","As explicações abaixo são para a ferramenta offline e não constituem aconselhamento de investimento, captação, resgate, custódia ou retorno.","De","Para","Nº do cartão","Nº da sorte","Copiar texto","Copiar imagem","Baixar SVG","Imprimir / PDF","Cartão digital Solana","Que esta bênção atravesse distâncias e traga calor, coragem e crescimento compartilhado.","ex.: 100","Estilo da mensagem","Quente e completo","Formal e respeitoso","Uma frase curta","Escolher ocasião aleatória","Cartões em lote e exportação","Insira um destinatário por linha. Se vazio, serão criados Amigo 1, Amigo 2 etc. Os resultados ficam apenas na memória do navegador; sem rede, envio ou conexão de carteira.","Lista de destinatários (um por linha)","Quantidade quando a lista está vazia","Mensagem compartilhada (vazio = bênção automática)","Gerar cartões em lote","Copiar todo o texto","Exportar JSON","Exportar CSV","Grupo","Ocasião","Data / nota","Bênção no idioma atual","Bênção em inglês","Ainda não há cartões em lote.","Cartão","Internacional","Chinês","Outro","Todo o texto copiado","JSON exportado","CSV exportado","Os idiomas são selecionados pelo uso comum de falantes nativos e total, não por ranking oficial. Alguns nomes de festivais regionais também são mantidos.","Copiado","Imagem copiada; se não houver suporte, o SVG será baixado.","Copie manualmente:","Decimais","Os decimais seguem o mint na blockchain","Desejamos sinceros votos para {name}.","Bênção no idioma atual"],
+bn:["সোলানা মাল্টি-অ্যাসেট ডিজিটাল গিফট কার্ড","অফলাইন ভার্চুয়াল শুভেচ্ছা কার্ড · ওয়ালেট সংযোগ নেই · অন-চেইন লেনদেন নেই · বাস্তব টোকেন স্থানান্তর নয়","উপহারের তথ্য","এসেট / টোকেন","উপলক্ষ","পরিমাণ","প্রেরকের ডাকনাম","প্রাপকের ডাকনাম","বার্তা","🎁 এলোমেলো গিফট কার্ড তৈরি করুন","অফলাইন পাঠানোর উপায়","ব্যক্তিগত বার্তা","কার্ডের টেক্সট বা স্ক্রিনশট ব্যক্তিগতভাবে পাঠান।","কমিউনিটি ড্র","আশীর্বাদ ড্রয়ের জন্য এলোমেলো কার্ড নম্বর প্রকাশ করুন।","উৎসব কার্ড","উৎসব কার্ডে কার্ড নম্বর ও আশীর্বাদ যুক্ত করুন।","এলোমেলো আশীর্বাদ","একজন অনলাইন বন্ধু বেছে নিয়ে উষ্ণ শুভকামনা পাঠান।","সরাসরি উপহার","স্মৃতি বা ছবির জন্য পৃষ্ঠাটি অফলাইনে দেখান।","স্ক্রিনশট শেয়ার","স্ক্রিনশট সংরক্ষণ করে প্রসঙ্গসহ শেয়ার করুন।","এসেট ও চুক্তি যাচাই","পৃষ্ঠাটি শুধু শুভেচ্ছা কার্ড তৈরি করে। এটি ওয়ালেট সংযোগ করে না, ব্যালেন্স পড়ে না এবং লেনদেন পাঠায় না। বাস্তব অপারেশনের আগে ঠিকানা যাচাই করুন; একই নাম ও প্রতীক ভিন্ন চুক্তি হতে পারে।","এসেট","মান / নোট","এক্সপ্লোরার","সচরাচর জিজ্ঞাসা","উৎসব ক্যালেন্ডার","পাঁচটি প্রধান আন্তর্জাতিক দিবস","আন্তর্জাতিক নারী দিবস (৮ মার্চ), শ্রমিক দিবস (১ মে), শিশু দিবস (১ জুন), আন্তর্জাতিক শান্তি দিবস (২১ সেপ্টেম্বর), বিশ্ব শিশু দিবস (২০ নভেম্বর)। এটি সাধারণ শুভকামনা নির্বাচন, জাতিসংঘের আনুষ্ঠানিক র্যাঙ্কিং নয়।","পাঁচটি প্রধান চীনা উৎসব","বসন্ত উৎসব (চন্দ্র বছরের প্রথম দিন), কিংমিং, ড্রাগন বোট উৎসব (চন্দ্র পঞ্চম দিন), মধ্য শরৎ উৎসব (চন্দ্র পঞ্চদশ দিন), জাতীয় দিবস (১ অক্টোবর)। প্রথম চারটি ঐতিহ্যবাহী; জাতীয় দিবস আধুনিক স্মরণ দিবস।","তারিখের নোট","শিশু দিবসের তারিখ দেশভেদে ভিন্ন। চন্দ্র তারিখ প্রতি গ্রেগরিয়ান বছরে বদলায়; ছুটি আনুষ্ঠানিক ঘোষণা অনুযায়ী।","এই কার্ড কি বাস্তব সম্পদের প্রতিনিধিত্ব করে?","না। পরিমাণ, কার্ড নম্বর ও লাকি নম্বর স্থানীয়ভাবে তৈরি হয় এবং অন-চেইন ব্যালেন্স, অধিকার, রিডেম্পশন, আয় বা স্থানান্তরের প্রতিনিধিত্ব করে না।","এটি কি রিডিম, উত্তোলন বা স্বয়ংক্রিয় স্থানান্তর করা যায়?","না। টুলটি রিডেম্পশন, ম্যাচিং, কাস্টডি, ওয়ালেট সংযোগ, রাউটিং বা স্বয়ংক্রিয় স্থানান্তর দেয় না।","বাস্তব উপহার কীভাবে পাঠাবেন?","ধারককে মিন্ট, নেটওয়ার্ক, প্রতীক, দশমিক ও প্রাপকের ঠিকানা যাচাই করে অফিসিয়াল ওয়ালেট থেকে সোলানা মেইননেটে নিজেই স্থানান্তর সম্পন্ন করতে হবে। এই পৃষ্ঠা লেনদেনের ধাপ দেয় না।","কোন কোন উপলক্ষ সমর্থিত?","পাঁচটি আন্তর্জাতিক দিবস: নারী, শ্রমিক, শিশু, শান্তি ও বিশ্ব শিশু। পাঁচটি চীনা উৎসব: বসন্ত, কিংমিং, ড্রাগন বোট, মধ্য শরৎ ও জাতীয় দিবস। ক্রিসমাস, নববর্ষ, জন্মদিন, ধন্যবাদ ও কাস্টম বার্তাও আছে।","পৃষ্ঠাটি কি ব্যক্তিগত ডেটা সংগ্রহ করে?","না। ইনপুট ব্রাউজার মেমোরিতে থাকে এবং রিফ্রেশে মুছে যায়। পৃষ্ঠা নেটওয়ার্ক ব্যবহার করে না, ডেটা সংগ্রহ বা আপলোড করে না।","একসাথে একাধিক কার্ড কীভাবে তৈরি করব?","ব্যাচ সেকশনে প্রতি লাইনে একজন প্রাপক লিখুন, এসেট, উপলক্ষ, পরিমাণ ও শৈলী বেছে নিন, তারপর তৈরি করুন। সব টেক্সট কপি করুন বা JSON/CSV এক্সপোর্ট করুন। ব্যাচ নম্বর কেবল স্থানীয় স্মৃতি নম্বর।","সম্মতি ও ঝুঁকির বিজ্ঞপ্তি","এটি অফলাইন শুভেচ্ছা টুল; বিনিয়োগ, আইনি, কর বা সীমাপার সম্মতি পরামর্শ নয়, এবং অর্থ সংগ্রহ, বিনিময়, কাস্টডি বা রিটার্ন প্রতিশ্রুতি নয়। চীনের মূল ভূখণ্ডের বাসিন্দাদের কাছে টোকেন ইস্যু, বিনিময়, ট্রেডিং, মধ্যস্থতা বা সংশ্লিষ্ট আর্থিক পণ্য বিপণন করা যাবে না। ক্রিপ্টো অস্থিরতা, স্মার্ট কন্ট্রাক্ট, ফিশিং, অনুমোদন, তরলতা ও নিয়ন্ত্রক ঝুঁকিতে মূলধন হারাতে পারেন।","EACO গিফট কার্ড: ১০টি সাধারণ প্রশ্ন","এই ব্যাখ্যাগুলো অফলাইন টুলের জন্য; বিনিয়োগ, অর্থ সংগ্রহ, রিডেম্পশন, কাস্টডি বা রিটার্ন পরামর্শ নয়।","প্রেরক","প্রাপক","কার্ড নম্বর","লাকি নম্বর","টেক্সট কপি","ছবি কপি","SVG ডাউনলোড","প্রিন্ট / PDF","সোলানা ডিজিটাল গিফট কার্ড","এই আশীর্বাদ দূরত্ব পার করে উষ্ণতা, সাহস ও ভাগাভাগি বৃদ্ধি আনুক।","যেমন ১০০","বার্তার শৈলী","উষ্ণ ও সম্পূর্ণ","আনুষ্ঠানিক ও সম্মানজনক","একটি ছোট বাক্য","এলোমেলো উপলক্ষ বেছে নিন","ব্যাচ কার্ড ও এক্সপোর্ট","প্রতি লাইনে একজন প্রাপক লিখুন। খালি রাখলে বন্ধু ১, বন্ধু ২ তৈরি হবে। ফলাফল শুধু ব্রাউজার মেমোরিতে থাকে; নেটওয়ার্ক, পাঠানো বা ওয়ালেট সংযোগ নেই।","প্রাপক তালিকা (প্রতি লাইনে একজন)","তালিকা খালি হলে সংখ্যা","সাধারণ বার্তা (খালি = স্বয়ংক্রিয় আশীর্বাদ)","ব্যাচ কার্ড তৈরি","সব টেক্সট কপি","JSON এক্সপোর্ট","CSV এক্সপোর্ট","গ্রুপ","উৎসব","তারিখ / নোট","বর্তমান ভাষার আশীর্বাদ","ইংরেজি আশীর্বাদ","এখনও কোনো ব্যাচ কার্ড নেই।","কার্ড","আন্তর্জাতিক","চীনা","অন্যান্য","সব টেক্সট কপি হয়েছে","JSON এক্সপোর্ট হয়েছে","CSV এক্সপোর্ট হয়েছে","ভাষাগুলো সাধারণ মাতৃভাষী ও মোট ব্যবহারকারীর সংখ্যার ভিত্তিতে বেছে নেওয়া হয়েছে; এটি আনুষ্ঠানিক র্যাঙ্কিং নয়। কিছু আঞ্চলিক উৎসবের নামও রাখা হয়েছে।","কপি হয়েছে","ছবি কপি হয়েছে; সমর্থন না থাকলে SVG ডাউনলোড হবে।","ম্যানুয়ালি কপি করুন:","দশমিক","দশমিক অন-চেইন মিন্ট অনুযায়ী","{name} এর জন্য আন্তরিক শুভকামনা।","বর্তমান ভাষার আশীর্বাদ"],
+ru:["Цифровая подарочная карта Solana для нескольких активов","Офлайн виртуальная открытка · без подключения кошелька · без транзакций в сети · не означает реальный перевод токенов","Данные подарка","Актив / токен","Праздник","Сумма","Ник отправителя","Ник получателя","Сообщение","🎁 Создать случайную карту","Способы офлайн-отправки","Личное сообщение","Отправьте текст или скриншот приватно.","Розыгрыш сообщества","Публикуйте случайные номера для розыгрыша пожеланий.","Праздничная открытка","Добавьте номер карты и пожелание к праздничной открытке.","Случайное пожелание","Выберите друга онлайн и отправьте теплое пожелание.","Лично","Покажите страницу офлайн как памятный подарок или фото.","Поделиться скриншотом","Сохраните скриншот и поделитесь с контекстом.","Активы и проверка контрактов","Страница только создает поздравительные открытки. Не подключает кошельки, не читает балансы и не отправляет транзакции. Проверяйте адреса перед реальной операцией; похожие названия и символы могут быть разными контрактами.","Актив","Стандарт / примечание","Обозреватель","Частые вопросы","Календарь праздников","Пять распространенных международных дат","Международный женский день (8 марта), День труда (1 мая), День защиты детей (1 июня), Международный день мира (21 сентября), Всемирный день ребенка (20 ноября). Это распространенный набор пожеланий, а не официальный рейтинг ООН.","Пять китайских праздников","Праздник весны (1-й день лунного года), Цинмин, Праздник драконьих лодок (5-й день 5-го лунного месяца), Праздник середины осени (15-й день 8-го лунного месяца), День национального образования (1 октября). Первые четыре — традиционные; День национального образования — современная памятная дата.","Примечание о датах","Даты Дня детей различаются по странам. Лунные даты меняются каждый григорианский год; выходные определяются официальными уведомлениями.","Карта представляет реальный актив?","Нет. Сумма, номер карты и счастливый номер создаются локально и не представляют балансы, права, выкуп, доход или переводы.","Можно ли выкупить, вывести или перевести автоматически?","Нет. Инструмент не предоставляет выкуп, сопоставление, хранение, подключение кошелька, маршрутизацию или автоматический перевод.","Как отправить реальный подарок?","Владелец должен самостоятельно выполнить перевод из официального кошелька в основной сети Solana после проверки минта, сети, символа, десятичных знаков и адреса получателя. Страница не дает шаги транзакции.","Какие праздники поддерживаются?","Пять международных дат: женский день, труд, дети, мир и всемирный день ребенка. Пять китайских праздников: весна, Цинмин, драконьи лодки, середина осени и национальный день. Также Рождество, Новый год, дни рождения, благодарность и свой текст.","Страница собирает персональные данные?","Нет. Ввод остается в памяти браузера и очищается при обновлении. Страница не использует сеть, не собирает и не загружает данные.","Как создать несколько карт сразу?","В разделе пакетной генерации введите по одному получателю на строку, выберите актив, праздник, сумму и стиль, затем создайте. Копируйте весь текст или экспортируйте JSON/CSV. Номера пакета — локальные памятные идентификаторы.","Уведомление о соответствии и рисках","Это офлайн-инструмент поздравлений, а не инвестиционная, юридическая, налоговая или трансграничная консультация и не предложение финансирования, обмена, хранения или доходности. Не допускается маркетинг эмиссии токенов, обмена, торговли, посредничества или связанных финансовых продуктов для жителей материкового Китая. Волатильность, смарт-контракты, фишинг, разрешения, ликвидность и регуляторные риски могут привести к потере средств.","Подарочная карта EACO: 10 частых вопросов","Объяснения ниже относятся к офлайн-инструменту и не являются инвестиционной, финансовой, выкупной, хранительной или доходной консультацией.","От","Кому","Номер карты","Счастливый номер","Копировать текст","Копировать изображение","Скачать SVG","Печать / PDF","Цифровая карта Solana","Пусть это пожелание преодолеет расстояния и принесет тепло, смелость и совместный рост.","например, 100","Стиль сообщения","Теплый и полный","Официальный и уважительный","Короткая фраза","Выбрать случайный праздник","Пакетные карты и экспорт","Введите по одному получателю на строку. Если пусто, создаются Друг 1, Друг 2 и т. д. Результаты остаются в памяти браузера; нет сети, отправки или подключения кошелька.","Список получателей (по одному на строку)","Количество при пустом списке","Общее сообщение (пусто = автоматическое пожелание)","Создать пакетные карты","Копировать весь текст","Экспорт JSON","Экспорт CSV","Группа","Праздник","Дата / примечание","Пожелание на текущем языке","Пожелание на английском","Пакетных карт пока нет.","Карта","Международный","Китайский","Другое","Весь текст скопирован","JSON экспортирован","CSV экспортирован","Языки выбраны по распространенности носителей и общему числу пользователей, а не по официальному рейтингу. Некоторые региональные названия праздников также сохранены.","Скопировано","Изображение скопировано; если не поддерживается, SVG будет скачан.","Скопируйте вручную:","Десятичные знаки","Десятичные знаки определяются минтом в сети","Искренние пожелания по случаю {name}.","Пожелание на текущем языке"],
+ja:["Solana 複数資産デジタルギフトカード","オフライン仮想グリーティングカード · ウォレット接続なし · オンチェーン取引なし · 実際のトークン送付ではありません","贈り物の情報","資産 / トークン","行事","金額","贈り主のニックネーム","受け取り人のニックネーム","メッセージ","🎁 ランダムカードを生成","オフラインでの贈り方","プライベートメッセージ","カードの文章やスクリーンショットを個別に送る。","コミュニティ抽選","ランダムなカード番号を公開して祝福を抽選する。","祝日カード","カード番号と祝福を祝日カードに添える。","ランダムな祝福","オンラインの友人を選び、温かい言葉を送る。","直接手渡し","記念や写真のためにオフラインで表示する。","スクリーンショット共有","スクリーンショットを保存し、背景とともに共有する。","資産と契約の確認","このページは祝福カードのみを作成します。ウォレット接続、残高読み取り、取引送信は行いません。実際の操作前にアドレスを確認してください。名前や記号が同じでも別契約の可能性があります。","資産","標準 / 備考","エクスプローラー","よくある質問","祝日カレンダー","国際的な五大記念日","国際女性デー（3月8日）、国際労働者の日（5月1日）、国際児童デー（6月1日）、国際平和デー（9月21日）、世界子どもの日（11月20日）。一般的な祝福の選択であり、国連の公式ランキングではありません。","中国の五大祝日","春節（旧暦正月初一）、清明節、端午の節句（旧暦五月初五）、中秋節（旧暦八月十五）、国慶節（10月1日）。最初の4つは伝統行事、国慶節は現代の記念日です。","日付の注意","児童デーの日付は国によって異なります。旧暦の日付は毎年変わり、休暇は公式発表に従います。","このカードは実際の資産を表しますか？","いいえ。金額、カード番号、ラッキー番号はローカルで生成され、オンチェーン残高、権利、償還、収益、送付を表しません。","換金、出金、自動送付はできますか？","いいえ。償還、マッチング、保管、ウォレット接続、ルーティング、自動送付は提供しません。","実際に贈るにはどうすればよいですか？","保有者が公式ウォレットから Solana メインネットで、ミント、ネットワーク、記号、小数位、受取アドレスを確認して手動で送付します。このページは取引手順を提供しません。","どの行事に対応していますか？","国際五大記念日：女性デー、労働者の日、児童デー、平和デー、世界子どもの日。中国五大祝日：春節、清明、端午、中秋、国慶節。クリスマス、元旦、誕生日、感謝、カスタムも含みます。","個人情報を収集しますか？","いいえ。入力はブラウザのメモリにのみ残り、更新で消えます。ネットワーク使用、収集、アップロードはありません。","複数のカードをまとめて作るには？","バッチ欄に1行に1人の受取人を入力し、資産、行事、金額、スタイルを選んで生成します。全文コピーや JSON/CSV 出力ができます。バッチ番号はローカルの記念番号です。","コンプライアンスとリスク通知","これはオフラインの祝福ツールで、投資・法務・税務・越境コンプライアンス助言ではなく、資金調達、交換、保管、収益保証でもありません。中国本土の居住者に対するトークン発行、交換、取引、仲介、関連金融商品のマーケティングは禁止されています。価格変動、スマートコントラクト、フィッシング、承認、流動性、規制リスクにより元本を失う可能性があります。","EACOギフトカード：よくある10の質問","以下はオフラインツールの説明であり、投資、資金調達、償還、保管、収益の助言ではありません。","贈り主","受け取り人","カード番号","ラッキー番号","文章をコピー","画像をコピー","SVGを保存","印刷 / PDF","Solanaデジタルギフトカード","この祝福が距離を越え、温かさ、勇気、共通の成長をもたらしますように。","例：100","メッセージスタイル","温かく充実","正式で丁寧","短い一言","ランダムな行事を選ぶ","バッチカードと出力","1行に1人の受取人を入力。空欄なら「友達1、友達2」が生成されます。結果はブラウザメモリのみで、ネットワーク、送信、ウォレット接続はありません。","受取人リスト（1行に1人）","リストが空の場合の数量","共通メッセージ（空欄＝自動祝福）","バッチカードを生成","全文をコピー","JSONを出力","CSVを出力","グループ","行事","日付 / 備考","現在の言語の祝福","英語の祝福","まだバッチカードはありません。","カード","国際","中国","その他","全文をコピーしました","JSONを出力しました","CSVを出力しました","言語は母語話者数と総利用者数の一般的な口径で選び、公式ランキングではありません。一部の地域の祝日名も保持しています。","コピーしました","画像をコピーしました。非対応ならSVGを保存します。","手動でコピー：","小数位","小数位はオンチェーンのミントに従います","{name}を心よりお祝い申し上げます。","現在の言語の祝福"],
+fr:["Carte cadeau numérique multi-actifs Solana","Carte virtuelle hors ligne · Pas de connexion portefeuille · Pas de transaction en chaîne · Ne représente pas un transfert réel de jetons","Détails du cadeau","Actif / jeton","Occasion","Montant","Surnom de l’expéditeur","Surnom du destinataire","Message","🎁 Générer une carte aléatoire","Modes d’envoi hors ligne","Message privé","Envoyez le texte ou la capture en privé.","Tirage communautaire","Publiez des numéros aléatoires pour un tirage de vœux.","Carte de fête","Ajoutez le numéro et le message à une carte de fête.","Vœu aléatoire","Choisissez un ami en ligne et envoyez un vœu chaleureux.","En personne","Montrez la page hors ligne comme souvenir ou photo.","Partager la capture","Enregistrez la capture et partagez-la avec son contexte.","Actifs et vérification des contrats","La page crée uniquement des cartes de vœux. Elle ne connecte pas de portefeuille, ne lit pas les soldes et n’envoie pas de transaction. Vérifiez les adresses avant toute opération réelle ; des noms et symboles similaires peuvent correspondre à des contrats différents.","Actif","Standard / note","Explorateur","FAQ","Calendrier des fêtes","Cinq dates internationales courantes","Journée de la femme (8 mars), Fête du travail (1er mai), Journée de l’enfant (1er juin), Journée internationale de la paix (21 septembre), Journée mondiale de l’enfant (20 novembre). Il s’agit d’une sélection de vœux courante, non d’un classement officiel de l’ONU.","Cinq fêtes chinoises","Fête du printemps (1er jour lunaire), Qingming, Fête des bateaux-dragons (5e jour lunaire), Fête de la lune (15e jour lunaire), Fête nationale (1er octobre). Les quatre premières sont traditionnelles ; la Fête nationale est une commémoration moderne.","Note sur les dates","Les dates de la Journée de l’enfant varient selon les pays. Les dates lunaires changent chaque année grégorienne ; les congés suivent les annonces officielles.","La carte représente-t-elle un actif réel ?","Non. Le montant, le numéro de carte et le numéro chance sont générés localement et ne représentent ni solde, ni droit, ni rachat, ni rendement, ni transfert.","Peut-elle être échangée, retirée ou transférée automatiquement ?","Non. L’outil n’offre ni rachat, ni appariement, ni garde, ni connexion portefeuille, ni routage, ni transfert automatique.","Comment envoyer un cadeau réel ?","Le détenteur doit effectuer le transfert depuis un portefeuille officiel sur Solana Mainnet après avoir vérifié le mint, le réseau, le symbole, les décimales et l’adresse du destinataire. La page ne fournit pas d’étapes de transaction.","Quelles occasions sont prises en charge ?","Cinq dates internationales : femme, travail, enfant, paix et enfant mondial. Cinq fêtes chinoises : printemps, Qingming, bateaux-dragons, mi-automne et nationale. Noël, Nouvel An, anniversaires, remerciements et message personnalisé sont également inclus.","La page collecte-t-elle des données personnelles ?","Non. Les saisies restent dans la mémoire du navigateur et sont effacées au rechargement. La page n’utilise pas le réseau, ne collecte pas et n’envoie pas de données.","Comment créer plusieurs cartes à la fois ?","Saisissez un destinataire par ligne dans la section lot, choisissez l’actif, l’occasion, le montant et le style, puis générez. Copiez tout le texte ou exportez JSON/CSV. Les numéros de lot sont des identifiants locaux, non des droits en chaîne.","Avis de conformité et de risque","Cet outil de vœux hors ligne n’est pas un conseil en investissement, juridique, fiscal ou de conformité transfrontalière, ni une offre de financement, d’échange, de garde ou de rendement. La commercialisation de l’émission de jetons, de l’échange, du trading, de l’intermédiation ou de produits financiers connexes est interdite aux résidents de Chine continentale. La volatilité, les contrats intelligents, le phishing, les autorisations, la liquidité et les risques réglementaires peuvent entraîner des pertes.","Carte cadeau EACO : 10 questions fréquentes","Les explications ci-dessous concernent l’outil hors ligne et ne constituent pas un conseil en investissement, financement, rachat, garde ou rendement.","De","À","N° de carte","N° chance","Copier le texte","Copier l’image","Télécharger SVG","Imprimer / PDF","Carte numérique Solana","Que ce vœu traverse les distances et apporte chaleur, courage et croissance partagée.","ex. 100","Style du message","Chaleureux et complet","Formel et respectueux","Phrase courte","Choisir une occasion aléatoire","Cartes en lot et export","Saisissez un destinataire par ligne. Si vide, Ami 1, Ami 2, etc. sont créés. Les résultats restent dans la mémoire du navigateur ; pas de réseau, d’envoi ou de connexion portefeuille.","Liste des destinataires (un par ligne)","Nombre si la liste est vide","Message partagé (vide = vœu automatique)","Générer les cartes en lot","Copier tout le texte","Exporter JSON","Exporter CSV","Groupe","Fête","Date / note","Vœu dans la langue actuelle","Vœu en anglais","Aucune carte en lot pour l’instant.","Carte","International","Chinois","Autre","Tout le texte copié","JSON exporté","CSV exporté","Les langues sont choisies selon l’usage courant des locuteurs natifs et le nombre total d’utilisateurs, sans classement officiel. Certains noms de fêtes régionales sont conservés.","Copié","Image copiée ; sinon le SVG sera téléchargé.","Copiez manuellement :","Décimales","Les décimales suivent le mint en chaîne","Vœux sincères pour {name}.","Vœu dans la langue actuelle"],
+id:["Kartu hadiah digital multi-aset Solana","Kartu ucapan virtual offline · Tanpa koneksi dompet · Tanpa transaksi on-chain · Bukan transfer token nyata","Detail hadiah","Aset / token","Acara","Jumlah","Nama panggilan pengirim","Nama panggilan penerima","Pesan","🎁 Buat kartu acak","Cara mengirim offline","Pesan pribadi","Kirim teks atau tangkapan layar secara pribadi.","Undian komunitas","Publikasikan nomor kartu untuk undian ucapan.","Kartu hari raya","Sertakan nomor kartu dan ucapan pada kartu hari raya.","Ucapan acak","Pilih teman daring dan kirim ucapan hangat.","Hadiah langsung","Tampilkan halaman secara offline sebagai kenang-kenangan atau foto.","Bagikan tangkapan layar","Simpan tangkapan layar dan bagikan dengan konteks.","Aset dan verifikasi kontrak","Halaman ini hanya membuat kartu ucapan. Tidak menghubungkan dompet, tidak membaca saldo, dan tidak mengirim transaksi. Verifikasi alamat sebelum operasi nyata; nama dan simbol yang mirip bisa berasal dari kontrak berbeda.","Aset","Standar / catatan","Penjelajah","Pertanyaan umum","Kalender hari raya","Lima tanggal internasional umum","Hari Perempuan Internasional (8 Maret), Hari Buruh (1 Mei), Hari Anak (1 Juni), Hari Perdamaian Internasional (21 September), Hari Anak Sedunia (20 November). Ini pilihan ucapan umum, bukan peringkat resmi PBB.","Lima hari raya Tiongkok","Tahun Baru Imlek (hari pertama bulan lunar), Qingming, Festival Perahu Naga (hari kelima bulan lunar), Festival Pertengahan Musim Gugur (hari kelima belas bulan lunar), Hari Nasional (1 Oktober). Empat pertama adalah tradisional; Hari Nasional adalah peringatan modern.","Catatan tanggal","Tanggal Hari Anak berbeda di setiap negara. Tanggal lunar berubah setiap tahun Masehi; hari libur mengikuti pengumuman resmi.","Apakah kartu ini mewakili aset nyata?","Tidak. Jumlah, nomor kartu, dan nomor keberuntungan dibuat lokal dan tidak mewakili saldo, hak, penukaran, hasil, atau transfer.","Dapatkah kartu ditukar, ditarik, atau ditransfer otomatis?","Tidak. Alat ini tidak menyediakan penukaran, pencocokan, penyimpanan, koneksi dompet, perutean, atau transfer otomatis.","Bagaimana mengirim hadiah nyata?","Pemegang harus menyelesaikan transfer dari dompet resmi di Solana Mainnet setelah memverifikasi mint, jaringan, simbol, desimal, dan penerima. Halaman ini tidak menyediakan langkah transaksi.","Acara apa saja yang didukung?","Lima tanggal internasional: Perempuan, Buruh, Anak, Perdamaian, dan Anak Sedunia. Lima hari raya Tiongkok: Imlek, Qingming, Perahu Naga, Pertengahan Musim Gugur, dan Nasional. Natal, Tahun Baru, ulang tahun, terima kasih, dan pesan kustom juga tersedia.","Apakah halaman mengumpulkan data pribadi?","Tidak. Input tetap di memori browser dan hilang saat dimuat ulang. Halaman tidak menggunakan jaringan, tidak mengumpulkan data, dan tidak mengunggahnya.","Bagaimana membuat banyak kartu sekaligus?","Tulis satu penerima per baris di bagian batch, pilih aset, acara, jumlah, dan gaya, lalu buat. Salin seluruh teks atau ekspor JSON/CSV. Nomor batch hanya identitas lokal, bukan hak on-chain.","Peringatan kepatuhan dan risiko","Ini alat ucapan offline, bukan nasihat investasi, hukum, pajak, atau kepatuhan lintas batas, dan bukan penawaran pendanaan, pertukaran, penyimpanan, atau janji hasil. Pemasaran penerbitan token, pertukaran, perdagangan, perantara, atau produk keuangan terkait kepada penduduk Tiongkok daratan dilarang. Volatilitas, kontrak pintar, phishing, persetujuan, likuiditas, dan risiko regulasi dapat menyebabkan kerugian.","Kartu hadiah EACO: 10 pertanyaan umum","Penjelasan berikut untuk alat offline dan bukan nasihat investasi, pendanaan, penukaran, penyimpanan, atau hasil.","Dari","Untuk","Nomor kartu","Nomor keberuntungan","Salin teks","Salin gambar","Unduh SVG","Cetak / PDF","Kartu digital Solana","Semoga ucapan ini melintasi jarak dan membawa kehangatan, keberanian, serta pertumbuhan bersama.","mis. 100","Gaya pesan","Hangat dan lengkap","Formal dan hormat","Satu kalimat pendek","Pilih acara acak","Kartu batch dan ekspor","Tulis satu penerima per baris. Jika kosong, dibuat Teman 1, Teman 2, dan seterusnya. Hasil hanya ada di memori browser; tanpa jaringan, pengiriman, atau koneksi dompet.","Daftar penerima (satu per baris)","Jumlah jika daftar kosong","Pesan bersama (kosong = ucapan otomatis)","Buat kartu batch","Salin semua teks","Ekspor JSON","Ekspor CSV","Grup","Hari raya","Tanggal / catatan","Ucapan dalam bahasa saat ini","Ucapan dalam bahasa Inggris","Belum ada kartu batch.","Kartu","Internasional","Tiongkok","Lainnya","Semua teks disalin","JSON diekspor","CSV diekspor","Bahasa diurutkan berdasarkan jumlah penutur asli dan total pengguna menurut data Ethnologue 2025; bukan peringkat resmi. Bahasa Jepang ditambahkan untuk pasar Jepang. Beberapa nama acara regional juga dipertahankan.","Disalin","Gambar disalin; jika tidak didukung, SVG akan diunduh.","Salin secara manual:","Desimal","Desimal mengikuti mint on-chain","Ucapan tulus untuk {name}.","Ucapan dalam bahasa saat ini"]
+};
+Object.keys(UI_PACKS).forEach(code=>{I18N[code]={};UI_KEYS.forEach((k,i)=>{I18N[code][k]=UI_PACKS[code][i]})});
+const OCCASION_EXTRA={
+hi:[["अंतर्राष्ट्रीय महिला दिवस","हर महिला का सम्मान, दृश्यता और चुनाव, विकास व चमकने की शक्ति हो।"],["अंतर्राष्ट्रीय श्रम दिवस","हर ईमानदार प्रयास को नमस्कार; मेहनत को उचित पुरस्कार, गरिमा और गर्माहट मिले।"],["अंतर्राष्ट्रीय बाल दिवस","हर बच्चे को सुरक्षित बचपन, उज्ज्वल शिक्षा और सपने देखने का साहस मिले।"],["अंतर्राष्ट्रीय शांति दिवस","दुनिया में कम विवाद और अधिक समझ हो; शांति और सहयोग सीमाओं को पार करे।"],["विश्व बाल दिवस","बच्चों के अधिकार सुरक्षित हों; हर बच्चा प्यार, शिक्षा और कोमल व्यवहार पाए।"],["वसंत महोत्सव","नया साल, नई शुरुआत; परिवार में स्वास्थ्य, शांति और खुशी हो।"],["किंगमिंग","पूर्वजों को याद कर कृतज्ञता; वसंत की हवा शांति और स्मरण लाए।"],["ड्रैगन बोट महोत्सव","स्वास्थ्य, सामंजस्य और सौभाग्य आपके साथ हो।"],["मध्य शरद महोत्सव","पूर्ण चंद्रमा की तरह परिवार में मिलन, गर्माहट और खुशी हो।"],["राष्ट्रीय दिवस","देश समृद्ध हो और लोग शांति, खुशी व उज्ज्वल भविष्य पाएँ।"],["क्रिसमस","क्रिसमस की गर्माहट और तारे आपके और परिवार के हर दिन को रोशन करें।"],["नया साल","नया वर्ष पूर्ति, प्रगति और शांति लाए।"],["जन्मदिन","हर जन्मदिन स्वास्थ्य, खुशी और सुंदर आश्चर्य लाए।"],["धन्यवाद","विश्वास और साथ के लिए धन्यवाद; दया का चक्र चलता रहे।"],["कस्टम","यह आशीर्वाद दूरियाँ पार कर गर्माहट, साहस और साझा विकास लाए।"]],
+ar:[["اليوم الدولي للمرأة","تُحترم كل امرأة وتُرى، وتملك خيار النمو والقدرة على التألق."],["يوم العمال الدولي","نحيي كل جهد صادق؛ ليكن العمل بمكافأة عادلة وكرامة ودفء."],["يوم الطفل الدولي","ليحصل كل طفل على طفولة آمنة وتعليم مشرق وشجاعة للحلم."],["اليوم الدولي للسلام","ليقل النزاع ويزداد التفاهم؛ ولتعبُر السلام والتعاون الحدود."],["اليوم العالمي للطفل","تُحمى حقوق الطفل، ويُحب كل طفل ويُعلَّم ويُعامل بلطف."],["عيد الربيع","عام جديد ولم شمل؛ صحة وسلامة وفرح للعائلة."],["تشينغ مينغ","نتذكر الأجداد بامتنان؛ ليجلب الربيع السلام والذكرى."],["مهرجان قوارب التنين","ليجلب المهرجان الصحة والانسجام والحظ."],["منتصف الخريف","قمر مكتمل ولم شمل؛ فرح ودفء للعائلة."],["اليوم الوطني","ازدهار الوطن وسلامة الشعب وسعادته ومستقبل مشرق."],["عيد الميلاد","دفء عيد الميلاد ونجومه تضيء كل يوم لك ولعائلتك."],["رأس السنة","عام جديد يحقق الأمنيات والتقدم والسلام."],["عيد الميلاد","كل عيد ميلاد يجلب الصحة والفرح والمفاجآت الجميلة."],["شكرًا لك","شكرًا على الثقة والمرافقة؛ لتستمر اللطف في الدوران."],["مخصص","قد تعبر هذه التمنية المسافات وتجلب الدفء والشجاعة والنمو المشترك."]],
+pt:[["Dia Internacional da Mulher","Que toda mulher seja respeitada, vista e tenha escolha, crescimento e força para brilhar."],["Dia Internacional do Trabalho","Honramos cada esforço honesto; que o trabalho traga recompensa justa, dignidade e calor."],["Dia Internacional da Criança","Que cada criança tenha infância segura, educação brilhante e coragem para sonhar."],["Dia Internacional da Paz","Que haja menos conflito e mais compreensão; paz e cooperação além das fronteiras."],["Dia Mundial da Criança","Que os direitos das crianças sejam protegidos e cada criança seja amada, educada e tratada com carinho."],["Festival da Primavera","Ano novo, reencontro e saúde; que a paz e a prosperidade acompanhem sua família."],["Qingming","Lembre-se dos antepassados com gratidão; que a primavera traga paz e memória."],["Festival do Barco-Dragão","Que o festival traga saúde, harmonia e boa sorte."],["Festival do Meio do Outono","Lua cheia, família reunida e alegria duradoura."],["Dia Nacional","Que a pátria prospere e o povo tenha paz, felicidade e futuro brilhante."],["Natal","Que o calor e a luz do Natal iluminem cada dia seu e de sua família."],["Ano Novo","Que o novo ano traga realização, progresso e paz."],["Aniversário","Que cada aniversário traga saúde, alegria e surpresas belas."],["Obrigado","Obrigado pela confiança e companhia; que a gentileza continue circulando."],["Personalizado","Que esta bênção atravesse distâncias e traga calor, coragem e crescimento compartilhado."]],
+bn:[["আন্তর্জাতিক নারী দিবস","প্রতিটি নারী সম্মানিত ও দৃশ্যমান হোক, এবং পছন্দ, বিকাশ ও উজ্জ্বল হওয়ার শক্তি পাক।"],["আন্তর্জাতিক শ্রম দিবস","প্রতিটি সৎ পরিশ্রমকে সম্মান; কাজ যেন ন্যায্য পুরস্কার, মর্যাদা ও উষ্ণতা আনে।"],["আন্তর্জাতিক শিশু দিবস","প্রতিটি শিশুর নিরাপদ শৈশব, উজ্জ্বল শিক্ষা ও স্বপ্ন দেখার সাহস থাকুক।"],["আন্তর্জাতিক শান্তি দিবস","বিশ্বে কম বিবাদ ও বেশি বোঝাপড়া হোক; শান্তি ও সহযোগিতা সীমানা পার হোক।"],["বিশ্ব শিশু দিবস","শিশুদের অধিকার রক্ষিত হোক; প্রতিটি শিশু ভালোবাসা, শিক্ষা ও কোমল আচরণ পাক।"],["বসন্ত উৎসব","নতুন বছর, পারিবারিক মিলন; স্বাস্থ্য, শান্তি ও সুখ হোক।"],["কিংমিং","কৃতজ্ঞতায় পূর্বপুরুষদের স্মরণ; বসন্ত শান্তি ও স্মৃতি আনুক।"],["ড্রাগন বোট উৎসব","স্বাস্থ্য, সম্প্রীতি ও সৌভাগ্য আপনার সাথে থাকুক।"],["মধ্য শরৎ উৎসব","পূর্ণ চাঁদের মতো পরিবারে মিলন, উষ্ণতা ও আনন্দ হোক।"],["জাতীয় দিবস","দেশ সমৃদ্ধ হোক এবং জনগণ শান্তি, সুখ ও উজ্জ্বল ভবিষ্যৎ পাক।"],["ক্রিসমাস","ক্রিসমাসের উষ্ণতা ও তারা আপনার ও পরিবারের প্রতিটি দিন আলোকিত করুক।"],["নববর্ষ","নতুন বছর পূর্তি, অগ্রগতি ও শান্তি আনুক।"],["জন্মদিন","প্রতিটি জন্মদিন স্বাস্থ্য, আনন্দ ও সুন্দর বিস্ময় আনুক।"],["ধন্যবাদ","বিশ্বাস ও সঙ্গের জন্য ধন্যবাদ; দয়ার চক্র চলতে থাকুক।"],["কাস্টম","এই আশীর্বাদ দূরত্ব পার করে উষ্ণতা, সাহস ও ভাগাভাগি বৃদ্ধি আনুক।"]],
+id:[["Hari Perempuan Internasional","Semoga setiap perempuan dihormati, dilihat, dan memiliki kekuatan untuk memilih, tumbuh, dan bersinar."],["Hari Buruh Internasional","Hormat untuk setiap usaha jujur; semoga kerja mendapat imbalan adil, martabat, dan kehangatan."],["Hari Anak Internasional","Semoga setiap anak memiliki masa kecil yang aman, pendidikan yang cerah, dan keberanian untuk bermimpi."],["Hari Perdamaian Internasional","Semoga lebih sedikit konflik dan lebih banyak pengertian; perdamaian dan kerja sama melintasi batas."],["Hari Anak Sedunia","Semoga hak anak terlindungi dan setiap anak menerima cinta, pendidikan, serta perlakuan lembut."],["Tahun Baru Imlek","Tahun baru dan pertemuan keluarga; semoga kesehatan, kedamaian, dan kebahagiaan menyertai keluarga."],["Qingming","Mengenang leluhur dengan rasa syukur; semoga musim semi membawa kedamaian dan kenangan."],["Festival Perahu Naga","Semoga festival membawa kesehatan, keharmonisan, dan keberuntungan."],["Festival Pertengahan Musim Gugur","Bulan purnama dan keluarga berkumpul; semoga kehangatan dan kebahagiaan abadi."],["Hari Nasional","Semoga negara makmur dan rakyat hidup damai, bahagia, serta memiliki masa depan cerah."],["Natal","Semoga kehangatan dan bintang Natal menerangi setiap hari Anda dan keluarga."],["Tahun Baru","Semoga tahun baru membawa pencapaian, kemajuan, dan kedamaian."],["Ulang tahun","Semoga setiap ulang tahun membawa kesehatan, kebahagiaan, dan kejutan indah."],["Terima kasih","Terima kasih atas kepercayaan dan kebersamaan; semoga kebaikan terus berputar."],["Kustom","Semoga ucapan ini melintasi jarak dan membawa kehangatan, keberanian, serta pertumbuhan bersama."]],
+es:[["Día Internacional de la Mujer","Que cada mujer sea respetada, vista y tenga fuerza para elegir, crecer y brillar."],["Día Internacional del Trabajo","Honramos cada esfuerzo honesto; que el trabajo traiga recompensa justa, dignidad y calidez."],["Día Internacional del Niño","Que cada niño tenga una infancia segura, educación luminosa y valor para soñar."],["Día Internacional de la Paz","Que haya menos conflictos y más comprensión; la paz y la cooperación crucen fronteras."],["Día Mundial del Niño","Que los derechos de la infancia estén protegidos y cada niño reciba amor, educación y trato amable."],["Año Nuevo Chino","Año nuevo y reencuentro familiar; que la salud, la paz y la felicidad acompañen a su familia."],["Qingming","Recordamos a los antepasados con gratitud; que la primavera traiga paz y memoria."],["Festival del Barco Dragón","Que el festival traiga salud, armonía y buena suerte."],["Festival del Medio Otoño","Luna llena y familia reunida; que la calidez y la alegría duren para siempre."],["Día Nacional","Que el país prospere y el pueblo viva en paz, felicidad y con un futuro brillante."],["Navidad","Que la calidez y las estrellas de Navidad iluminen cada día suyo y de su familia."],["Año Nuevo","Que el nuevo año traiga logros, progreso y paz."],["Cumpleaños","Que cada cumpleaños traiga salud, alegría y sorpresas hermosas."],["Gracias","Gracias por la confianza y la compañía; que la bondad siga circulando."],["Personalizado","Que este deseo cruce distancias y traiga calidez, coraje y crecimiento compartido."]],
+ru:[["Международный женский день","Пусть каждая женщина будет уважаема, замечена и получит силу выбирать, расти и сиять."],["Международный день труда","Слава каждому честному труду; пусть работа приносит справедливую награду, достоинство и тепло."],["Международный день защиты детей","Пусть у каждого ребёнка будет безопасное детство, светлое образование и смелость мечтать."],["Международный день мира","Пусть конфликтов станет меньше, а понимания больше; мир и сотрудничество преодолеют границы."],["Всемирный день ребёнка","Пусть права детей защищаются, а каждый ребёнок получает любовь, образование и бережное отношение."],["Китайский Новый год","Новый год и семейная встреча; пусть здоровье, мир и счастье будут с вашей семьёй."],["Цинмин","Помним предков с благодарностью; пусть весна принесёт покой и память."],["Праздник драконьих лодок","Пусть праздник принесёт здоровье, гармонию и удачу."],["Праздник середины осени","Полная луна и воссоединение семьи; пусть тепло и радость будут долгими."],["День национального образования","Пусть страна процветает, а народ живёт в мире, счастье и светлом будущем."],["Рождество","Пусть рождественское тепло и звёзды освещают каждый день вас и вашей семьи."],["Новый год","Пусть новый год принесёт достижения, прогресс и мир."],["День рождения","Пусть каждый день рождения приносит здоровье, радость и прекрасные сюрпризы."],["Спасибо","Спасибо за доверие и сопровождение; пусть доброта продолжает циркулировать."],["Свой текст","Пусть это пожелание преодолеет расстояния и принесёт тепло, смелость и совместный рост."]],
+ja:[["国際女性デー","すべての女性が尊重され、見守られ、選び、成長し、輝く力を持てますように。"],["国際労働者の日","誠実な努力に敬意を。仕事が正当な報酬、尊厳、温かさをもたらしますように。"],["国際児童デー","すべての子どもが安全な幼年期、明るい教育、夢を追う勇気を持てますように。"],["国際平和デー","争いが減り、理解が深まり、平和と協力が国境を越えて広がりますように。"],["世界子どもの日","子どもの権利が守られ、愛と教育と優しい扱いを受けられますように。"],["春節","新しい年と家族の再会。健康、平和、幸せが家族に寄り添いますように。"],["清明節","祖先を感謝の気持ちで偲び、春が平和と記憶を運びますように。"],["端午の節句","健康、調和、幸運が訪れますように。"],["中秋節","満月と家族の団欒。温かさと喜びが長く続きますように。"],["国慶節","国が繁栄し、人々が平和で幸せな明るい未来を歩めますように。"],["クリスマス","クリスマスの温かさと星が、あなたと家族の毎日を照らしますように。"],["元旦","新しい年が成果、進歩、平和をもたらしますように。"],["誕生日","毎年の誕生日が健康、喜び、美しい驚きをもたらしますように。"],["ありがとう","信頼と同行に感謝。善意が巡り続けますように。"],["カスタム","この祝福が距離を越え、温かさ、勇気、共通の成長をもたらしますように。"]],
+fr:[["Journée internationale des femmes","Que chaque femme soit respectée, vue et dispose de la force de choisir, grandir et briller."],["Fête du travail","Honorons chaque effort sincère ; que le travail apporte une récompense juste, la dignité et la chaleur."],["Journée internationale des enfants","Que chaque enfant ait une enfance sûre, une éducation lumineuse et le courage de rêver."],["Journée internationale de la paix","Qu’il y ait moins de conflits et plus de compréhension ; que la paix et la coopération franchissent les frontières."],["Journée mondiale de l’enfant","Que les droits des enfants soient protégés et que chacun reçoive amour, éducation et bienveillance."],["Nouvel An chinois","Nouvelle année et retrouvailles familiales ; que santé, paix et bonheur accompagnent votre famille."],["Qingming","Nous nous souvenons des ancêtres avec gratitude ; que le printemps apporte paix et mémoire."],["Fête des bateaux-dragons","Que la fête apporte santé, harmonie et bonne chance."],["Fête de la lune","Lune pleine et famille réunie ; que chaleur et joie durent toujours."],["Fête nationale","Que le pays prospère et que le peuple vive en paix, dans le bonheur et un avenir lumineux."],["Noël","Que la chaleur et les étoiles de Noël illuminent chaque jour de vous et de votre famille."],["Nouvel An","Que la nouvelle année apporte réalisations, progrès et paix."],["Anniversaire","Que chaque anniversaire apporte santé, joie et belles surprises."],["Merci","Merci pour la confiance et la compagnie ; que la gentillesse continue de circuler."],["Personnalisé","Que ce vœu traverse les distances et apporte chaleur, courage et croissance partagée."]]
+};
+Object.entries(OCCASION_EXTRA).forEach(([lang,rows])=>{rows.forEach((r,i)=>{const o=OCCASIONS[i];o[lang]=r[0];o["wish"+lang.charAt(0).toUpperCase()+lang.slice(1)]=r[1]})});
+const DATE_I18N={
+"农历正月初一":{en:"Lunar Jan 1",es:"1er día del mes lunar",hi:"चंद्र वर्ष का पहला दिन",ar:"أول يوم من الشهر القمري",pt:"1º dia do mês lunar",bn:"চন্দ্র মাসের প্রথম দিন",ru:"1-й день лунного месяца",ja:"旧暦正月初一",fr:"1er jour du mois lunaire",id:"Hari pertama bulan lunar"},
+"农历清明当日":{en:"Qingming day",es:"Día de Qingming",hi:"किंगमिंग दिवस",ar:"يوم تشينغ مينغ",pt:"Dia de Qingming",bn:"কিংমিং দিবস",ru:"День Цинмин",ja:"清明の日",fr:"Jour de Qingming",id:"Hari Qingming"},
+"农历五月初五":{en:"Lunar May 5",es:"5º día del 5º mes lunar",hi:"चंद्र पाँचवाँ दिन",ar:"خامس يوم من الشهر القمري الخامس",pt:"5º dia do 5º mês lunar",bn:"চন্দ্র পঞ্চম দিন",ru:"5-й день 5-го лунного месяца",ja:"旧暦五月初五",fr:"5e jour du 5e mois lunaire",id:"Hari kelima bulan lunar kelima"},
+"农历八月十五":{en:"Lunar Aug 15",es:"15º día del 8º mes lunar",hi:"चंद्र पंद्रहवाँ दिन",ar:"خامس عشر يومًا من الشهر القمري الثامن",pt:"15º dia do 8º mês lunar",bn:"চন্দ্র পঞ্চদশ দিন",ru:"15-й день 8-го лунного месяца",ja:"旧暦八月十五",fr:"15e jour du 8e mois lunaire",id:"Hari kelima belas bulan lunar kedelapan"},
+"10月1日":{en:"Oct 1",es:"1 oct",hi:"1 अक्टूबर",ar:"1 أكتوبر",pt:"1 out",bn:"১ অক্টোবর",ru:"1 октября",ja:"10月1日",fr:"1er oct.",id:"1 Okt"},
+"12月25日":{en:"Dec 25",es:"25 dic",hi:"25 दिसंबर",ar:"25 ديسمبر",pt:"25 dez",bn:"২৫ ডিসেম্বর",ru:"25 декабря",ja:"12月25日",fr:"25 déc.",id:"25 Des"},
+"1月1日":{en:"Jan 1",es:"1 ene",hi:"1 जनवरी",ar:"1 يناير",pt:"1 jan",bn:"১ জানুয়ারি",ru:"1 января",ja:"1月1日",fr:"1er janv.",id:"1 Jan"}
+};
+const EACO_FAQ_EXTRA={
+es:[["¿La tarjeta EACO es un token real?","No. Es una tarjeta de felicitación sin conexión; el importe, el número y el número de la suerte no representan saldos, propiedad, derechos de canje o ingresos."],["¿Cuál es la información del contrato EACO?","EACO es un SPL Token clásico de Solana con mint DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH. Verifica el contrato, símbolo, decimales y fuentes oficiales antes de operar."],["¿En qué se diferencian eCNH y EACO?","EACO es SPL clásico; eCNH es SPL Token-2022 con mint 7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5. Puede incluir comisiones, extensiones o hooks."],["¿Generar la tarjeta conecta la billetera o envía una transferencia?","No. No conecta billeteras, no lee saldos, no solicita firmas, no transmite transacciones ni transfiere EACO, eCNH, SOL u otros activos."],["¿Cómo enviar EACO de verdad?","El titular envía manualmente desde una billetera oficial tras verificar red, mint, dirección, decimales y comisiones. La página no transfiere, custodia ni canjea."],["¿Puede canjearse por efectivo, USDT u otros activos?","No. No hay canje, recompra, retiro, staking, rendimiento, dividendo ni pago. Las promesas de canje garantizado o rendimiento fijo deben verificarse y considerarse de alto riesgo."],["¿Qué comisiones puede haber?","Las transferencias de Solana suelen requerir comisiones de red; algunas cuentas pueden implicar renta, creación de cuenta, comisiones de transferencia u otros costos. Se simulan en la billetera."],["¿Puede usarse para crowdfunding o promesas de rendimiento?","No. La tarjeta no es certificado de financiación, inversión, deuda, rendimiento ni herramienta de recaudación. No se dirige marketing de tokens a residentes de China continental; la legislación local aplica en otros lugares."],["¿Cómo funcionan las fiestas y los lotes?","Elige mujeres, trabajo, niños, paz, mundo infantil, primavera, Qingming, dragón, medio otoño, nacional, Navidad, Año Nuevo y más. Los lotes exportan JSON/CSV; los números son locales."],["¿Recopila datos y cómo evitar estafas?","Las entradas permanecen en memoria y se borran al recargar. No compartas frases semilla, claves privadas, aprobaciones ni depósitos; verifica enlaces por el sitio oficial y el contrato."]],
+hi:[["क्या EACO कार्ड वास्तविक टोकन है?","नहीं। यह ऑफ़लाइन शुभकामना कार्ड है; राशि, नंबर और लकी नंबर बैलेंस, स्वामित्व, रिडेम्प्शन या आय का प्रतिनिधित्व नहीं करते।"],["EACO अनुबंध की जानकारी क्या है?","EACO सोलाना का क्लासिक SPL Token है, मिंट DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH। ऑपरेशन से पहले मिंट, प्रतीक, दशमलव और आधिकारिक स्रोत जाँचें।"],["eCNH और EACO में क्या अंतर है?","EACO क्लासिक SPL है; eCNH SPL Token-2022 है, मिंट 7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5। इसमें ट्रांसफर फीस, एक्सटेंशन या हुक हो सकते हैं।"],["क्या कार्ड बनाते समय वॉलेट जुड़ता है या ट्रांसफर होता है?","नहीं। यह वॉलेट नहीं जोड़ता, बैलेंस नहीं पढ़ता, हस्ताक्षर नहीं माँगता, लेनदेन प्रसारित नहीं करता और EACO, eCNH, SOL या अन्य एसेट नहीं भेजता।"],["EACO वास्तव में कैसे भेजें?","धारक आधिकारिक वॉलेट से नेटवर्क, मिंट, पता, दशमलव और शुल्क जाँचकर मैनुअल भेजता है। यह पृष्ठ ट्रांसफर, कस्टडी या रिडेम्प्शन नहीं करता।"],["क्या इसे नकद, USDT या अन्य एसेट से बदला जा सकता है?","नहीं। रिडेम्प्शन, बायबैक, निकासी, स्टेकिंग, आय, लाभांश या भुगतान नहीं है। गारंटीड रिडेम्प्शन या निश्चित आय के दावे उच्च जोखिम हैं।"],["वास्तविक ट्रांसफर में कौन-से शुल्क हो सकते हैं?","सोलाना ट्रांसफर में नेटवर्क फीस लगती है; कुछ खातों में रेंट, खाता निर्माण, ट्रांसफर फीस या अन्य लागत हो सकती है। वॉलेट सिमुलेशन देखें।"],["क्या इसे क्राउडफंडिंग या आय वादे के लिए उपयोग कर सकते हैं?","नहीं। यह फंडरेज़िंग, निवेश, ऋण, आय प्रमाण या संग्रह उपकरण नहीं है। मुख्य भूमि चीन के निवासियों को टोकन मार्केटिंग नहीं करनी चाहिए; अन्य क्षेत्रों में स्थानीय कानून लागू है।"],["त्योहार और बैच कैसे काम करते हैं?","महिला, श्रम, बाल, शांति, विश्व बाल, वसंत, किंगमिंग, ड्रैगन, मध्य शरद, राष्ट्रीय, क्रिसमस, नया साल आदि चुनें। बैच JSON/CSV निर्यात करता है; नंबर स्थानीय हैं।"],["क्या डेटा संग्रह होता है और धोखे से कैसे बचें?","इनपुट मेमोरी में रहते हैं और रिफ्रेश पर मिटते हैं। सीड फ्रेज, प्राइवेट की, वॉलेट अनुमोदन या जमा शुल्क न दें; आधिकारिक साइट और अनुबंध से लिंक जाँचें।"]],
+ar:[["هل بطاقة EACO رمز حقيقي؟","لا. هي بطاقة تهنئة دون اتصال؛ المبلغ والرقم ورقم الحظ لا تمثل أرصدة أو ملكية أو استردادًا أو عائدًا."],["ما معلومات عقد EACO؟","EACO هو SPL Token كلاسيكي على Solana، والعقد DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH. تحقق من العقد والرمز والكسور والمصادر الرسمية قبل أي عملية."],["ما الفرق بين eCNH وEACO؟","EACO هو SPL كلاسيكي، بينما eCNH هو SPL Token-2022 بعقد 7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5. قد يشمل رسوم تحويل أو امتدادات أو hooks."],["هل يربط إنشاء البطاقة المحفظة أو يرسل تحويلًا؟","لا. لا يربط محفظة، ولا يقرأ رصيدًا، ولا يطلب توقيعًا، ولا يبث معاملة، ولا ينقل EACO أو eCNH أو SOL أو غيرها."],["كيف أرسل EACO فعليًا؟","يرسل المالك يدويًا من محفظة رسمية بعد التحقق من الشبكة والعقد والعنوان والكسور والرسوم. لا توفر الصفحة نقلًا أو حفظًا أو استردادًا."],["هل يمكن استبدالها نقدًا أو USDT؟","لا. لا يوجد استرداد أو إعادة شراء أو سحب أو تخزين أو عائد أو توزيع أو دفع. ادعاءات الاسترداد المضمون أو العائد الثابت عالية المخاطر."],["ما الرسوم المحتملة؟","تتطلب تحويلات Solana رسوم شبكة، وقد تشمل بعض الحسابات إيجارًا أو إنشاء حساب أو رسوم تحويل أو تكاليف أخرى. راجع محاكاة المحفظة."],["هل يمكن استخدامها للتمويل الجماعي أو وعود العائد؟","لا. ليست شهادة تمويل أو استثمار أو دين أو عائد أو أداة جمع. لا يُوجه تسويق الرموز لسكان الصين البر الرئيسي؛ وتطبق القوانين المحلية في المناطق الأخرى."],["كيف تعمل المناسبات والدفعات؟","اختر المرأة والعمال والطفل والسلام والطفل العالمي والربيع وتشينغ مينغ والتنين ومنتصف الخريف والوطني وعيد الميلاد ورأس السنة. تصدّر الدفعات JSON/CSV؛ الأرقام محلية."],["هل تُجمع البيانات وكيف نحمي من الاحتيال؟","تبقى المدخلات في الذاكرة وتُمسح عند التحديث. لا تشارك عبارات الاسترداد أو المفاتيح الخاصة أو الموافقات أو رسوم الوديعة؛ تحقق من الروابط عبر الموقع الرسمي والعقد."]],
+pt:[["O cartão EACO é um token real?","Não. É um cartão de felicitação offline; valor, número e número da sorte não representam saldo, propriedade, resgate ou rendimento."],["Qual é o contrato da EACO?","EACO é um SPL Token clássico da Solana com mint DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH. Verifique mint, símbolo, decimais e fontes oficiais antes de operar."],["Qual a diferença entre eCNH e EACO?","EACO é SPL clássico; eCNH é SPL Token-2022 com mint 7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5. Pode ter taxas de transferência, extensões ou hooks."],["Gerar o cartão conecta a carteira ou envia transferência?","Não. Não conecta carteira, não lê saldo, não solicita assinatura, não transmite transação e não transfere EACO, eCNH, SOL ou outros ativos."],["Como enviar EACO de verdade?","O titular envia manualmente de uma carteira oficial após verificar rede, mint, endereço, decimais e taxas. A página não transfere, custodia ou resgata."],["Pode ser resgatado por dinheiro, USDT ou outros ativos?","Não. Não há resgate, recompra, saque, staking, rendimento, dividendo ou pagamento. Promessas de resgate garantido ou retorno fixo são de alto risco."],["Quais taxas podem ocorrer?","Transferências Solana geralmente têm taxa de rede; algumas contas podem ter aluguel, criação de conta, taxa de transferência ou outros custos. Veja a simulação da carteira."],["Pode ser usado para crowdfunding ou promessas de retorno?","Não. Não é certificado de financiamento, investimento, dívida, rendimento ou ferramenta de arrecadação. Não se deve comercializar tokens para residentes da China continental; leis locais se aplicam."],["Como funcionam festas e lotes?","Escolha Mulher, Trabalho, Criança, Paz, Criança Mundial, Primavera, Qingming, Barco-Dragão, Meio do Outono, Nacional, Natal e Ano Novo. Lotes exportam JSON/CSV; números são locais."],["A página coleta dados e como evitar golpes?","As entradas ficam na memória e são apagadas ao atualizar. Não compartilhe frases-semente, chaves privadas, aprovações ou depósitos; verifique links pelo site oficial e contrato."]],
+bn:[["EACO কার্ড কি বাস্তব টোকেন?","না। এটি অফলাইন শুভেচ্ছা কার্ড; পরিমাণ, নম্বর ও লাকি নম্বর ব্যালেন্স, মালিকানা, রিডেম্পশন বা আয়ের প্রতিনিধিত্ব করে না।"],["EACO চুক্তির তথ্য কী?","EACO সোলানার ক্লাসিক SPL Token, মিন্ট DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH। অপারেশনের আগে মিন্ট, প্রতীক, দশমিক ও অফিসিয়াল উৎস যাচাই করুন।"],["eCNH ও EACO-এর পার্থক্য কী?","EACO ক্লাসিক SPL; eCNH SPL Token-2022, মিন্ট 7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5। এতে ট্রান্সফার ফি, এক্সটেনশন বা হুক থাকতে পারে।"],["কার্ড তৈরি করলে কি ওয়ালেট সংযোগ বা স্থানান্তর হয়?","না। এটি ওয়ালেট সংযোগ করে না, ব্যালেন্স পড়ে না, স্বাক্ষর চায় না, লেনদেন প্রচার করে না এবং EACO, eCNH, SOL বা অন্য সম্পদ স্থানান্তর করে না।"],["EACO বাস্তবে কীভাবে পাঠাবেন?","ধারক অফিসিয়াল ওয়ালেট থেকে নেটওয়ার্ক, মিন্ট, ঠিকানা, দশমিক ও ফি যাচাই করে ম্যানুয়ালি পাঠান। পৃষ্ঠাটি স্থানান্তর, কাস্টডি বা রিডেম্পশন করে না।"],["এটি কি নগদ, USDT বা অন্য সম্পদে রিডিম করা যায়?","না। রিডেম্পশন, বাইব্যাক, উত্তোলন, স্টেকিং, আয়, লভ্যাংশ বা পেমেন্ট নেই। গ্যারান্টিড রিডেম্পশন বা নিশ্চিত আয়ের দাবি উচ্চ ঝুঁকি।"],["কী ফি হতে পারে?","সোলানা স্থানান্তরে সাধারণত নেটওয়ার্ক ফি লাগে; কিছু অ্যাকাউন্টে রেন্ট, অ্যাকাউন্ট তৈরি, ট্রান্সফার ফি বা অন্য খরচ হতে পারে। ওয়ালেট সিমুলেশন দেখুন।"],["এটি কি ক্রাউডফান্ডিং বা আয়ের প্রতিশ্রুতির জন্য ব্যবহার করা যায়?","না। এটি অর্থ সংগ্রহ, বিনিয়োগ, ঋণ, আয় প্রমাণ বা সংগ্রহের সরঞ্জাম নয়। মূল ভূখণ্ড চীনের বাসিন্দাদের কাছে টোকেন বিপণন করা যাবে না; অন্যত্র স্থানীয় আইন প্রযোজ্য।"],["উৎসব ও ব্যাচ কীভাবে কাজ করে?","নারী, শ্রম, শিশু, শান্তি, বিশ্ব শিশু, বসন্ত, কিংমিং, ড্রাগন বোট, মধ্য শরৎ, জাতীয়, ক্রিসমাস, নববর্ষ ইত্যাদি চুনুন। ব্যাচ JSON/CSV এক্সপোর্ট করে; নম্বর স্থানীয়।"],["ডেটা সংগ্রহ হয় কি এবং কীভাবে প্রতারণা রোধ করব?","ইনপুট মেমোরিতে থাকে ও রিফ্রেশে মুছে যায়। সিড ফ্রেজ, প্রাইভেট কি, ওয়ালেট অনুমোদন বা জমা ফি দেবেন না; অফিসিয়াল সাইট ও চুক্তি থেকে লিংক যাচাই করুন।"]],
+ru:[["Является ли карта EACO реальным токеном?","Нет. Это офлайн-открытка; сумма, номер и счастливый номер не представляют балансы, право собственности, выкуп или доход."],["Какая информация о контракте EACO?","EACO — классический SPL Token Solana, минт DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH. Перед операцией проверьте минт, символ, десятичные знаки и официальные источники."],["Чем eCNH отличается от EACO?","EACO — классический SPL, а eCNH — SPL Token-2022 с минтом 7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5. Могут быть комиссии, расширения и хуки."],["Подключается ли кошелек или отправляется перевод при создании?","Нет. Страница не подключает кошелек, не читает баланс, не запрашивает подпись, не транслирует транзакцию и не переводит EACO, eCNH, SOL или другие активы."],["Как реально отправить EACO?","Владелец вручную отправляет из официального кошелька после проверки сети, минта, адреса, десятичных знаков и комиссий. Страница не переводит, не хранит и не выкупает."],["Можно ли обменять на наличные, USDT или другие активы?","Нет. Нет выкупа, обратного выкупа, вывода, стейкинга, дохода, дивидендов или платежа. Обещания гарантированного выкупа или фиксированного дохода высокорискованны."],["Какие комиссии возможны?","Переводы Solana обычно требуют сетевой комиссии; для некоторых счетов возможны аренда, создание счета, комиссия за перевод и другие расходы. Проверьте симуляцию кошелька."],["Можно ли использовать для краудфандинга или обещаний дохода?","Нет. Это не сертификат финансирования, инвестиции, долга, дохода и не инструмент сбора. Не продавайте токены жителям материкового Китая; в других регионах действует местное право."],["Как работают праздники и пакеты?","Выберите женщин, труд, детей, мир, всемирного ребенка, весну, Цинмин, драконьи лодки, середину осени, национальный день, Рождество, Новый год и др. Пакеты экспортируют JSON/CSV; номера локальные."],["Собираются ли данные и как избежать мошенничества?","Ввод остается в памяти и очищается при обновлении. Не передавайте сид-фразы, приватные ключи, разрешения или депозиты; проверяйте ссылки через официальный сайт и контракт."]],
+ja:[["EACOカードは実際のトークンですか？","いいえ。オフラインの祝福カードであり、金額・番号・ラッキー番号は残高、所有権、償還権、収益を表しません。"],["EACOの契約情報は？","EACOはSolanaのクラシックSPL Tokenで、mintはDqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRHです。操作前にmint、記号、小数位、公式情報を確認してください。"],["eCNHとEACOの違いは？","EACOはクラシックSPL、eCNHはSPL Token-2022でmintは7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5です。転送手数料、拡張、hookがある場合があります。"],["生成時にウォレット接続や送付はありますか？","ありません。ウォレット接続、残高読取、署名要求、トランザクション送信、EACO/eCNH/SOL等の自動送付は行いません。"],["EACOを実際に贈る方法は？","保有者が公式ウォレットから、ネットワーク・mint・受取先・小数位・手数料を確認して手動で送付します。本ページは送付・保管・償還を行いません。"],["現金、USDT等に換金できますか？","できません。償還、買戻し、出金、ステーキング、収益、配当、支払いはありません。保証償還や固定収益の主張は高リスクです。"],["どの手数料がかかりますか？","Solanaの送付には通常ネットワーク手数料が必要で、アカウントレント、作成費、転送手数料等が発生する場合があります。ウォレットのシミュレーションを確認してください。"],["クラウドファンディングや収益保証に使えますか？","いいえ。資金調達証券、投資、債権、収益証明、募集ツールではありません。中国本土の居住者へのトークン販売はできず、他地域では現地法が適用されます。"],["祝日とバッチはどう使いますか？","女性、労働、児童、平和、世界子ども、春節、清明、端午、中秋、国慶、クリスマス、元旦等を選べます。JSON/CSV出力が可能で、番号はローカルです。"],["情報収集と詐欺対策は？","入力はメモリにのみ残り更新で消えます。シードフレーズ、秘密鍵、承認、保証金を渡さず、公式サイトと契約でリンクを確認してください。"]],
+fr:[["La carte EACO est-elle un vrai jeton ?","Non. C’est une carte de vœux hors ligne ; le montant, le numéro et le numéro chance ne représentent ni solde, ni propriété, ni rachat, ni revenu."],["Quelle est l’information du contrat EACO ?","EACO est un SPL Token classique de Solana, mint DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH. Vérifiez mint, symbole, décimales et sources officielles avant toute opération."],["Quelle différence entre eCNH et EACO ?","EACO est un SPL classique ; eCNH est un SPL Token-2022, mint 7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5. Il peut inclure frais, extensions ou hooks."],["La génération connecte-t-elle un portefeuille ou envoie-t-elle un transfert ?","Non. Elle ne connecte pas de portefeuille, ne lit pas de solde, ne demande pas de signature, ne diffuse pas de transaction et ne transfère pas EACO, eCNH, SOL ou autre actif."],["Comment envoyer réellement EACO ?","Le détenteur envoie manuellement depuis un portefeuille officiel après vérification du réseau, du mint, de l’adresse, des décimales et des frais. La page ne transfère, ne garde ni ne rachète."],["Peut-on l’échanger contre des espèces, USDT ou autres actifs ?","Non. Il n’y a ni rachat, ni rachat forcé, ni retrait, ni staking, ni rendement, ni dividende, ni paiement. Les promesses de rachat garanti ou de rendement fixe sont à haut risque."],["Quels frais peuvent s’appliquer ?","Les transferts Solana nécessitent généralement des frais de réseau ; certains comptes peuvent impliquer loyer, création, frais de transfert ou autres coûts. Vérifiez la simulation du portefeuille."],["Peut-on l’utiliser pour du financement participatif ou des promesses de rendement ?","Non. Ce n’est pas un certificat de financement, d’investissement, de dette, de rendement ni un outil de collecte. Le marketing de jetons est interdit aux résidents de Chine continentale ; le droit local s’applique ailleurs."],["Comment fonctionnent les fêtes et les lots ?","Choisissez femme, travail, enfant, paix, enfant mondial, printemps, Qingming, bateaux-dragons, mi-automne, national, Noël, Nouvel An, etc. Les lots exportent JSON/CSV ; les numéros sont locaux."],["Les données sont-elles collectées et comment éviter les arnaques ?","Les saisies restent en mémoire et sont effacées au rechargement. Ne partagez pas phrase de récupération, clé privée, approbation ou dépôt ; vérifiez les liens via le site officiel et le contrat."]],
+id:[["Apakah kartu EACO adalah token nyata?","Bukan. Ini kartu ucapan offline; jumlah, nomor, dan nomor keberuntungan tidak mewakili saldo, kepemilikan, hak penukaran, atau pendapatan."],["Apa informasi kontrak EACO?","EACO adalah SPL Token klasik Solana dengan mint DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH. Verifikasi kontrak, simbol, desimal, dan sumber resmi sebelum operasi."],["Apa perbedaan eCNH dan EACO?","EACO adalah SPL klasik; eCNH adalah SPL Token-2022 dengan mint 7GQnqthWKa5v2GqXYWhmgWZY5mCRrniwK3Xuinm9GKw5. eCNH dapat memiliki biaya transfer, ekstensi, atau hook."],["Apakah membuat kartu menghubungkan dompet atau mengirim transfer?","Tidak. Tidak menghubungkan dompet, membaca saldo, meminta tanda tangan, menyiarkan transaksi, atau mentransfer EACO, eCNH, SOL, maupun aset lain."],["Bagaimana mengirim EACO secara nyata?","Pemegang mengirim manual dari dompet resmi setelah memverifikasi jaringan, mint, alamat, desimal, dan biaya. Halaman tidak melakukan transfer, penyimpanan, atau penukaran."],["Dapatkah ditukar dengan uang tunai, USDT, atau aset lain?","Tidak. Tidak ada penukaran, pembelian kembali, penarikan, staking, hasil, dividen, atau pembayaran. Janji penukaran terjamin atau hasil tetap berisiko tinggi."],["Biaya apa yang mungkin muncul?","Transfer Solana biasanya memerlukan biaya jaringan; beberapa akun dapat memerlukan sewa, pembuatan akun, biaya transfer, atau biaya lain. Periksa simulasi di dompet."],["Dapatkah digunakan untuk crowdfunding atau janji hasil?","Tidak. Kartu ini bukan sertifikat pendanaan, investasi, utang, hasil, atau alat penggalangan dana. Pemasaran token kepada penduduk Tiongkok daratan tidak boleh dilakukan; hukum lokal berlaku di wilayah lain."],["Bagaimana cara kerja acara dan batch?","Pilih Perempuan, Buruh, Anak, Perdamaian, Anak Sedunia, Imlek, Qingming, Perahu Naga, Pertengahan Musim Gugur, Nasional, Natal, Tahun Baru, dan lainnya. Batch mengekspor JSON/CSV; nomor bersifat lokal."],["Apakah data dikumpulkan dan bagaimana menghindari penipuan?","Input tetap di memori dan dihapus saat dimuat ulang. Jangan bagikan frasa pemulihan, kunci privat, persetujuan, atau setoran; verifikasi tautan melalui situs resmi dan kontrak."]]
+};
+const LANG_META=[["zh","华语","ltr"],["en","English","ltr"],["es","Español","ltr"],["hi","हिन्दी","ltr"],["ar","العربية","rtl"],["pt","Português","ltr"],["bn","বাংলা","ltr"],["ru","Русский","ltr"],["id","Bahasa Indonesia","ltr"],["ja","日本語","ltr"],["fr","Français","ltr"]];
+const LANGS=LANG_META.map(x=>[x[0],x[1]]);
+const FOOTER_I18N={
+ zh:['EACO 资料与常用链接','社区公益邮箱：<a href="mailto:eaco2cc@gmail.com">eaco2cc@gmail.com</a>（仅公益答疑，不提供募资、托管、兑换或投资建议）'],
+ en:['EACO resources and links','Community email: <a href="mailto:eaco2cc@gmail.com">eaco2cc@gmail.com</a> (public-interest Q&A only; no fundraising, custody, redemption or investment advice)'],
+ es:['Recursos y enlaces de EACO','Correo comunitario: <a href="mailto:eaco2cc@gmail.com">eaco2cc@gmail.com</a> (solo consultas de interés público; no ofrece financiación, custodia, canje ni asesoramiento de inversión)'],
+ hi:['EACO संसाधन और लिंक','सामुदायिक ईमेल: <a href="mailto:eaco2cc@gmail.com">eaco2cc@gmail.com</a> (केवल सार्वजनिक हित प्रश्नोत्तर; धन संग्रह, कस्टडी, रिडेम्प्शन या निवेश सलाह नहीं)'],
+ ar:['موارد وروابط EACO','بريد المجتمع: <a href="mailto:eaco2cc@gmail.com">eaco2cc@gmail.com</a> (للاستفسارات العامة فقط؛ لا يقدم تمويلًا أو حفظًا أو استردادًا أو استشارة استثمارية)'],
+ pt:['Recursos e links da EACO','E-mail comunitário: <a href="mailto:eaco2cc@gmail.com">eaco2cc@gmail.com</a> (apenas dúvidas de interesse público; sem captação, custódia, resgate ou aconselhamento de investimento)'],
+ bn:['EACO সম্পদ ও লিংক','কমিউনিটি ইমেইল: <a href="mailto:eaco2cc@gmail.com">eaco2cc@gmail.com</a> (শুধু জনস্বার্থ প্রশ্নোত্তর; তহবিল সংগ্রহ, কাস্টডি, রিডেম্পশন বা বিনিয়োগ পরামর্শ নয়)'],
+ ru:['Ресурсы и ссылки EACO','Почта сообщества: <a href="mailto:eaco2cc@gmail.com">eaco2cc@gmail.com</a> (только вопросы общественного значения; без сбора средств, хранения, выкупа или инвестиционных рекомендаций)'],
+ ja:['EACO資料とリンク','コミュニティメール：<a href="mailto:eaco2cc@gmail.com">eaco2cc@gmail.com</a>（公益相談のみ。資金調達、保管、交換、投資助言は行いません）'],
+ id:['Sumber daya dan tautan EACO','Email komunitas: <a href="mailto:eaco2cc@gmail.com">eaco2cc@gmail.com</a> (hanya tanya jawab kepentingan publik; tanpa pendanaan, penyimpanan, penukaran, atau nasihat investasi)'],
+ fr:['Ressources et liens EACO','E-mail communautaire : <a href="mailto:eaco2cc@gmail.com">eaco2cc@gmail.com</a> (questions d’intérêt public uniquement ; pas de levée de fonds, garde, rachat ou conseil en investissement)']
+};
+const THEME_I18N={
+ cinnabar:{zh:'青玉书院',en:'Jade Academy',es:'Academia de Jade',hi:'जेड अकादमी',ar:'أكاديمية اليشم',pt:'Academia Jade',bn:'জেড একাডেমি',ru:'Нефритовая академия',id:'Akademi Giok',ja:'青玉書院',fr:'Académie de Jade'},
+ rose:{zh:'樱霞雅集',en:'Sakura Gathering',es:'Encuentro de Sakura',hi:'साकुरा सभा',ar:'لقاء الساكورا',pt:'Encontro Sakura',bn:'সাকুরা সমাবেশ',ru:'Сакурный сбор',id:'Pertemuan Sakura',ja:'桜霞雅集',fr:'Rencontre Sakura'}
+};
+
+let lang=(()=>{try{return localStorage.getItem('eacoLang')||'zh'}catch(e){return 'zh'}})(), theme='cinnabar', current={};
+const $=id=>document.getElementById(id);
+function t(k){return (I18N[lang]&&I18N[lang][k])||I18N.en[k]||I18N.zh[k]||k}
+function hasT(k){return Boolean((I18N[lang]&&I18N[lang][k])||I18N.en[k]||I18N.zh[k])}
+function occName(o){return o[lang]||o.en||o.zh}
+function dateText(o){
+ if(/^\d{2}-\d{2}$/.test(o.date||'')) return o.date;
+ return (DATE_I18N[o.date]&&DATE_I18N[o.date][lang])||o.date||'—';
+}
+function wishText(o){
+ const cap=lang.charAt(0).toUpperCase()+lang.slice(1);
+ return o['wish'+cap]||o.wishEn||o.wishZh||t('defaultMsg');
+}
+function fmtAmount(v){const n=Number(v); if(!isFinite(n)) return '0'; return n.toLocaleString(undefined,{maximumFractionDigits:8})}
+function esc(s){return String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function randomDigits(n){let s='';for(let i=0;i<n;i++)s+=Math.floor(Math.random()*10);return s}
+function cardNo(){return [4,4,4,4].map(x=>randomDigits(x)).join('-')}
+function renderLangs(){const bar=$('langBar');bar.innerHTML='';LANG_META.forEach(([code,label])=>{const b=document.createElement('button');b.textContent=label;b.className=code===lang?'active':'';b.onclick=()=>{lang=code;try{localStorage.setItem('eacoLang',lang)}catch(e){}applyI18n();generate(false,true)};bar.appendChild(b)})}
+function applyI18n(){
+ document.documentElement.lang=lang;
+ document.documentElement.dir=(LANG_META.find(x=>x[0]===lang)||[])[2]||'ltr';
+ document.body.dir=document.documentElement.dir;
+ document.title=t('title');
+ document.querySelectorAll('.theme-btn').forEach(btn=>{const m=THEME_I18N[btn.dataset.theme];if(m)btn.textContent=m[lang]||m.en});
+ document.querySelectorAll('[data-i18n]').forEach(el=>{
+  const k=el.dataset.i18n;
+  if(el.tagName==='INPUT'||el.tagName==='TEXTAREA'){
+   if(hasT(k+'Ph'))el.placeholder=t(k+'Ph');
+  }else el.textContent=t(k);
+ });
+ const footer=FOOTER_I18N[lang]||FOOTER_I18N.en;
+ $('footerTitle').textContent=footer[0];
+ $('footerEmail').innerHTML=footer[1];
+ renderLangs();renderOccasions();renderAssetRows();renderFestivalRows();renderEacoFaq();
+}
+function renderAssets(){const sel=$('asset');sel.innerHTML='';ASSETS.forEach(a=>{const o=document.createElement('option');o.value=a.id;o.textContent=`${a.symbol} · ${a.name}`;sel.appendChild(o)});sel.value='EACO'}
+function renderOccasions(){
+ const sel=$('occasion');const oldValue=sel.value;sel.innerHTML='';
+ const groups=[['international',`${t('groupInternational')} · Top 5`],['huaxia',`${t('groupHuaxia')} · Top 5`],['other',t('groupOther')]];
+ groups.forEach(([g,label])=>{const og=document.createElement('optgroup');og.label=label;OCCASIONS.filter(o=>o.group===g).forEach(o=>{const op=document.createElement('option');op.value=o.id;op.textContent=o.date?`${occName(o)}（${dateText(o)}）`:occName(o);og.appendChild(op)});sel.appendChild(og)});
+ if(oldValue&&[...sel.options].some(o=>o.value===oldValue))sel.value=oldValue;
+ const q=$('occasionQuick');q.innerHTML='';
+ OCCASIONS.forEach(o=>{const b=document.createElement('button');b.className='chip';b.dataset.group=o.group;b.textContent=occName(o);b.title=dateText(o);b.onclick=()=>{$('occasion').value=o.id;generate(false,true)};q.appendChild(b)});
+}
+function baseWish(o){return wishText(o)}
+function wishFor(o,style=$('wishStyle').value){
+ const base=baseWish(o);
+ if(style==='short'){
+   const parts=base.split(/(?<=[.!?。！？；])\s+|(?<=[。！？；])/);
+   return parts[0] || base;
+ }
+ if(style==='formal'){
+   const name=occName(o);
+   const prefix=t('formalPrefix').replace('{name}',name);
+   return `${prefix} ${base}`;
+ }
+ return base;
+}
+function renderFestivalRows(){
+ const tb=$('festivalRows'); if(!tb)return; tb.innerHTML='';
+ OCCASIONS.forEach(o=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><span class="tag">${t('group'+o.group.charAt(0).toUpperCase()+o.group.slice(1))}</span></td><td><b>${OCCASION_META[o.id]?.emoji||'🎁'} ${occName(o)}</b></td><td>${dateText(o)}</td><td>${wishText(o)}</td><td>${o.wishEn}</td>`;
+  tb.appendChild(tr);
+ });
+}
+function renderAssetRows(){const tb=$('assetRows');tb.innerHTML='';ASSETS.forEach(a=>{const tr=document.createElement('tr');tr.innerHTML=`<td><b>${a.symbol}</b><br><span style="color:var(--muted)">${a.name}</span></td><td>${assetStandard(a)}${a.decimals===null?`<br><span style="color:var(--muted)">${t('decimalsUnknown')}</span>`:`<br>${t('decimals')}: ${a.decimals}<br><span style="color:var(--muted)">${t('decimalsUnknown')}</span>`}</td><td><code>${a.mint}</code></td><td><a href="https://solscan.io/token/${a.mint.startsWith('So111')?'So11111111111111111111111111111111111111112':a.mint}" target="_blank" rel="noreferrer">Solscan</a></td>`;tb.appendChild(tr)})}
+function renderEacoFaq(){
+ const box=$('eacoFaqList'); if(!box)return; box.innerHTML='';
+ const extra=EACO_FAQ_EXTRA[lang];
+ EACO_FAQ.forEach((item,i)=>{
+  const q=(extra&&extra[i]&&extra[i][0])||(lang==='en'?item.qEn:item.qZh);
+  let a=(extra&&extra[i]&&extra[i][1])||(lang==='en'?item.aEn:item.aZh);
+  if(i===1){
+    a += `<br><span style="color:var(--muted)">${t('decimals')}: 4 · ${t('decimalsUnknown')}</span>`;
+  }
+  const d=document.createElement('details');
+  if(i===0)d.open=true;
+  d.innerHTML=`<summary>${i+1}. ${esc(q)}</summary><p>${a}</p>`;
+  box.appendChild(d);
+ });
+}
+function generate(show=true,resetMessage=false){
+ const a=ASSETS.find(x=>x.id===$('asset').value)||ASSETS[0];
+ const o=OCCASIONS.find(x=>x.id===$('occasion').value)||OCCASIONS.at(-1);
+ const style=$('wishStyle').value;
+ if(resetMessage) $('message').value=wishFor(o,style);
+ const amount=$('amount').value.trim()||'0';
+ const sender=$('sender').value.trim()||'—';
+ const receiver=$('receiver').value.trim()||'—';
+ const msg=$('message').value.trim()||wishFor(o,style);
+ const meta=OCCASION_META[o.id]||OCCASION_META.custom;
+ current={a,o,amount,sender,receiver,msg,no:cardNo(),luck:randomDigits(8),style};
+ $('card').style.background=`linear-gradient(135deg,${meta.colors[0]},${meta.colors[1]})`;
+ $('card').dataset.occasion=o.id;
+ $('occasionEmoji').textContent=meta.emoji;
+ $('cardAsset').textContent=a.symbol;$('dot').style.background=a.color;
+ $('cardTitle').textContent=t('cardTitle');
+ $('cardAmount').textContent=fmtAmount(amount);$('cardUnit').textContent=a.symbol;
+ $('cardOccasion').textContent=occName(o)+(o.date?` · ${dateText(o)}`:'');
+ $('cardSender').textContent=sender;$('cardReceiver').textContent=receiver;$('cardMessage').textContent=msg;
+ $('cardNo').textContent=current.no;$('luckNo').textContent=current.luck;
+ requestAnimationFrame(fitCardAmount);
+ if(show) flash();
+}
+function fitCardAmount(){
+ const card=$('card'), num=$('cardAmount'), unit=$('cardUnit');
+ if(!card||!num||!unit) return;
+ num.style.fontSize='';
+ const cardStyle=getComputedStyle(card);
+ const pad=(parseFloat(cardStyle.paddingLeft)||0)+(parseFloat(cardStyle.paddingRight)||0);
+ const gap=10;
+ const available=Math.max(120,card.clientWidth-pad-unit.offsetWidth-gap);
+ let size=parseFloat(getComputedStyle(num).fontSize)||82;
+ while(size>24 && num.scrollWidth>available){
+  size-=2;
+  num.style.fontSize=`${size}px`;
+ }
+}
+function flash(){const c=$('card');c.animate([{transform:'scale(.985)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'})}
+function textForCopy(d=current){return `${t('cardTitle')}\n${fmtAmount(d.amount)} ${d.a.symbol}\n${occName(d.o)}\n${t('from')}: ${d.sender}\n${t('to')}: ${d.receiver}\n${d.msg}\n${t('cardNo')}: ${d.no}\n${t('luckNo')}: ${d.luck}\n\n${t('riskText')}`}
+async function copyText(){try{await navigator.clipboard.writeText(textForCopy());alert(t('copied'))}catch(e){prompt(t('manualCopy'),textForCopy())}}
+function svgString(d=current){
+ const c=$('card').getBoundingClientRect();
+ const w=Math.max(680,Math.round(c.width||680));
+ const pad=34;
+ const contentW=w-pad*2;
+ const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+ const measureCanvas=document.createElement('canvas');
+ const mctx=measureCanvas.getContext('2d');
+ const fontStack='system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Noto Sans",sans-serif';
+ const measure=(text,weight=500,size=15)=>{mctx.font=`${weight} ${size}px ${fontStack}`;return mctx.measureText(String(text??'')).width};
+ const wrap=(text,maxWidth,size=15,weight=500)=>{
+  const chars=[...String(text??'')]; const lines=[]; let buf='';
+  for(const ch of chars){
+   if(buf && measure(buf+ch,weight,size)>maxWidth){lines.push(buf);buf=ch}else buf+=ch;
+  }
+  if(buf)lines.push(buf);
+  return lines.length?lines:[''];
+ };
+ const meta=OCCASION_META[d.o.id]||OCCASION_META.custom;
+ const assetText=d.a.symbol;
+ const titleText=t('cardTitle');
+ const assetFont=20;
+ let titleFont=22;
+ const assetW=measure(assetText,800,assetFont)+34;
+ let titleLines=wrap(titleText,Math.max(140,contentW-assetW-18),titleFont,900);
+ while(titleLines.length>2 && titleFont>16){titleFont-=1;titleLines=wrap(titleText,Math.max(140,contentW-assetW-18),titleFont,900)}
+ titleLines=titleLines.slice(0,2);
+ const titleBottom=57+(titleLines.length-1)*(titleFont+2)+12;
+
+ let amountSize=68;
+ const amountText=fmtAmount(d.amount);
+ const unitText=d.a.symbol;
+ const unitSize=22;
+ while(amountSize>24 && measure(amountText,900,amountSize)+10+measure(unitText,800,unitSize)>contentW){amountSize-=2}
+ const amountW=measure(amountText,900,amountSize);
+ const amountY=titleBottom+72;
+ const occasionY=amountY+36;
+
+ const labelY=occasionY+34;
+ const colW=(contentW-24)/2;
+ const nameBlock=(value)=>{
+  let fs=20;
+  let lines=wrap(value,colW,fs,700);
+  while(lines.length>2 && fs>14){fs-=1;lines=wrap(value,colW,fs,700)}
+  return {fs,lines};
+ };
+ const senderBlock=nameBlock(d.sender);
+ const receiverBlock=nameBlock(d.receiver);
+ const nameValueY=labelY+24;
+ const nameLineH=24;
+ const nameBlockH=Math.max(senderBlock.lines.length,receiverBlock.lines.length)*nameLineH;
+
+ let cursor=nameValueY+nameBlockH+22;
+ const msgLines=wrap(d.msg,contentW,15,500);
+ const msgLineH=23;
+ const messageBottom=cursor+(msgLines.length-1)*msgLineH;
+
+ const cardNoText=`${t('cardNo')}: ${d.no}`;
+ const luckText=`${t('luckNo')}: ${d.luck}`;
+ const footerFont=12;
+ const footerOneLine=measure(cardNoText,600,footerFont)+24+measure(luckText,600,footerFont)<=contentW;
+ const footerH=footerOneLine?20:38;
+ const h=Math.max(430,messageBottom+28+footerH+18);
+ const footerFirstY=h-(footerOneLine?28:46);
+ const footerSecondY=h-24;
+ const separatorY=footerFirstY-18;
+
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(titleText)}" font-family="${fontStack}">
+ <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${meta.colors[0]}"/><stop offset="1" stop-color="${meta.colors[1]}"/></linearGradient></defs>
+ <rect width="${w}" height="${h}" rx="28" fill="url(#g)"/>
+ <circle cx="${w-70}" cy="60" r="130" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="34"/>
+ <text x="${w-118}" y="105" fill="rgba(255,255,255,.18)" font-size="92">${esc(meta.emoji)}</text>
+ <rect x="${pad}" y="34" width="${assetW}" height="34" rx="17" fill="rgba(0,0,0,.18)" stroke="rgba(255,255,255,.28)"/>
+ <circle cx="${pad+17}" cy="51" r="5" fill="${d.a.color||'#f2c96d'}"/>
+ <text x="${pad+30}" y="57" fill="#fff" font-size="${assetFont}" font-weight="800">${esc(assetText)}</text>
+ ${titleLines.map((line,i)=>`<text x="${w-pad}" y="${57+i*(titleFont+2)}" text-anchor="end" fill="#fff" font-size="${titleFont}" font-weight="900">${esc(line)}</text>`).join('')}
+ <text x="${pad}" y="${amountY}" fill="#fff" font-size="${amountSize}" font-weight="900" letter-spacing="-1.5">${esc(amountText)}</text>
+ <text x="${pad+amountW+10}" y="${amountY}" fill="#fff" font-size="${unitSize}" font-weight="800">${esc(unitText)}</text>
+ <text x="${pad}" y="${occasionY}" fill="rgba(255,255,255,.84)" font-size="18" font-weight="700">${esc(occName(d.o))}</text>
+ <text x="${pad}" y="${labelY}" fill="rgba(255,255,255,.72)" font-size="13">${esc(t('from'))}</text>
+ ${senderBlock.lines.map((line,i)=>`<text x="${pad}" y="${nameValueY+i*nameLineH}" fill="#fff" font-size="${senderBlock.fs}" font-weight="700">${esc(line)}</text>`).join('')}
+ <text x="${pad+colW+24}" y="${labelY}" fill="rgba(255,255,255,.72)" font-size="13">${esc(t('to'))}</text>
+ ${receiverBlock.lines.map((line,i)=>`<text x="${pad+colW+24}" y="${nameValueY+i*nameLineH}" fill="#fff" font-size="${receiverBlock.fs}" font-weight="700">${esc(line)}</text>`).join('')}
+ ${msgLines.map((line,i)=>`<text x="${pad}" y="${cursor+i*msgLineH}" fill="rgba(255,255,255,.92)" font-size="15">${esc(line)}</text>`).join('')}
+ <line x1="${pad}" y1="${separatorY}" x2="${w-pad}" y2="${separatorY}" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+ <text x="${pad}" y="${footerFirstY}" fill="rgba(255,255,255,.76)" font-size="${footerFont}">${esc(cardNoText)}</text>
+ ${footerOneLine
+  ? `<text x="${w-pad}" y="${footerFirstY}" text-anchor="end" fill="rgba(255,255,255,.76)" font-size="${footerFont}">${esc(luckText)}</text>`
+  : `<text x="${pad}" y="${footerSecondY}" fill="rgba(255,255,255,.76)" font-size="${footerFont}">${esc(luckText)}</text>`}
+ </svg>`;
+}
+function downloadSvg(d=current){const blob=new Blob([svgString(d)],{type:'image/svg+xml;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`solana-giftcard-${d.a.symbol}-${d.no.replaceAll('-','')}.svg`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function copyImage(){try{const svg=svgString();const img=new Image();const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});const canvas=document.createElement('canvas');canvas.width=img.width*2;canvas.height=img.height*2;const ctx=canvas.getContext('2d');ctx.scale(2,2);ctx.drawImage(img,0,0);canvas.toBlob(async blob=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);alert(t('imageCopied'))}catch(e){downloadSvg()}}, 'image/png')}catch(e){downloadSvg()}}
+function setTheme(v){theme=v;document.body.dataset.theme=v;document.querySelectorAll('[data-theme-set]').forEach(b=>b.classList.toggle('active',b.dataset.themeSet===v))}
+let batch=[];
+function makeBatchCard(recipient){
+ const a=ASSETS.find(x=>x.id===$('asset').value)||ASSETS[0];
+ const o=OCCASIONS.find(x=>x.id===$('occasion').value)||OCCASIONS.at(-1);
+ const style=$('wishStyle').value;
+ const amount=$('amount').value.trim()||'0';
+ const sender=$('sender').value.trim()||'—';
+ const shared=$('batchMessage').value.trim();
+ return {a,o,amount,sender,receiver:recipient,msg:shared||wishFor(o,style),no:cardNo(),luck:randomDigits(8),style};
+}
+function renderBatch(){
+ const box=$('batchList'); box.innerHTML='';
+ if(!batch.length){box.innerHTML=`<div class="info" style="grid-column:1/-1"><p>${t('batchEmpty')}</p></div>`;return}
+ batch.forEach((d,i)=>{
+  const div=document.createElement('div');div.className='batch-item';
+  div.innerHTML=`<h4>${OCCASION_META[d.o.id]?.emoji||'🎁'} ${esc(occName(d.o))} · ${esc(fmtAmount(d.amount))} ${esc(d.a.symbol)}</h4>
+   <p><b>${esc(t('to'))}:</b> ${esc(d.receiver)}　<b>${esc(t('from'))}:</b> ${esc(d.sender)}</p>
+   <p>${esc(d.msg)}</p>
+   <p><code>${esc(d.no)}</code> · ${esc(t('luckNo'))} <code>${esc(d.luck)}</code></p>
+   <div class="batch-actions">
+     <button class="mini-btn" data-act="copy" data-i="${i}">${t('copyText')}</button>
+     <button class="mini-btn" data-act="svg" data-i="${i}">SVG</button>
+   </div>`;
+  box.appendChild(div);
+ });
+ box.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+  const d=batch[Number(btn.dataset.i)];
+  if(btn.dataset.act==='copy') navigator.clipboard.writeText(textForCopy(d));
+  if(btn.dataset.act==='svg') downloadSvg(d);
+ });
+}
+function generateBatch(){
+ const raw=$('batchRecipients').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const count=Math.max(1,Math.min(50,Number($('batchCount').value)||5));
+ const recipients=raw.length?raw:Array.from({length:count},(_,i)=>`${t('batchCard')} ${i+1}`);
+ batch=recipients.map(makeBatchCard);
+ renderBatch();
+}
+function downloadFile(filename,content,type){
+ const blob=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function exportJson(){if(!batch.length)generateBatch();downloadFile(`eaco-giftcards-${Date.now()}.json`,JSON.stringify(batch,null,2),'application/json;charset=utf-8')}
+function csvCell(v){return `"${String(v??'').replaceAll('"','""')}"`}
+function exportCsv(){if(!batch.length)generateBatch();const head=['asset','amount','occasion','sender','receiver','message','cardNo','luckNo'];const rows=batch.map(d=>[d.a.symbol,d.amount,occName(d.o),d.sender,d.receiver,d.msg,d.no,d.luck].map(csvCell).join(','));downloadFile(`eaco-giftcards-${Date.now()}.csv`,[head.join(','),...rows].join('\n'),'text/csv;charset=utf-8')}
+$('generate').onclick=()=>generate(true);$('copyText').onclick=copyText;$('copyImage').onclick=copyImage;$('download').onclick=()=>downloadSvg();$('print').onclick=()=>window.print();
+$('randomOccasion').onclick=()=>{const o=OCCASIONS[Math.floor(Math.random()*OCCASIONS.length)];$('occasion').value=o.id;generate(true,true)};
+$('wishStyle').addEventListener('change',()=>generate(false,true));
+$('generateBatch').onclick=generateBatch;
+$('copyBatch').onclick=async()=>{if(!batch.length)generateBatch();await navigator.clipboard.writeText(batch.map(textForCopy).join('\n\n---\n\n'));alert(t('batchCopied'))};
+$('exportJson').onclick=exportJson;$('exportCsv').onclick=exportCsv;
+document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themeSet));
+['asset','amount','sender','receiver','message'].forEach(id=>$(id).addEventListener('input',()=>generate(false)));
+$('occasion').addEventListener('change',()=>generate(false,true));
+window.addEventListener('resize',()=>requestAnimationFrame(fitCardAmount));
+renderAssets();applyI18n();setTheme('cinnabar');generate(false);renderBatch();
+</script>
+</body>
+</html>
