@@ -15,6 +15,8 @@ https://ucoingroup.github.io/e/Top30Ideas-of-Cosmic-Civilization.html
 
 https://ucoingroup.github.io/e/global_web3_friendly_countries_en.html
 
+https://ucoingroup.github.io/e/solana-giftcard.html
+
 
 # eaco CA: 
 
